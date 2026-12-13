@@ -1,0 +1,163 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+  servlet:
+    context-path: /svevi
+
+spring:
+  application:
+    name: svevi-web-server
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:h2:file:./data/sdfa_db;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  h2:
+    console:
+      enabled: false
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  servlet:
+    multipart:
+      max-file-size: ${svevi.limits.max-upload-bytes}B
+      max-request-size: ${svevi.limits.max-upload-bytes}B
+
+svevi:
+  feedback:
+    enabled: ${SVEVI_FEEDBACK_ENABLED:false}
+    directory: ${SVEVI_FEEDBACK_DIRECTORY:./data/feedback}
+    retention-days: ${SVEVI_FEEDBACK_RETENTION_DAYS:90}
+    max-submissions-per-hour: ${SVEVI_FEEDBACK_MAX_SUBMISSIONS_PER_HOUR:60}
+    max-stored-submissions: ${SVEVI_FEEDBACK_MAX_STORED_SUBMISSIONS:10000}
+    cleanup-interval-ms: ${SVEVI_FEEDBACK_CLEANUP_INTERVAL_MS:3600000}
+  logging:
+    slow-request-ms: ${SVEVI_LOG_SLOW_REQUEST_MS:2000}
+    log-successful-requests: ${SVEVI_LOG_SUCCESSFUL_REQUESTS:false}
+  benchmark:
+    gnu-time-path: ${SVEVI_BENCHMARK_GNU_TIME_PATH:}
+  gene-locus-root: ${SVEVI_GENE_LOCUS_ROOT:}
+  product-name: ${SVEVI_PRODUCT_NAME:SVEvi}
+  limits:
+    max-upload-bytes: ${SVEVI_MAX_UPLOAD_BYTES:500000000}
+    max-decompressed-bytes: ${SVEVI_MAX_DECOMPRESSED_BYTES:2147483648}
+    max-input-records: ${SVEVI_MAX_INPUT_RECORDS:50000}
+    max-sv-length-bp: ${SVEVI_MAX_SV_LENGTH_BP:1000000}
+    max-page-size: ${SVEVI_MAX_PAGE_SIZE:100}
+    max-queued-tasks: ${SVEVI_MAX_QUEUED_TASKS:100}
+    max-active-jobs: ${SVEVI_MAX_ACTIVE_JOBS:1}
+    max-parallel-slots: ${SVEVI_MAX_PARALLEL_SLOTS:4}
+    max-concurrent-result-reads: ${SVEVI_MAX_CONCURRENT_RESULT_READS:8}
+    max-reference-detail-reads: ${SVEVI_MAX_REFERENCE_DETAIL_READS:8}
+    heavy-io-concurrency: ${SVEVI_HEAVY_IO_CONCURRENCY:1}
+    download-concurrency: ${SVEVI_DOWNLOAD_CONCURRENCY:8}
+    stream-export-concurrency: ${SVEVI_STREAM_EXPORT_CONCURRENCY:2}
+    stream-export-max-rows: ${SVEVI_STREAM_EXPORT_MAX_ROWS:1000000}
+    stream-export-max-uncompressed-bytes: ${SVEVI_STREAM_EXPORT_MAX_UNCOMPRESSED_BYTES:2147483648}
+    stream-export-timeout-sec: ${SVEVI_STREAM_EXPORT_TIMEOUT_SEC:900}
+    java-max-heap: ${SVEVI_JAVA_MAX_HEAP:${SDFA_JAVA_MAX_HEAP:20g}}
+    java-active-processor-count: ${SVEVI_JAVA_ACTIVE_PROCESSOR_COUNT:4}
+    task-timeout-sec: ${SVEVI_TASK_TIMEOUT_SEC:3600}
+    task-disk-quota-bytes: ${SVEVI_TASK_DISK_QUOTA_BYTES:21474836480}
+    retention-days: ${SVEVI_RETENTION_DAYS:15}
+    max-keep-days: ${SVEVI_MAX_KEEP_DAYS:15}
+    export-retention-hours: ${SVEVI_EXPORT_RETENTION_HOURS:2}
+    disk-high-watermark: ${SVEVI_DISK_HIGH_WATERMARK:0.80}
+    disk-critical-watermark: ${SVEVI_DISK_CRITICAL_WATERMARK:0.90}
+    sqlite-query-timeout-sec: ${SVEVI_SQLITE_QUERY_TIMEOUT_SEC:15}
+    sqlite-cache-kib: ${SVEVI_SQLITE_CACHE_KIB:4096}
+    max-resource-threads: ${SVEVI_MAX_RESOURCE_THREADS:${SDFA_MAX_RESOURCE_THREADS:4}}
+    result-read-wait-ms: ${SVEVI_RESULT_READ_WAIT_MS:100}
+    queue-poll-interval-ms: ${SVEVI_QUEUE_POLL_INTERVAL_MS:2000}
+    cleanup-interval-ms: ${SVEVI_CLEANUP_INTERVAL_MS:3600000}
+    max-record-object-bytes: ${SVEVI_MAX_RECORD_OBJECT_BYTES:268435456}
+    # Applied only to task-local reference JSON; the general API mapper remains unchanged.
+    max-result-json-string-chars: ${SVEVI_MAX_RESULT_JSON_STRING_CHARS:96000000}
+
+sdfa:
+  public-resource-packages: ${SDFA_PUBLIC_RESOURCE_PACKAGES:}
+  local-repository: ${SDFA_LOCAL_REPOSITORY:}
+  local-cli: ${SDFA_LOCAL_CLI:../tools/local/svevi_local/cli.py}
+  upload-dir: ./data/uploads
+  result-dir: ./data/results
+  jar-path: ./libs/SDFA.jar
+  annotate-ecc-jar-path: ${SDFA_ANNOTATE_ECC_JAR:./libs/annotate-ecc.jar}
+  main-class: edu.sysu.pmglab.sdfa.command.SDFAProgram
+  annotation-config: ${SDFA_ANNOTATION_CONFIG:}
+  annotation-resource-root: ${SDFA_ANNOTATION_RESOURCE_ROOT:}
+  annotation-catalog: ${SDFA_ANNOTATION_CATALOG:../tools/annotation/resources.json}
+  dbnsfp-context-ecc: ${SDFA_DBNSFP_CONTEXT_ECC:}
+  dbnsfp-context-ecc-grch37: ${SVEVI_DBNSFP_CONTEXT_ECC_GRCH37:}
+  dbnsfp-runtime: ${SDFA_DBNSFP_RUNTIME:../build/dbnsfp-context/dbnsfp-context.jar}
+  dbnsfp-libs: ${SDFA_DBNSFP_LIBS:./libs}
+  max-queued-tasks: ${svevi.limits.max-queued-tasks}
+  snv-catalog: ${SDFA_SNV_CATALOG:../tools/annotation/snv-resources.json}
+  report-python: ${SDFA_REPORT_PYTHON:python3}
+  report-script: ../tools/result_export/build_report.py
+  gencode-gtf: ${SDFA_GENCODE_GTF:}
+  refseq-gtf: ${SDFA_REFSEQ_GTF:}
+  resource-root: ${SDFA_RESOURCE_ROOT:}
+  max-active-jobs: ${svevi.limits.max-active-jobs}
+  max-parallel-slots: ${svevi.limits.max-parallel-slots}
+  max-input-records: ${svevi.limits.max-input-records}
+  max-page-size: ${svevi.limits.max-page-size}
+  max-concurrent-result-reads: ${svevi.limits.max-concurrent-result-reads}
+  result-read-wait-ms: ${svevi.limits.result-read-wait-ms}
+  sqlite-query-timeout-sec: ${svevi.limits.sqlite-query-timeout-sec}
+  sqlite-cache-kib: ${svevi.limits.sqlite-cache-kib}
+  max-resource-threads: ${svevi.limits.max-resource-threads}
+  java-max-heap: ${svevi.limits.java-max-heap}
+  java-active-processor-count: ${svevi.limits.java-active-processor-count}
+  queue-poll-interval-ms: ${SDFA_QUEUE_POLL_INTERVAL_MS:2000}
+  export-script: ${SDFA_EXPORT_SCRIPT:../tools/result_export/export_results.py}
+  retention-days: ${svevi.limits.retention-days}
+  max-keep-days: ${svevi.limits.max-keep-days}
+  cleanup-interval-ms: ${svevi.limits.cleanup-interval-ms}
+  task-disk-quota-bytes: ${svevi.limits.task-disk-quota-bytes}
+  disk-high-watermark: ${svevi.limits.disk-high-watermark}
+  disk-critical-watermark: ${svevi.limits.disk-critical-watermark}
+  max-decompressed-bytes: ${svevi.limits.max-decompressed-bytes}
+  cors:
+    allowed-origins: ${SDFA_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000}
+  task-timeout-sec: ${svevi.limits.task-timeout-sec}
+  stream-export-concurrency: ${svevi.limits.stream-export-concurrency}
+  stream-export-max-rows: ${svevi.limits.stream-export-max-rows}
+  stream-export-max-uncompressed-bytes: ${svevi.limits.stream-export-max-uncompressed-bytes}
+  stream-export-timeout-sec: ${svevi.limits.stream-export-timeout-sec}
+
+logging:
+  level:
+    root: INFO
+    com.fudan.sdfa: ${SVEVI_LOG_LEVEL:INFO}
+  file:
+    name: ${SVEVI_LOG_FILE:data/logs/svevi-web.log}
+  pattern:
+    level: '%5p requestId=%X{requestId:-none} taskId=%X{taskId:-none} exportId=%X{exportId:-none}'
+  logback:
+    rollingpolicy:
+      file-name-pattern: '${logging.file.name}.%d{yyyy-MM-dd}.%i.gz'
+      max-file-size: ${SVEVI_LOG_MAX_FILE_SIZE:50MB}
+      max-history: ${SVEVI_LOG_MAX_HISTORY:14}
+      total-size-cap: ${SVEVI_LOG_TOTAL_SIZE_CAP:1GB}
+      clean-history-on-start: true
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html

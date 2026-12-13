@@ -1,0 +1,98 @@
+.svevi-help { padding: 28px 0 56px; color: #25313c; }
+.help-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-bottom: 1px solid #dbe3e9; padding-bottom: 20px; margin-bottom: 28px; }
+.help-heading h2 { margin: 8px 0 12px; }
+.help-heading p.ant-typography { margin-bottom: 0; }
+.help-heading > a { white-space: nowrap; font-size: 14px; }
+.help-layout { display: grid; grid-template-columns: 242px minmax(0, 1fr); gap: 40px; align-items: start; }
+.help-nav { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; border-right: 1px solid #e3e8ec; padding-right: 14px; }
+.help-nav-group { border-bottom: 1px solid #e9edef; }
+.help-nav-group summary { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; background: #f5f7f8; padding: 14px 16px; font-size: 14px; font-weight: 600; color: #263f4c; }
+.help-nav-group summary::-webkit-details-marker { display: none; }
+.help-nav-group summary::after { content: ''; width: 6px; height: 6px; border-right: 1px solid #788b96; border-bottom: 1px solid #788b96; transform: rotate(45deg); transition: transform 150ms; flex-shrink: 0; }
+.help-nav-group[open] summary::after { transform: rotate(225deg); }
+.help-nav-group ul { list-style: none; margin: 8px 0; padding: 0; }
+.help-nav-group a { display: block; border-left: 3px solid transparent; padding: 10px 12px 10px 27px; color: #52636d; font-size: 14px; line-height: 1.5; text-decoration: none; }
+.help-nav-group a:hover { color: #0868b0; background: #f6f9fb; }
+.help-nav-group a[aria-current="page"] { color: #0868b0; background: #edf5fc; border-left-color: #1677bb; font-weight: 600; }
+.help-nav a:focus-visible, .help-nav summary:focus-visible { outline: 2px solid #1677bb; outline-offset: -2px; }
+.help-breadcrumb { display: flex; gap: 12px; color: #6c7f89; font-size: 13px; margin: 0 0 18px; }
+.help-content { min-width: 0; max-width: 860px; line-height: 1.75; }
+.help-content section { padding: 0 0 24px; border-bottom: 1px solid #e0e6eb; }
+.help-content h3.ant-typography { margin: 0 0 22px; font-size: 26px; }
+.help-content h4.ant-typography { margin: 28px 0 14px; font-size: 18px; }
+.help-pagination { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; margin: 24px 0; }
+.help-pagination a { display: inline-flex; align-items: center; gap: 12px; line-height: 1.5; }
+.help-pagination > div:last-child { text-align: right; }
+.help-pagination small { display: block; color: #71828c; font-size: 12px; margin-bottom: 4px; }
+.help-language { margin-bottom: 22px; }
+.help-deployment-controls { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 22px; }
+.help-deployment-controls .help-language { margin-bottom: 0; }
+.help-deployment-downloads { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0; }
+.help-deployment-downloads a { display: inline-flex; align-items: center; gap: 8px; }
+.help-deployment-note { color: #60717c; font-size: 13px; }
+.help-deployment-document h4 { margin: 28px 0 14px; font-size: 18px; }
+.help-deployment-document h5 { margin: 22px 0 10px; font-size: 16px; }
+.help-deployment-document p { margin: 0 0 16px; }
+.help-deployment-document td, .help-deployment-document th { min-width: 135px; }
+.help-deployment-document pre code { overflow-wrap: normal; }
+.help-deployment-faq dt { font-weight: 600; margin-top: 18px; }
+.help-deployment-faq dd { margin: 6px 0 0; }
+.help-content li { margin-bottom: 12px; padding-left: 4px; }
+.help-content ol { padding-left: 22px; }
+.help-content pre { background: #f3f7f9; border-left: 3px solid #3f8c86; padding: 16px; overflow-x: auto; font-size: 13px; line-height: 1.65; }
+.help-content code { overflow-wrap: anywhere; }
+.help-table-wrap { overflow-x: auto; margin: 18px 0; }
+.help-content table { border-collapse: collapse; width: 100%; text-align: left; }
+.help-content caption { text-align: left; color: #263f4c; font-weight: 600; padding-bottom: 8px; caption-side: top; }
+.help-table-wrap th, .help-table-wrap td { padding: 12px; border-bottom: 1px solid #dce5ea; vertical-align: top; }
+.help-table-wrap th { background: #f4f7f9; }
+.help-limits { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.help-limits div { padding: 12px 0; border-bottom: 1px solid #e1e8ed; }
+.help-limits dt { color: #526671; font-size: 13px; }
+.help-limits dd { margin: 4px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.help-content details { margin: 18px 0; }
+.help-content summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.help-content .help-archive-checksum { margin: 0; }
+.help-content .help-archive-checksum summary { padding: 0; font-weight: 400; }
+.help-archive-checksum code { overflow-wrap: anywhere; }
+.help-content figure { margin: 22px 0; }
+.help-content figure .ant-image { width: 100%; }
+.help-content figure img { border: 1px solid #dbe3e9; max-height: 540px; object-fit: contain; background: #fafcfd; }
+.help-content .help-diagram img { display: block; width: 100%; height: auto; max-height: none; }
+.help-diagram-architecture { max-width: 570px; }
+.help-content figcaption { color: #60717c; font-size: 13px; line-height: 1.6; margin-top: 8px; }
+.help-content .ant-alert { margin-bottom: 18px; }
+.help-content .ant-input-affix-wrapper { margin-bottom: 16px; }
+@media (max-width: 760px) {
+  .help-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .help-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .help-nav { position: static; max-height: 280px; padding-right: 0; border: 1px solid #e3e8ec; }
+  .help-nav-group a { padding-top: 8px; padding-bottom: 8px; }
+  .help-limits { grid-template-columns: minmax(0,1fr); }
+  .help-content h3.ant-typography { font-size: 22px; }
+  .help-content pre { max-width: 100%; }
+  .help-breadcrumb { flex-wrap: wrap; }
+}
+.help-example-track {
+  margin: 12px 0;
+  max-width: 600px;
+}
+
+.help-example-track > div {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.help-example-track i {
+  display: block;
+  height: 7px;
+  border-radius: 3px;
+  background: #1669ab;
+}
+
+.help-example-track > div:last-child i {
+  background: #5c6a77;
+}

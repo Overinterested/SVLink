@@ -1,0 +1,4 @@
+# Demonstration only.
+contig	startPos	endPosition	ID	score
+chr1	30	40	region_B	0.9
+chr1	10	20	region_A	0.5

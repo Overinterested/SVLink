@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SVEvi | Annotation resources</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+        integrity="sha384-9Z9AuAj0Xi0z7WFOSgjjow8EnNY9wPNp925TVLlAyWhvZPsf5Ks23Ex0mxIrWJzJ"
+        crossorigin="anonymous">
+  <style>
+    :root {
+      color: #171717;
+      background: #fff;
+      font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --line: #d6d6d6;
+      --soft: #f5f5f5;
+      --muted: #666;
+      --ink: #171717;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { min-width: 320px; margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    button { min-height: 36px; padding: 6px 10px; border: 1px solid #555; border-radius: 0; color: var(--ink); background: #fff; cursor: pointer; }
+    button:hover:not(:disabled) { background: var(--soft); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+    button:disabled { color: #888; cursor: not-allowed; }
+    button.primary { color: #fff; border-color: #171717; background: #171717; }
+    button.primary:hover:not(:disabled) { background: #3b3b3b; }
+    button.danger { color: #171717; border-color: #777; }
+    input, select, textarea { display: block; width: 100%; min-height: 38px; padding: 7px 8px; border: 1px solid #777; border-radius: 0; color: var(--ink); background: #fff; }
+    input[type="file"] { padding: 5px; }
+    textarea { min-height: 100px; resize: vertical; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a { color: inherit; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    code { overflow-wrap: anywhere; }
+    pre { max-height: 400px; overflow: auto; padding: 12px; border: 1px solid var(--line); background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+    .topbar { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .brand-name { font-size: 12px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+    .brand-title { font-size: 19px; font-weight: 600; }
+    .topbar-note, .muted, small { color: var(--muted); }
+    .topbar-note { font-size: 12px; }
+    .app-shell { display: grid; grid-template-columns: 205px minmax(0, 1fr); align-items: start; gap: 28px; max-width: 1600px; margin: 0; padding: 24px; }
+    .sidebar { position: sticky; top: 16px; padding-top: 2px; }
+    .nav-group { margin: 0 0 22px; }
+    .nav-heading { margin: 0 0 7px; color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 2px; }
+    .nav-list button { min-height: 34px; padding: 6px 9px; border: 0; text-align: left; background: transparent; }
+    .nav-list button[aria-current="page"] { border-left: 2px solid var(--ink); padding-left: 7px; background: var(--soft); font-weight: 600; }
+    .content { min-width: 0; max-width: 1320px; }
+    .status { min-height: 36px; margin: 0 0 18px; padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .status.error { color: var(--ink); font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(100px, .7fr)) minmax(220px, 2fr); gap: 16px; margin: 0 0 24px; padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+    .stat { min-width: 0; color: var(--muted); font-size: 12px; }
+    .stat strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 21px; font-weight: 600; }
+    #repository { overflow-wrap: anywhere; color: var(--ink); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .workspace[hidden] { display: none; }
+    .workspace h1 { margin: 0 0 5px; font-size: 21px; font-weight: 600; }
+    .workspace h2 { margin: 26px 0 8px; font-size: 16px; font-weight: 600; }
+    .workspace h3 { margin: 20px 0 6px; font-size: 14px; font-weight: 600; }
+    .workspace p { max-width: 900px; margin: 5px 0 14px; }
+    .intro { margin-bottom: 18px !important; color: var(--muted); }
+    .notice { margin: 14px 0; padding: 9px 12px; border-left: 2px solid #777; background: var(--soft); font-size: 13px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+    .toolbar > input { flex: 1 1 240px; width: auto; }
+    .toolbar > select { flex: 0 1 190px; width: auto; }
+    .toolbar > button { flex: 0 0 auto; }
+    .toolbar > span { min-width: 0; overflow-wrap: anywhere; }
+    .table-scroll { max-width: 100%; overflow: auto; margin: 12px 0 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
+    table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #444; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    td small { display: block; margin-top: 3px; overflow-wrap: anywhere; }
+    td button { min-height: 30px; margin: 0 4px 4px 0; padding: 4px 7px; font-size: 12px; white-space: nowrap; }
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 16px; margin: 18px 0; }
+    .form-grid label { display: block; min-width: 0; font-size: 13px; font-weight: 600; }
+    .form-grid label small { display: block; min-height: 18px; margin: 3px 0 6px; font-weight: 400; line-height: 1.4; }
+    .wide { grid-column: 1 / -1; }
+    details { margin: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    summary { padding: 9px 0; cursor: pointer; font-weight: 600; }
+    .help { display: inline-block; margin-left: 3px; color: var(--muted); font-weight: 400; cursor: help; }
+    .section-rule { margin: 20px 0; border: 0; border-top: 1px solid var(--line); }
+    footer { margin: 28px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding: 18px; }
+      .stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .topbar { min-height: 58px; padding: 10px 12px; }
+      .brand { display: block; }
+      .brand-title { display: block; margin-top: 2px; font-size: 17px; }
+      .topbar-note { max-width: 100px; text-align: right; }
+      .app-shell { display: block; padding: 12px; }
+      .sidebar { position: static; margin: 0 -12px 16px; padding: 0 12px 8px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+      .sidebar nav { display: flex; width: max-content; min-width: 100%; gap: 18px; }
+      .nav-group { flex: 0 0 auto; margin: 0; }
+      .nav-heading { margin-bottom: 4px; font-size: 10px; }
+      .nav-list { display: flex; gap: 4px; }
+      .nav-list button { min-height: 32px; padding: 5px 7px; font-size: 12px; white-space: nowrap; }
+      .nav-list button[aria-current="page"] { border-left: 0; border-bottom: 2px solid var(--ink); padding: 5px 7px 3px; background: transparent; }
+      .stats { gap: 10px 14px; margin-bottom: 18px; padding-bottom: 14px; }
+      .stat strong { font-size: 18px; }
+      .form-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .wide { grid-column: auto; }
+      .form-grid label small { min-height: 0; }
+      .toolbar { align-items: stretch; }
+      .toolbar > input, .toolbar > select, .toolbar > button { flex: 1 1 100%; width: 100%; }
+      .table-scroll { margin-right: -12px; }
+      .workspace h1 { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-name">SVEVI / LOCAL</span><span class="brand-title">Annotation resources</span></div>
+    <span class="topbar-note">Single-admin console</span>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <nav aria-label="Resource manager">
+        <div class="nav-group">
+          <p class="nav-heading">Resource library</p>
+          <div class="nav-list">
+            <button type="button" data-tab="installed" aria-current="page">Installed</button>
+            <button type="button" data-tab="official">Official catalog</button>
+          </div>
+        </div>
+        <div class="nav-group">
+          <p class="nav-heading">Import and discovery</p>
+          <div class="nav-list">
+            <button type="button" data-tab="importer">Add a resource</button>
+            <button type="button" data-tab="discovery">Local files</button>
+          </div>
+        </div>
+        <div class="nav-group">
+          <p class="nav-heading">Operations</p>
+          <div class="nav-list">
+            <button type="button" data-tab="jobs">Jobs and SVEvi</button>
+            <button type="button" data-tab="tutorial">Guide</button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+    <main class="content">
+      <div id="message" class="status" role="status" aria-live="polite">Connecting to the local manager...</div>
+      <div class="stats" aria-label="Repository summary">
+        <div class="stat"><strong id="installedCount">-</strong>Installed versions</div>
+        <div class="stat"><strong id="activeCount">-</strong>Active versions</div>
+        <div class="stat"><strong id="bytesCount">-</strong>Shared query packages</div>
+        <div class="stat"><strong>Repository</strong><div id="repository"></div><small>ECC conversion archives are counted separately. Tasks pin resource versions.</small></div>
+      </div>
+
+      <section id="installed" class="workspace" aria-labelledby="installed-title">
+        <h1 id="installed-title">Installed resources</h1>
+        <p class="intro">Filter by assembly and category. Activating a new version does not change versions pinned by existing tasks.</p>
+        <div class="toolbar">
+          <input id="search" aria-label="Search installed resources" placeholder="Search name, version, assembly, or digest">
+          <select id="assemblyFilter" aria-label="Filter by assembly"><option value="">All assemblies</option></select>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+          <button type="button" id="refresh">Refresh list</button>
+        </div>
+        <div class="table-scroll"><table><thead><tr><th>Resource and version</th><th>Assembly and category</th><th>Records and size</th><th>Status</th><th>Actions</th></tr></thead><tbody id="packages"></tbody></table></div>
+        <div id="packageDetails"></div>
+      </section>
+
+      <section id="official" class="workspace" aria-labelledby="official-title" hidden>
+        <h1 id="official-title">Official catalog</h1>
+        <p class="intro">Find a trusted package and install it into the shared repository. Downloads, SHA-256 checks, and installation run as background jobs. Installed versions require explicit activation.</p>
+        <div class="notice" id="catalogNotice">The deployment administrator configures the catalog URL, public key, and allowed download hosts. No server is assumed by default.</div>
+        <div class="toolbar"><input id="officialSearch" aria-label="Search official resources" placeholder="Search name, assembly, or version"><button type="button" id="sync">Refresh catalog</button></div>
+        <div class="table-scroll"><table><thead><tr><th>Resource and version</th><th>Assembly and model</th><th>Download size and license</th><th>Action</th></tr></thead><tbody id="catalog"></tbody></table></div>
+      </section>
+
+      <section id="importer" class="workspace" aria-labelledby="importer-title" hidden>
+        <h1 id="importer-title">Add a custom resource</h1>
+        <p class="intro">Standard input is UTF-8 TSV. Lines beginning with <code>#</code> are comments; the first non-empty, non-comment line is the header. The ID field is required for display and may repeat.</p>
+        <div class="notice">Interval columns: contig, startPos, endPosition, ID. Point columns: contig, startPos, ID. Coordinates default to 1-based inclusive. BED, GTF, VCF, and complex ECC files require their dedicated converters.</div>
+        <form id="importForm">
+          <div class="form-grid">
+            <label>Resource file *<small>TSV only. Browser uploads are limited to 500 MiB. Use the CLI for larger files.</small><input type="file" id="source" accept=".tsv" required></label>
+            <label>Resource ID *<small>ASCII letters, digits, underscore, period, or hyphen.</small><input id="resourceId" value="custom_resource" required></label>
+            <label>Display name<input id="resourceLabel" value="Custom resource"></label>
+            <label>Version coordinate *<small>namespace:name:version. Existing coordinates cannot be replaced.</small><input id="coordinate" value="local:custom_resource:v1" required></label>
+            <label>Reference assembly *<small>Exact assembly version. Coordinates are not converted automatically.</small><input id="assembly" value="GRCh38" list="assemblies" required><datalist id="assemblies"><option>GRCh38</option><option>GRCh37</option><option>T2T-CHM13v2.0</option></datalist></label>
+            <label>Record model <span class="help" title="Point represents a single coordinate, such as a GWAS association. Interval represents a genomic range, such as a regulatory element. Gene features keep gene and transcript hierarchy and use a dedicated converter." aria-label="Record model help">?</span><select id="model"><option value="interval">Interval</option><option value="point">Point</option></select></label>
+            <label>Biological category<select id="category"><option value="interval">Interval Feature</option><option value="regulatory">Regulatory</option><option value="gwas">GWAS / Association</option><option value="clinical">Clinical Evidence</option><option value="other">Other</option></select></label>
+            <label>Redistribution license *<select id="license"><option value="local-only">Local use only; redistribution not allowed</option><option value="allowed">Redistribution permission verified</option><option value="recipe-only">Build recipe may be distributed only</option></select></label>
+            <label>Reference FAI file<small>Read the first two columns into the contig length map below.</small><input id="fai" type="file" accept=".fai,.tsv,.txt"></label>
+            <label class="wide">Reference contig length map *<small>JSON or one contig and length per tab-separated line. Must match the selected assembly; chr1 is not renamed to 1.</small><textarea id="contigs" placeholder='{"chr1":248956422,"chr2":242193529}' required></textarea></label>
+          </div>
+          <details>
+            <summary>Advanced settings: delimiter, columns, coordinates, and field types</summary>
+            <div class="form-grid">
+              <label>Comment prefix<input id="comment" value="#"></label>
+              <label>Delimiter<select id="delimiter"><option value="TAB">Tab</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="|">Pipe</option></select></label>
+              <label>Source coordinate system<select id="coordinates"><option value="1-based-inclusive">1-based inclusive</option><option value="0-based-half-open">0-based half-open</option></select></label>
+              <label class="wide">Column mapping JSON<small>Leave blank for standard column order. Use a column name or zero-based index, for example {"contig":"CHROM","start":"POS","id":"SNP"}.</small><textarea id="columns" placeholder="{}"></textarea></label>
+              <label class="wide">ECC field type JSON<small>Default is string; coordinates use int32 and source line numbers use int64. Supported types: string, int32, int64, float64. Keep very small P values as strings. Raw source values are retained.</small><textarea id="types" placeholder='{"sample_count":"int32","effect_size":"float64"}'></textarea></label>
+            </div>
+          </details>
+          <div class="toolbar">
+            <button class="primary" type="submit">Upload and preview</button>
+            <button type="button" id="build" disabled>Build resource</button>
+            <button type="button" id="downloadRecipe">Download CLI recipe</button>
+          </div>
+        </form>
+        <div id="preview"></div>
+      </section>
+
+      <section id="discovery" class="workspace" aria-labelledby="discovery-title" hidden>
+        <h1 id="discovery-title">Local files</h1>
+        <p class="intro">Only configured roots are scanned. Refresh reads file metadata without reopening every large resource and never activates a file. Existing ECC files require a dedicated schema before they can be used.</p>
+        <div class="toolbar"><button type="button" id="scan">Refresh file index</button><span class="muted" id="roots"></span></div>
+        <p id="discoverySummary" class="muted" role="status"></p>
+        <div class="table-scroll"><table><thead><tr><th>File</th><th>Size</th><th>Status</th></tr></thead><tbody id="discovered"></tbody></table></div>
+      </section>
+
+      <section id="jobs" class="workspace" aria-labelledby="jobs-title" hidden>
+        <h1 id="jobs-title">Jobs and SVEvi integration</h1>
+        <p class="intro">Resource jobs run one at a time, with a queue limit of 16. Failed jobs retain their error details. Source files are not deleted automatically.</p>
+        <div class="toolbar"><button type="button" id="refreshJobs">Refresh jobs</button><button class="primary" type="button" id="link">Create GRCh38 SVEvi configuration</button></div>
+        <div class="notice">Integration reuses the central registry and pinned resource versions. This action only creates configuration arguments; it does not change or restart SVEvi. Public web resource management remains disabled.</div>
+        <div class="table-scroll"><table><thead><tr><th>Job</th><th>Type and status</th><th>Result or error</th></tr></thead><tbody id="jobList"></tbody></table></div>
+      </section>
+
+      <section id="tutorial" class="workspace" aria-labelledby="tutorial-title" hidden>
+        <h1 id="tutorial-title">Resource guide</h1>
+        <h2>Record model and category</h2>
+        <p>Point describes evidence at one coordinate; Interval describes a genomic range. Category describes biological use, while assembly identifies the coordinate reference. These are separate properties. The generic converter does not build reference genomes, GTF hierarchy models, or dbNSFP-specific summaries; use their dedicated paths.</p>
+        <h2>Preview, build, and activate</h2>
+        <p>Preview up to 20 rows, then confirm columns and normalized coordinates. A full validation and disk sort precede Java ECC output with typed fields and contig record ranges. The shared query package is built and verified before manual activation. File discovery does not import a resource, and refreshing the list does not scan large files.</p>
+        <h2>Data integrity and versions</h2>
+        <p>Source associations and attributes are preserved; duplicate IDs are not merged. P values remain text by default so values such as <code>1e-400</code> are not rounded to zero. New versions use new coordinates, and existing tasks continue using their pinned versions. Never use GRCh37 coordinates as GRCh38.</p>
+        <h2>Deployment and large files</h2>
+        <p>See <code>README.md</code> in this directory for startup, SSH forwarding, and CLI instructions. The manager listens on loopback, and the token stays in the current tab's memory. Use the CLI for large files to avoid an extra browser upload copy. An administrator must configure the official catalog signing key.</p>
+      </section>
+
+      <footer>Local single-admin tool. Do not expose it as a public upload service. Existing annotation tasks and resource files are not removed automatically.</footer>
+    </main>
+  </div>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const token = new URLSearchParams(location.hash.slice(1)).get('token');
+    history.replaceState(null, '', location.pathname);
+    let packages = [], catalog = [], upload = null, verifiedRecipe = null, pending = false;
+    const categories = {reference_genome:'Reference Genome',gene:'Gene / transcript',interval:'Interval Feature',regulatory:'Regulatory',conservation:'Conservation',known_sv:'Known SV',gwas:'GWAS',clinical:'Clinical',other:'Other'};
+
+    function msg(text, error = false) {
+      $('message').textContent = text;
+      $('message').className = 'status' + (error ? ' error' : '');
+    }
+    function size(bytes) {
+      return bytes >= 1e9 ? (bytes / 1e9).toFixed(2) + ' GB' : bytes >= 1e6 ? (bytes / 1e6).toFixed(2) + ' MB' : (bytes / 1024).toFixed(1) + ' KB';
+    }
+    function node(tag, text) {
+      const element = document.createElement(tag);
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+    async function api(path, body, raw = false) {
+      const headers = {Authorization: 'Bearer ' + token};
+      if (body !== undefined && !raw) headers['Content-Type'] = 'application/json';
+      const response = await fetch(path, {method: body === undefined ? 'GET' : 'POST', headers, body: body === undefined ? undefined : raw ? body : JSON.stringify(body)});
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error || response.statusText);
+      return data;
+    }
+    async function guarded(action) {
+      try { await action(); } catch (error) { msg(error.message, true); }
+    }
+    function switchTab(id) {
+      document.querySelectorAll('.workspace').forEach(section => { section.hidden = section.id !== id; });
+      document.querySelectorAll('[data-tab]').forEach(button => {
+        if (button.dataset.tab === id) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+    }
+    document.querySelectorAll('[data-tab]').forEach(button => { button.onclick = () => switchTab(button.dataset.tab); });
+    function actionButton(text, action, variant = 'secondary') {
+      const button = node('button', text);
+      button.type = 'button';
+      button.className = variant;
+      button.onclick = () => guarded(action);
+      return button;
+    }
+    function renderPackages() {
+      const search = $('search').value.toLowerCase(), assembly = $('assemblyFilter').value, category = $('categoryFilter').value;
+      const body = $('packages');
+      body.replaceChildren();
+      for (const resource of packages) {
+        if (assembly && resource.assembly !== assembly || category && resource.category !== category || search && !JSON.stringify(resource).toLowerCase().includes(search)) continue;
+        const row = node('tr'), title = node('td');
+        title.append(node('b', resource.label), node('div', resource.coordinate), node('small', resource.digest.slice(0, 16) + '...'));
+        row.append(title, node('td', resource.assembly + ' / ' + (categories[resource.category] || resource.category)));
+        row.append(node('td', (resource.recordCount || 0).toLocaleString() + ' / ' + size(Object.values(resource.files).reduce((sum, file) => sum + file.bytes, 0))));
+        row.append(node('td', resource.active ? 'Active' : 'Installed'));
+        const actions = node('td');
+        const operation = resource.active ? 'deactivate' : 'activate';
+        actions.append(actionButton(resource.active ? 'Deactivate' : 'Activate', () => runOperation(operation, resource.digest)));
+        actions.append(actionButton('Verify', () => runOperation('verify', resource.digest)));
+        actions.append(actionButton('Details', () => { $('packageDetails').replaceChildren(node('pre', JSON.stringify(resource, null, 2))); }));
+        const remove = actionButton('Remove', async () => {
+          if (confirm('Remove this version only if no task references it?\n' + resource.coordinate)) await runOperation('remove', resource.digest);
+        }, 'danger');
+        actions.append(remove);
+        row.append(actions);
+        body.append(row);
+      }
+      if (!body.children.length) {
+        const row = node('tr'), cell = node('td', 'No installed resources match these filters. Install one from the catalog or add a custom resource.');
+        cell.colSpan = 5;
+        row.append(cell);
+        body.append(row);
+      }
+    }
+    function filterOptions(id, values, labels) {
+      const selected = $(id).value;
+      const firstLabel = id === 'assemblyFilter' ? 'All assemblies' : 'All categories';
+      $(id).replaceChildren(node('option', firstLabel));
+      $(id).firstChild.value = '';
+      [...new Set(values)].sort().forEach(value => {
+        const option = node('option', labels?.[value] || value);
+        option.value = value;
+        $(id).append(option);
+      });
+      $(id).value = values.includes(selected) ? selected : '';
+    }
+    async function loadPackages() {
+      packages = await api('/api/packages');
+      $('installedCount').textContent = packages.length;
+      $('activeCount').textContent = packages.filter(resource => resource.active).length;
+      $('bytesCount').textContent = size(packages.reduce((sum, resource) => sum + Object.values(resource.files).reduce((n, file) => n + file.bytes, 0), 0));
+      filterOptions('assemblyFilter', packages.map(resource => resource.assembly));
+      filterOptions('categoryFilter', packages.map(resource => resource.category), categories);
+      renderPackages();
+    }
+    async function runOperation(action, reference) {
+      await api('/api/' + action, {reference});
+      pending = true;
+      msg('Submitted ' + action + ' job. Check the Jobs page for its status.');
+      await loadJobs();
+    }
+    function recipe() {
+      let contigs;
+      const raw = $('contigs').value.trim();
+      if (raw.startsWith('{')) contigs = JSON.parse(raw);
+      else {
+        contigs = {};
+        for (const line of raw.split(/\r?\n/)) {
+          const fields = line.trim().split(/\s+/);
+          if (fields.length < 2 || !Number.isSafeInteger(Number(fields[1])) || Object.hasOwn(contigs, fields[0])) throw Error('Invalid contig map or duplicate contig name.');
+          contigs[fields[0]] = Number(fields[1]);
+        }
+      }
+      return {id:$('resourceId').value.trim(),coordinate:$('coordinate').value.trim(),label:$('resourceLabel').value.trim(),assembly:$('assembly').value.trim(),model:$('model').value,category:$('category').value,contigs,license:{redistribution:$('license').value},commentPrefix:$('comment').value,delimiter:$('delimiter').value === 'TAB' ? '\t' : $('delimiter').value,coordinateSystem:$('coordinates').value,columns:JSON.parse($('columns').value || '{}'),fieldTypes:JSON.parse($('types').value || '{}')};
+    }
+    $('importForm').addEventListener('input', () => { $('build').disabled = true; verifiedRecipe = null; });
+    $('fai').onchange = () => guarded(async () => {
+      const file = $('fai').files[0];
+      if (file.size > 4 * 1024 ** 2) throw Error('FAI file exceeds 4 MiB. Use the CLI to prepare the recipe.');
+      $('contigs').value = (await file.text()).trim().split(/\r?\n/).map(line => line.split('\t').slice(0, 2).join('\t')).join('\n');
+    });
+    $('importForm').onsubmit = event => {
+      event.preventDefault();
+      guarded(async () => {
+        const file = $('source').files[0];
+        if (file.size > 500 * 1024 ** 2) throw Error('Browser upload exceeds 500 MiB. Use the CLI instead.');
+        const config = recipe();
+        $('build').disabled = true;
+        msg('Uploading and preparing preview...');
+        const result = await api('/api/upload?name=' + encodeURIComponent(file.name), file, true);
+        upload = result.uploadId;
+        const data = await api('/api/preview', {uploadId: upload, recipe: config});
+        $('preview').replaceChildren(node('p', data.warning));
+        const wrapper = node('div');
+        wrapper.className = 'table-scroll';
+        const table = node('table'), head = node('thead'), header = node('tr');
+        data.columns.forEach(column => header.append(node('th', column + ' [' + data.fieldTypes[column] + ']')));
+        head.append(header);
+        table.append(head);
+        const body = node('tbody');
+        data.rows.forEach(values => {
+          const row = node('tr');
+          values.forEach(value => row.append(node('td', value)));
+          body.append(row);
+        });
+        table.append(body);
+        wrapper.append(table);
+        $('preview').append(wrapper, node('pre', JSON.stringify(data.coordinates, null, 2)));
+        verifiedRecipe = JSON.stringify(config);
+        $('build').disabled = false;
+        msg('Preview is ready. Check the source values and normalized coordinates before building.');
+      });
+    };
+    $('build').onclick = () => guarded(async () => {
+      const config = recipe();
+      if (!verifiedRecipe || verifiedRecipe !== JSON.stringify(config)) throw Error('The recipe changed. Run the preview again.');
+      const result = await api('/api/build', {uploadId: upload, recipe: config});
+      $('build').disabled = true;
+      pending = true;
+      switchTab('jobs');
+      msg('Build job submitted: ' + result.jobId);
+      await loadJobs();
+    });
+    $('downloadRecipe').onclick = () => guarded(async () => {
+      const blob = new Blob([JSON.stringify(recipe(), null, 2) + '\n'], {type: 'application/json'});
+      const url = URL.createObjectURL(blob), link = node('a');
+      link.href = url;
+      link.download = 'resource-recipe.json';
+      link.click();
+      URL.revokeObjectURL(url);
+      msg('Recipe downloaded. Use it with the CLI.');
+    });
+    function renderCatalog() {
+      const body = $('catalog');
+      body.replaceChildren();
+      for (const resource of catalog) {
+        if (!JSON.stringify(resource).toLowerCase().includes($('officialSearch').value.toLowerCase())) continue;
+        const row = node('tr'), actions = node('td');
+        row.append(node('td', resource.label + ' / ' + resource.coordinate));
+        row.append(node('td', resource.assembly + ' / ' + resource.recordModel));
+        row.append(node('td', size(resource.size) + ' / ' + resource.license.redistribution));
+        actions.append(actionButton('Download and install', async () => {
+          await api('/api/install', {digest: resource.packageDigest});
+          pending = true;
+          msg('Install job submitted. Check the Jobs page for its status.');
+          await loadJobs();
+        }, 'primary'));
+        row.append(actions);
+        body.append(row);
+      }
+    }
+    async function loadDiscovery() {
+      const data = await api('/api/discovery');
+      $('discoverySummary').textContent = data.files.length + ' candidate files; ' + (data.changed || 0) + ' changed since the last scan.' + (data.errors?.length ? ' Scan issues: ' + data.errors.join('; ') : '');
+      $('discovered').replaceChildren();
+      for (const file of data.files) {
+        const row = node('tr');
+        row.append(node('td', file.path), node('td', size(file.bytes)), node('td', file.status + ' / Not verified'));
+        $('discovered').append(row);
+      }
+      if (data.truncated) msg('The scan reached its file limit. Narrow the configured roots and try again.', true);
+    }
+    async function loadJobs() {
+      const data = await api('/api/jobs');
+      $('jobList').replaceChildren();
+      pending = data.some(job => ['QUEUED','RUNNING','DOWNLOADING','NORMALIZING','INDEXING','VERIFIED'].includes(job.status));
+      for (const job of data.slice(0, 50)) {
+        const row = node('tr'), detailCell = node('td'), detail = node('details');
+        detail.append(node('summary', job.error || 'View result and parameters'), node('pre', JSON.stringify(job, null, 2)));
+        detailCell.append(detail);
+        row.append(node('td', job.id.slice(0, 12)), node('td', job.kind + ' / ' + job.status), detailCell);
+        $('jobList').append(row);
+      }
+    }
+    for (const id of ['search', 'assemblyFilter', 'categoryFilter']) $(id).addEventListener('input', renderPackages);
+    $('officialSearch').oninput = renderCatalog;
+    $('refresh').onclick = () => guarded(async () => { await loadPackages(); msg('Installed resource list refreshed. Large resource files were not scanned.'); });
+    $('refreshJobs').onclick = () => guarded(loadJobs);
+    $('sync').onclick = () => guarded(async () => { await api('/api/sync', {}); pending = true; msg('Fetching and verifying the signed catalog...'); await loadJobs(); });
+    $('scan').onclick = () => guarded(async () => { await api('/api/discover', {}); pending = true; msg('File metadata scan submitted.'); await loadJobs(); });
+    $('link').onclick = () => guarded(async () => { await api('/api/linkage', {assembly: 'GRCh38'}); pending = true; msg('Checking active versions and preparing integration arguments...'); await loadJobs(); });
+    guarded(async () => {
+      if (!token) throw Error('Local manager token is missing. Reopen the complete link printed by the startup command.');
+      const status = await api('/api/status');
+      $('repository').textContent = status.repository;
+      $('roots').textContent = status.discoveryRoots.join(', ') || 'No scan roots configured. Add --root when starting the manager.';
+      $('sync').disabled = !status.catalogConfigured;
+      if (!status.catalogConfigured) $('catalogNotice').textContent = 'The official catalog is not configured. Set its signed catalog URL, public key, key ID, and allowed hosts, then restart the manager. No external request is sent until configured.';
+      await loadPackages();
+      catalog = (await api('/api/catalog')).resources;
+      renderCatalog();
+      await loadDiscovery();
+      await loadJobs();
+      msg('Connected to the local repository. The token was removed from the address bar. Reopen the startup link after a page refresh.');
+    });
+    setInterval(() => {
+      if (pending && !document.hidden) guarded(async () => {
+        await loadJobs();
+        if (!pending) {
+          await loadPackages();
+          await loadDiscovery();
+          catalog = (await api('/api/catalog')).resources;
+          renderCatalog();
+          msg('Background jobs have finished. Check the Jobs page for completion or failure details.');
+        }
+      });
+    }, 3000);
+  </script>
+</body>
+</html>

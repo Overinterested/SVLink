@@ -1,0 +1,11 @@
+name: svevi-local
+channels:
+  - https://conda.anaconda.org/conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - openjdk=17
+  - maven=3.9
+  - nodejs=22
+  - openssl>=3
+  - pip

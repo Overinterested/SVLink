@@ -1,0 +1,12 @@
+{
+  "id": "demo_interval",
+  "coordinate": "local:demo_interval:v1",
+  "label": "Demo interval features",
+  "assembly": "GRCh38",
+  "model": "interval",
+  "category": "regulatory",
+  "coordinateSystem": "1-based-inclusive",
+  "contigs": {"chr1": 248956422, "chr2": 242193529},
+  "license": {"redistribution": "local-only"},
+  "fieldTypes": {"score": "float64"}
+}

@@ -1,0 +1,5 @@
+# Demonstration only; no biological association asserted.
+contig	startPos	ID	PValue	sample_count	trait
+chr2	20	rs_demo	1e-400	1200	Example trait B
+chr1	12	rs_demo	0.01	800	Example trait A
+chr1	12	rs_demo	0.02	900	Another association

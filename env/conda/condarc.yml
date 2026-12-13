@@ -1,0 +1,7 @@
+# Use with command-local CONDARC; other Conda configuration can still merge.
+# environment.yml's literal URL and nodefaults select the solver channels.
+channels:
+  - https://conda.anaconda.org/conda-forge
+channel_alias: https://conda.anaconda.org
+channel_priority: strict
+ssl_verify: true

@@ -1,0 +1,533 @@
+{
+  "genomeBuild": "GRCh38",
+  "variantCount": 2000,
+  "sampleCount": 0,
+  "samples": [],
+  "datasetType": "ANNOTATED_SV",
+  "svTypeCounts": {
+    "DEL": 1012,
+    "INS": 930,
+    "DUP": 47,
+    "INV": 11
+  },
+  "chromosomeCounts": {
+    "1": 140,
+    "10": 92,
+    "11": 86,
+    "13": 64,
+    "12": 79,
+    "14": 62,
+    "15": 47,
+    "16": 56,
+    "17": 75,
+    "18": 56,
+    "19": 92,
+    "2": 165,
+    "20": 75,
+    "21": 42,
+    "22": 42,
+    "4": 96,
+    "3": 115,
+    "5": 113,
+    "6": 99,
+    "7": 128,
+    "8": 103,
+    "9": 71,
+    "X": 102
+  },
+  "lengthBins": {
+    "50-999 bp": 1768,
+    "10-99.9 kb": 29,
+    "1-9.9 kb": 198,
+    "100-999.9 kb": 5
+  },
+  "alleleFrequencyBins": {
+    "Missing": 2000
+  },
+  "carrierBins": {
+    "Not calculable": 2000
+  },
+  "filterCounts": {
+    "PASS": 2000
+  },
+  "qualityCounts": {
+    "MISSING": 2000
+  },
+  "alleleFrequencyStatusCounts": {
+    "missing": 2000
+  },
+  "totalLength": 3343744,
+  "meanLength": 1671.87,
+  "passCount": 2000,
+  "filteredCount": 0,
+  "unassessedFilterCount": 0,
+  "geneCount": 2685,
+  "annotationHitCount": 269143,
+  "candidateAnnotationHitCount": 269143,
+  "annotatedVariantCount": 2000,
+  "resourceCoverage": [
+    {
+      "resource": "ClinVar SV",
+      "resourceId": "clinvar",
+      "hitCount": 9,
+      "uniqueRecordCount": 9,
+      "overlappingVariantCount": 9
+    },
+    {
+      "resource": "ClinGen gene dosage",
+      "resourceId": "clingen_gene",
+      "hitCount": 119,
+      "uniqueRecordCount": 97,
+      "overlappingVariantCount": 118
+    },
+    {
+      "resource": "ClinGen region dosage",
+      "resourceId": "clingen_region",
+      "hitCount": 131,
+      "uniqueRecordCount": 53,
+      "overlappingVariantCount": 129
+    },
+    {
+      "resource": "ClinGen recurrent CNV",
+      "resourceId": "clingen_cnv",
+      "hitCount": 120,
+      "uniqueRecordCount": 64,
+      "overlappingVariantCount": 70
+    },
+    {
+      "resource": "EnhancerDB2",
+      "resourceId": "enhancerdb2",
+      "hitCount": 8658,
+      "uniqueRecordCount": 8534,
+      "overlappingVariantCount": 748
+    },
+    {
+      "resource": "GENCODE",
+      "resourceId": "gene",
+      "hitCount": 26354,
+      "uniqueRecordCount": 23688,
+      "overlappingVariantCount": 1408
+    },
+    {
+      "resource": "RefSeq",
+      "resourceId": "refseq",
+      "hitCount": 12222,
+      "uniqueRecordCount": 10632,
+      "overlappingVariantCount": 1127
+    },
+    {
+      "resource": "cytoBand",
+      "resourceId": "cytoBand",
+      "hitCount": 2000,
+      "uniqueRecordCount": 631,
+      "overlappingVariantCount": 2000
+    },
+    {
+      "resource": "UCSC genomicSuperDups",
+      "resourceId": "ucsc_segdup",
+      "hitCount": 1740,
+      "uniqueRecordCount": 1532,
+      "overlappingVariantCount": 234
+    },
+    {
+      "resource": "UCSC RepeatMasker",
+      "resourceId": "ucsc_rmsk",
+      "hitCount": 7125,
+      "uniqueRecordCount": 7115,
+      "overlappingVariantCount": 1222
+    },
+    {
+      "resource": "gnomAD",
+      "resourceId": "gnomad_sv",
+      "hitCount": 83217,
+      "uniqueRecordCount": 19931,
+      "overlappingVariantCount": 1998
+    },
+    {
+      "resource": "HGSVC3 INS/DEL",
+      "resourceId": "hgsvc3_insdel",
+      "hitCount": 2413,
+      "uniqueRecordCount": 2379,
+      "overlappingVariantCount": 937
+    },
+    {
+      "resource": "HGSVC3 INV",
+      "resourceId": "hgsvc3_inv",
+      "hitCount": 67,
+      "uniqueRecordCount": 39,
+      "overlappingVariantCount": 63
+    },
+    {
+      "resource": "dbVar nstd102",
+      "resourceId": "dbvar_nstd102",
+      "hitCount": 116595,
+      "uniqueRecordCount": 20135,
+      "overlappingVariantCount": 1995
+    },
+    {
+      "resource": "dbVar nstd186",
+      "resourceId": "dbvar_nstd186",
+      "hitCount": 1528,
+      "uniqueRecordCount": 1419,
+      "overlappingVariantCount": 655
+    },
+    {
+      "resource": "ENCODE cCRE",
+      "resourceId": "encode",
+      "hitCount": 2550,
+      "uniqueRecordCount": 2547,
+      "overlappingVariantCount": 551
+    },
+    {
+      "resource": "1000G SV",
+      "resourceId": "1000g_sv",
+      "hitCount": 2798,
+      "uniqueRecordCount": 1885,
+      "overlappingVariantCount": 1317
+    },
+    {
+      "resource": "UCSC gap (archived optional)",
+      "resourceId": "ucsc_gap",
+      "hitCount": 0,
+      "uniqueRecordCount": 0,
+      "overlappingVariantCount": 0
+    },
+    {
+      "resource": "GWAS Catalog",
+      "resourceId": "gwas_catalog",
+      "hitCount": 1497,
+      "uniqueRecordCount": 1497,
+      "overlappingVariantCount": 81
+    }
+  ],
+  "annotationResources": [
+    "ClinVar SV",
+    "ClinGen gene dosage",
+    "ClinGen region dosage",
+    "ClinGen recurrent CNV",
+    "EnhancerDB2",
+    "GENCODE",
+    "RefSeq",
+    "cytoBand",
+    "UCSC genomicSuperDups",
+    "UCSC RepeatMasker",
+    "gnomAD",
+    "HGSVC3 INS/DEL",
+    "HGSVC3 INV",
+    "dbVar nstd102",
+    "dbVar nstd186",
+    "ENCODE cCRE",
+    "1000G SV",
+    "UCSC gap (archived optional)",
+    "GWAS Catalog"
+  ],
+  "resourceVariantTypeCounts": {
+    "ClinVar SV": {
+      "DEL": 7,
+      "INS": 1,
+      "INV": 1
+    },
+    "ClinGen gene dosage": {
+      "DEL": 56,
+      "DUP": 7,
+      "INS": 55
+    },
+    "ClinGen region dosage": {
+      "DEL": 71,
+      "DUP": 3,
+      "INS": 54,
+      "INV": 1
+    },
+    "ClinGen recurrent CNV": {
+      "DEL": 35,
+      "DUP": 4,
+      "INS": 31
+    },
+    "EnhancerDB2": {
+      "DEL": 373,
+      "DUP": 29,
+      "INS": 339,
+      "INV": 7
+    },
+    "GENCODE": {
+      "DEL": 712,
+      "DUP": 36,
+      "INS": 651,
+      "INV": 9
+    },
+    "RefSeq": {
+      "DEL": 558,
+      "DUP": 32,
+      "INS": 530,
+      "INV": 7
+    },
+    "cytoBand": {
+      "DEL": 1012,
+      "DUP": 47,
+      "INS": 930,
+      "INV": 11
+    },
+    "UCSC genomicSuperDups": {
+      "DEL": 138,
+      "DUP": 4,
+      "INS": 90,
+      "INV": 2
+    },
+    "UCSC RepeatMasker": {
+      "DEL": 696,
+      "DUP": 36,
+      "INS": 479,
+      "INV": 11
+    },
+    "gnomAD": {
+      "DEL": 1010,
+      "DUP": 47,
+      "INS": 930,
+      "INV": 11
+    },
+    "HGSVC3 INS/DEL": {
+      "DEL": 574,
+      "DUP": 32,
+      "INS": 326,
+      "INV": 5
+    },
+    "HGSVC3 INV": {
+      "DEL": 32,
+      "DUP": 2,
+      "INS": 26,
+      "INV": 3
+    },
+    "dbVar nstd102": {
+      "DEL": 1008,
+      "DUP": 47,
+      "INS": 929,
+      "INV": 11
+    },
+    "dbVar nstd186": {
+      "DEL": 375,
+      "DUP": 20,
+      "INS": 256,
+      "INV": 4
+    },
+    "ENCODE cCRE": {
+      "DEL": 330,
+      "DUP": 33,
+      "INS": 180,
+      "INV": 8
+    },
+    "1000G SV": {
+      "DEL": 704,
+      "DUP": 40,
+      "INS": 564,
+      "INV": 9
+    },
+    "UCSC gap (archived optional)": {},
+    "GWAS Catalog": {
+      "DEL": 58,
+      "DUP": 19,
+      "INV": 4
+    }
+  },
+  "resourceTypeCounts": {
+    "ClinVar SV": {
+      "DEL": 7,
+      "INS": 1,
+      "INV": 1
+    },
+    "ClinGen gene dosage": {
+      "DEL": 57,
+      "DUP": 7,
+      "INS": 55
+    },
+    "ClinGen region dosage": {
+      "DEL": 71,
+      "DUP": 3,
+      "INS": 56,
+      "INV": 1
+    },
+    "ClinGen recurrent CNV": {
+      "DEL": 55,
+      "DUP": 7,
+      "INS": 58
+    },
+    "EnhancerDB2": {
+      "DEL": 3796,
+      "DUP": 918,
+      "INS": 3877,
+      "INV": 67
+    },
+    "GENCODE": {
+      "DEL": 11833,
+      "DUP": 3389,
+      "INS": 10565,
+      "INV": 567
+    },
+    "RefSeq": {
+      "DEL": 5327,
+      "DUP": 1786,
+      "INS": 5012,
+      "INV": 97
+    },
+    "cytoBand": {
+      "DEL": 1012,
+      "DUP": 47,
+      "INS": 930,
+      "INV": 11
+    },
+    "UCSC genomicSuperDups": {
+      "DEL": 1365,
+      "DUP": 20,
+      "INS": 353,
+      "INV": 2
+    },
+    "UCSC RepeatMasker": {
+      "DEL": 2900,
+      "DUP": 3559,
+      "INS": 483,
+      "INV": 183
+    },
+    "gnomAD": {
+      "DEL": 40093,
+      "DUP": 3924,
+      "INS": 38233,
+      "INV": 967
+    },
+    "HGSVC3 INS/DEL": {
+      "DEL": 1497,
+      "DUP": 396,
+      "INS": 509,
+      "INV": 11
+    },
+    "HGSVC3 INV": {
+      "DEL": 36,
+      "DUP": 2,
+      "INS": 26,
+      "INV": 3
+    },
+    "dbVar nstd102": {
+      "DEL": 57350,
+      "DUP": 3445,
+      "INS": 55430,
+      "INV": 370
+    },
+    "dbVar nstd186": {
+      "DEL": 957,
+      "DUP": 100,
+      "INS": 448,
+      "INV": 23
+    },
+    "ENCODE cCRE": {
+      "DEL": 961,
+      "DUP": 1331,
+      "INS": 180,
+      "INV": 78
+    },
+    "1000G SV": {
+      "DEL": 1484,
+      "DUP": 197,
+      "INS": 1089,
+      "INV": 28
+    },
+    "UCSC gap (archived optional)": {},
+    "GWAS Catalog": {
+      "DEL": 1152,
+      "DUP": 327,
+      "INV": 18
+    }
+  },
+  "knownSvCount": 45797,
+  "knownSvUniqueRecordCount": 45797,
+  "knownSvHitCount": 206627,
+  "knownSvOverlappingVariantCount": 2000,
+  "countDefinitions": {
+    "annotationHitCount": "Input sub-event / reference record relations matching the recorded export filters",
+    "annotatedVariantCount": "Distinct input records with relations matching the recorded export filters",
+    "resourceVariantTypeCounts": "Distinct input records per resource and input SV type",
+    "knownSvCount": "Distinct resource records, not input SVs; sources are not independent confirmations"
+  },
+  "geneEvidenceAvailable": [
+    "open_targets_disease",
+    "protein_coding"
+  ],
+  "openTargetsEvidence": {
+    "release": "26.09",
+    "policy": "germline-eva-pathogenic-reviewed-or-panelapp-green-v1",
+    "license": "CC0-1.0",
+    "geneCountBySource": {
+      "eva": 4919,
+      "genomics_england": 3956
+    },
+    "includedEvidence": {
+      "eva": "germline EVA records with pathogenic/likely pathogenic significance and criteria-provided or higher review confidence",
+      "genomics_england": "PanelApp green rating"
+    },
+    "excludedSources": [
+      "clingen",
+      "gene2phenotype",
+      "eva_somatic",
+      "gwas_credible_sets"
+    ],
+    "sources": [
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00000-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "066696d8e24d7ecae3fcf4fc1b33c1889be95a3633317caa3d59949000d78051",
+        "bytes": 32974120
+      },
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00001-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "4463df00410639c1f5151a17c61dbbe2197840215cada52553a6adb7e442c2f0",
+        "bytes": 32969227
+      },
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00002-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "a0b5af17debc60a3eddaf218e0f40b2c7d642efd24e6665c5521648d75fe663e",
+        "bytes": 32826980
+      },
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00003-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "3de3bf64b55872810b36c5c0e23b4d0da4b1a903f59c88e9168ba6a2405102d9",
+        "bytes": 32864457
+      },
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00004-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "eaf8edfd7ce49b786df433410a55ea328a706ed478bf33d28d94a699b0177982",
+        "bytes": 32988631
+      },
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00005-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "d836496ab6985194e9e10e5c0f8cf1da50445ae05f7f3c74ff90e6413f7e1570",
+        "bytes": 32926400
+      },
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00006-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "8fcaa164f17f6b780bcd0c91d9a5b2974b39718234afde492cd55448aac64efb",
+        "bytes": 32850249
+      },
+      {
+        "key": "platform/26.09/output/evidence_eva/part-00007-9429ac4d-fb22-48ca-a4c5-055db2b17418-c000.zstd.parquet",
+        "sha256": "25d23e33ac2e10492ff245fe446877d011cffeafdea5765f03a6b2c76f509b64",
+        "bytes": 32957058
+      },
+      {
+        "key": "platform/26.09/output/evidence_genomics_england/part-00000-c4d8100c-c9e2-43df-a7a3-9542c868d0e1-c000.zstd.parquet",
+        "sha256": "afb7ba1d01184996102151911dee1c7f67aaa1648ddf326bfd51743a7f4c8a2f",
+        "bytes": 2701120
+      },
+      {
+        "key": "platform/26.09/output/target/part-00000-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet",
+        "sha256": "80186f1c9919d5d1351f009253480fad93b3bb3e2de506d8948ed2126ac48cab",
+        "bytes": 7165956
+      },
+      {
+        "key": "platform/26.09/output/target/part-00001-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet",
+        "sha256": "a777ec38d5fbf6e6475d85158141c0a01f2c32cadc7f8769256eaab6e034e702",
+        "bytes": 7196171
+      },
+      {
+        "key": "platform/26.09/output/target/part-00002-ddfc1f8c-60a1-40fe-885a-2c1dd3f9a9c1-c000.zstd.parquet",
+        "sha256": "3621b2510eb3f9da9b533f40559b4f4de390fffc57935726a2b0eebcc40aa028",
+        "bytes": 7270990
+      }
+    ]
+  }
+}

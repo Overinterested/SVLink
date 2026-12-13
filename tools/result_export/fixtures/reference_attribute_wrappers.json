@@ -1,0 +1,28 @@
+{
+  "lifted1000g": {
+    "sourceAttributes": {
+      "END": "140000", "SVTYPE": "CNV", "CHR2": "chr1", "SVLEN": "112000",
+      "ALGORITHMS": "depth", "EVIDENCE": "BAF,RD", "AN": "6026", "AC": "1453", "AF": "0.241208",
+      "AFR_AF": "0.291716", "MALE_AF": "0.238973", "FEMALE_AF": "0.243478",
+      "REF": "N", "ALT": "<CNV>", "sourceRecordId": "HGSV_2",
+      "sourceAssembly": "GRCh38", "sourceContig": "chr1", "sourcePos": 28000,
+      "sourceCoordinateSystem": "1-based-inclusive"
+    },
+    "liftover": {"sourceAssembly": "GRCh38", "targetAssembly": "GRCh37", "sourceRow": 1, "sourceContig": "chr1", "sourceStart": 28000, "sourceEnd": 140000, "orientation": "+", "variantSemanticsValidated": false},
+    "SVTYPE": "CNV", "AN": "6026", "AC": "1453", "AF": "0.241208"
+  },
+  "liftedHgsvc": {
+    "sourceAttributes": {"ID": "chr1-10670-DEL-232", "VARTYPE": "SV", "SVTYPE": "DEL", "SVLEN": "-232", "SAMPLE": "NA18534-h1", "REF_SD": "1.00", "REF_TRF": true, "ALT": "C", "QUAL": ".", "FILTER": ".", "altIndex": 1, "sourceRecordId": "chr1-10670-DEL-232", "queryRule": "reference-interval", "referenceSpanRule": "POS+len(REF)-1", "referenceSpanPolicy": "vcf-record-anchor-inclusive/v1", "sourcePos": 10669, "sourceContig": "chr1", "sourceRow": 208, "sourceAssembly": "GRCh38", "sourceCoordinateSystem": "1-based-inclusive"},
+    "liftover": {"sourceAssembly": "GRCh38", "targetAssembly": "GRCh37", "sourceRow": 0, "sourceContig": "chr1", "sourceStart": 10669, "sourceEnd": 10901, "orientation": "+", "variantSemanticsValidated": false},
+    "SVTYPE": "DEL"
+  },
+  "liftedCcre": {
+    "sourceAttributes": {"sourceBedChrom": "chr1", "sourceBedStart": 10033, "sourceBedEnd": 10250, "name": "EH38E2776516", "score": "0", "strand": ".", "sourceThickStart": 10033, "sourceThickEnd": 10250, "itemRgb": "255,167,0", "ccreClass": "pELS", "originalRecord": "chr1\t10033\t10250\tEH38E2776516\t0\t.\t10033\t10250\t255,167,0\tpELS", "sourceContig": "chr1", "sourceRow": 1, "sourceAssembly": "GRCh38", "sourceCoordinateSystem": "0-based-half-open"},
+    "liftover": {"sourceAssembly": "GRCh38", "targetAssembly": "GRCh37", "sourceRow": 0, "sourceContig": "chr1", "sourceStart": 10034, "sourceEnd": 10250, "orientation": "+", "variantSemanticsValidated": false}
+  },
+  "segdup": {
+    "originalRecord": "585\\tchr1\\t10000\\t19844\\tchrX:156020216\\t0\\t-\\tchrX\\t156020216\\t156030574\\t10358\\t3851\\t1000\\tN/A\\tN/A\\tN/A\\tN/A\\talign_both/0014/both0071854\\t10437\\t20\\t672\\t9765\\t9598\\t167\\t107\\t60\\t0.982898\\t0.980889\\t0.0172999\\t0.0173215",
+    "sourceColumns": ["585", "chr1", "10000", "19844", "chrX:156020216", "0", "-", "chrX", "156020216", "156030574", "10358", "3851", "1000", "N/A", "N/A", "N/A", "N/A", "align_both/0014/both0071854", "10437", "20", "672", "9765", "9598", "167", "107", "60", "0.982898", "0.980889", "0.0172999", "0.0173215"],
+    "sourceContig": "chr1", "sourceRow": 3, "sourceAssembly": "GRCh38", "sourceCoordinateSystem": "0-based-half-open"
+  }
+}

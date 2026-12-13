@@ -1,0 +1,1 @@
+{"id":"custom-enhancers","coordinate":"local:custom-enhancers:1","label":"Custom enhancers","model":"interval","domain":"regulatory","format":"bed","assembly":"GRCh38","coordinateSystem":"0-based-half-open","contigs":{"chr1":248956422,"chr2":242193529},"aliases":{"1":"chr1","2":"chr2"},"columns":{"chrom":0,"start":1,"end":2,"id":3},"license":{"redistribution":"local-only"}}

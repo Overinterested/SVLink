@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --sdfa-navy: #26384a;
+  --sdfa-blue: #7d9bb5;
+  --sdfa-gray-100: #f5f7fa;
+  --sdfa-gray-200: #ebeef5;
+  --sdfa-gray-600: #909399;
+  --sdfa-radius: 3px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-width: 320px; font-family: 'Inter', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #26384a; background: #fff; -webkit-font-smoothing: antialiased; }
+#root { min-height: 100vh; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #fff; }
+::-webkit-scrollbar-thumb { background: #c0c4cc; border-radius: 3px; }
+.sdfa-main-inner { padding: 22px 0 38px; }
+.ant-card { border-radius: 12px; border: 1px solid #e6e1d9; box-shadow: 0 8px 24px rgba(38,56,74,.06); }
+.ant-card:hover { box-shadow: 0 12px 28px rgba(38,56,74,.1); }
+.ant-btn-primary { box-shadow: none; background: #d98c78; border-color: #d98c78; }
+.ant-btn-primary:hover { background: #c97966 !important; border-color: #c97966 !important; }
+.ant-tag { border-radius: 2px; }
+.ant-table-thead > tr > th { background: #f5f7fa !important; color: #47545d; }
+.ant-typography h1, .ant-typography h2, .ant-typography h3, .ant-typography h4, .ant-typography h5 { color: #314555; }
+.sdfa-page { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+.sdfa-section-title { color: #314555; font-size: 21px; font-weight: 600; margin-bottom: 18px; }
+.sdfa-section-subtitle { color: #909399; font-size: 14px; margin: -10px 0 18px; }

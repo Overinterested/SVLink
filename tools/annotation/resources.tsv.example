@@ -1,0 +1,7 @@
+# name<TAB>input<TAB>output<TAB>contigCol<TAB>startCol<TAB>endCol<TAB>idCol<TAB>flags
+# Coordinates are 1-based inclusive unless the final flags column contains zero-based.
+gencode_GRCh38	/data/sdfa-resources/GRCh38/raw/gencode.normalized.tsv	/data/sdfa-resources/GRCh38/ecc/gencode_GRCh38.ecc	0	1	2	3	header
+cytoBand_GRCh38	/data/sdfa-resources/GRCh38/raw/cytoBand.normalized.tsv	/data/sdfa-resources/GRCh38/ecc/cytoBand_GRCh38.ecc	0	1	2	3	header
+DGV_GRCh38	/data/sdfa-resources/GRCh38/raw/dgv.normalized.tsv	/data/sdfa-resources/GRCh38/ecc/DGV_GRCh38.ecc	0	1	2	3	4	header
+ClinVar_SV_GRCh38	/data/sdfa-resources/GRCh38/raw/clinvar_sv.normalized.tsv	/data/sdfa-resources/GRCh38/ecc/ClinVar_SV_GRCh38.ecc	0	1	2	3	4	header
+gnomAD_SV_GRCh38	/data/sdfa-resources/GRCh38/raw/gnomad_sv.normalized.tsv	/data/sdfa-resources/GRCh38/ecc/gnomAD_SV_GRCh38.ecc	0	1	2	3	4	header

@@ -1,0 +1,9 @@
+{
+  "resourceId": "ucsc_segdup",
+  "recordKey": "chr10:10000",
+  "recordId": "chr10:10000",
+  "rawAttributes": "chr18\t10028\t84190\tchr10:10000\t585 chr18 10027 84190 chr10:10000 0 + chr10 10000 84371 74371 5155 1000 N/A N/A N/A N/A align_both/0000/both0000026 76019 167 3504 72515 71006 1509 982 527 0.979191 0.976941 0.0211036 0.0211381",
+  "fields": [],
+  "parsedAttributes": {},
+  "attributePresentationVersion": 1
+}

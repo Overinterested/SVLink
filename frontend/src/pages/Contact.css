@@ -1,0 +1,39 @@
+.svevi-contact { padding: 28px 0 64px; color: #20252b; letter-spacing: 0; }
+.contact-title { margin: 0; letter-spacing: 0; }
+.contact-columns { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); gap: 64px; padding-top: 24px; }
+.svevi-contact h2 { font-size: 21px; font-weight: 600; margin: 0 0 20px; line-height: 1.4; }
+.contact-details dl { margin: 0; }
+.contact-details dt { color: #646d76; font-size: 13px; margin: 24px 0 6px; }
+.contact-details dt:first-child { margin-top: 0; }
+.contact-details dd { margin: 0; line-height: 1.7; font-size: 15px; overflow-wrap: anywhere; }
+.contact-details address { font-style: normal; }
+.contact-email { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.contact-website { display: flex; align-items: center; gap: 12px; }
+.contact-website a { min-width: 0; }
+.contact-group-logo { display: block; width: 92px; height: auto; flex-shrink: 0; }
+.contact-field-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.contact-feedback > .contact-muted { margin: -10px 0 24px; }
+.contact-muted { color: #626b74; font-size: 14px; line-height: 1.65; }
+.contact-privacy { color: #454f59; font-size: 13px; line-height: 1.6; margin: 22px 0 8px; }
+.contact-retention { font-size: 12px; margin: 0 0 18px; }
+.contact-submit-error { margin: 0 0 16px; }
+.contact-direct-email { margin: 24px 0 0; color: #626b74; font-size: 13px; }
+.contact-team { margin-top: 44px; padding-top: 32px; border-top: 1px solid #e7eaed; }
+.contact-member-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; max-width: 960px; }
+.contact-member img { display: block; width: 144px; max-width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 4px; background: #f4f5f6; }
+.contact-member h3 { font-size: 16px; line-height: 1.5; font-weight: 600; margin: 14px 0 5px; }
+.contact-member p { margin: 0; color: #626b74; font-size: 12px; line-height: 1.8; }
+.contact-member p span { display: block; }
+.svevi-contact a:focus-visible { outline: 2px solid #1677ff; outline-offset: 3px; }
+@media (max-width: 950px) {
+  .contact-columns { gap: 32px; }
+  .contact-member-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .svevi-contact { padding-top: 20px; }
+  .contact-columns { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 28px; }
+  .contact-field-pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .contact-member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .contact-member h3 { font-size: 15px; }
+  .contact-member img { width: 120px; }
+}

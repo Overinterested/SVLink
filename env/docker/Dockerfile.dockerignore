@@ -1,0 +1,8 @@
+*
+!pyproject.toml
+!tools/local/svevi_local/**
+!tools/result_export/**
+tools/local/svevi_local/__pycache__/**
+tools/result_export/__pycache__/**
+tools/result_export/.venv/**
+tools/result_export/test_*.py

@@ -1,0 +1,52 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const { pathToFileURL } = require('node:url');
+const repo = path.resolve(__dirname, '../..');
+const output = path.join(repo, 'data/qa/specialized-resources-20261112/browser');
+fs.mkdirSync(output, { recursive: true });
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE });
+  const evidence = { status: 'RUNNING', checks: [], errors: [] };
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    page.on('pageerror', error => evidence.errors.push(error.message));
+    await page.goto(pathToFileURL(path.join(repo, 'data/qa/specialized-resources-20261112/cn405-2000/index.html')).href);
+    assert.equal(await page.title(), 'SVEvi Example');
+    assert.equal(await page.locator('h1').innerText(), 'SVEvi Example');
+    assert.equal(await page.locator('#scope').isVisible(), false);
+    assert.equal(await page.locator('#summaryNotes').isVisible(), false);
+    await page.getByRole('button', { name: 'Variant explorer', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('#matching').textContent.includes('2,000'));
+    assert.equal(await page.locator('#variantTable tbody tr').count(), 25);
+    await page.screenshot({ path: path.join(output, 'example-desktop.png'), fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+    await page.screenshot({ path: path.join(output, 'example-mobile.png'), fullPage: true });
+    evidence.checks.push('Saved example name, hidden notices, 2,000 variants, desktop/mobile layout');
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.goto(pathToFileURL(path.join(repo, 'data/qa/specialized-resources-20261112/mixed-report/index.html')).href);
+    await page.getByRole('button', { name: 'Conservation', exact: true }).click();
+    await page.locator('#conservationSummary').getByText('phastCons', { exact: true }).waitFor();
+    assert.equal(await page.locator('#conservationSummary tbody tr').count(), 1);
+    assert.equal(await page.locator('#conservationSummary a[download]').count(), 0);
+    await page.screenshot({ path: path.join(output, 'score-summary.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Variant explorer', exact: true }).click();
+    await page.locator('[data-record^="hgnc:"]').first().click();
+    await page.waitForFunction(() => document.querySelector('#modalTitle').textContent.startsWith('Identifier context'));
+    await page.getByText('Original resource attributes', { exact: true }).waitFor();
+    assert.equal(await page.locator('#referenceLocus').count(), 0);
+    await page.screenshot({ path: path.join(output, 'identifier-detail.png'), fullPage: true });
+    await page.keyboard.press('Escape');
+    await page.locator('[data-record^="phastcons:"]').first().click();
+    await page.waitForFunction(() => document.querySelector('#modalTitle').textContent.startsWith('Reference score summary'));
+    await page.getByText('Original resource attributes', { exact: true }).waitFor();
+    assert.equal(await page.locator('#referenceLocus').count(), 0);
+    await page.screenshot({ path: path.join(output, 'score-detail.png'), fullPage: true });
+    evidence.checks.push('New score summary without invented legacy assets', 'Identifier/score details exclude interval locus', 'Lazily loaded real attribute files');
+    assert.deepEqual(evidence.errors, []);
+    evidence.status = 'PASSED';
+  } catch (error) { evidence.status = 'FAILED'; evidence.error = String(error.stack || error); throw error; }
+  finally { fs.writeFileSync(path.join(output, 'validation.json'), JSON.stringify(evidence, null, 2)); await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

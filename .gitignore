@@ -1,0 +1,80 @@
+### IntelliJ IDEA ###
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+.kotlin
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+# SVEvi: local IDE, libraries and generated output
+.idea/
+*.iml
+*.jar
+*.class
+*.war
+target/
+node_modules/
+dist/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.log
+*.db
+*.sqlite*
+*.mv.db
+*.tar.gz
+*.zip
+*.ecc
+/data/
+/backend/data/
+/backend/config/
+/env/annotation_resources_manage/_state/
+/frontend/public/examples/**
+!/frontend/public/examples/cn405-2000/
+!/frontend/public/examples/cn405-2000/index.html
+# Site-specific operations and offline downloads stay on the maintainer's machine.
+/env/server/
+/env/check_prod_postgres.py
+/tools/resource_manager/recovery-assets/
+/tools/golden/
+/tools/performance/
+/tools/deployment/*
+!/tools/deployment/package_local_release.py
+!/tools/deployment/test_package_local_release.py
+/docs/server-*.md
+/config/cn405-worker-benchmark.json
+!tools/resource_manager/assembly_completion.env
+/.local/
+.cache/
+/env/local_web_test.sh

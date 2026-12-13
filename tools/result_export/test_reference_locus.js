@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {pair,svg}=require('./reference-locus.js');
+const v={id:'SV1',chrom:'1',start:100,end:200,type:'DEL'},d={recordId:'ref1',referenceType:'DUP',referenceCoordinates:{chrom:'chr1',start:150,end:250}};
+assert.equal(pair(v,d).bp,51);assert.equal(pair(v,d).inputFraction,51/101);
+assert.equal(pair(v,{...d,referenceCoordinates:{chrom:'2',start:150,end:250}}).bp,0);
+assert.equal(pair(v,{...d,referenceCoordinates:{chrom:'1',start:200,end:250}}).bp,1);
+assert.equal(pair(v,{...d,referenceCoordinates:{chrom:'1',start:201,end:250}}).bp,0);
+const anchor=pair({...v,type:'INS'}, {...d,referenceCoordinates:{chrom:'1',start:90,end:150}});
+assert.equal(anchor.bp,1);assert.equal(anchor.status,'anchor');assert.equal(anchor.inputFraction,null);
+assert.equal(pair(v,{...d,referenceCoordinates:null}).bp,null);
+const drawing=svg(v,d);assert.equal((drawing.match(/class="pair-interval"/g)||[]).length,2);assert.ok(drawing.includes('Overlap: 51 bp'));assert.ok(drawing.includes('pair-overlap-band'));
+console.log('Reference pair locus: inclusive overlap, boundary, zero, missing and POS-anchor checks passed');

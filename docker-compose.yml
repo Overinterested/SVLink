@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${SDFA_DB_NAME:-sdfa_db}
+      POSTGRES_USER: ${SDFA_DB_USER:-sdfa}
+      POSTGRES_PASSWORD: ${SDFA_DB_PASSWORD:?Set SDFA_DB_PASSWORD before starting production services}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sdfa-network
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    image: svevi-web-backend:${SVEVI_WEB_TAG:-local}
+    build:
+      context: .
+      dockerfile: backend/docker/Dockerfile
+    expose:
+      - "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${SDFA_DB_NAME:-sdfa_db}
+      SPRING_DATASOURCE_USERNAME: ${SDFA_DB_USER:-sdfa}
+      SPRING_DATASOURCE_PASSWORD: ${SDFA_DB_PASSWORD:?Set SDFA_DB_PASSWORD before starting production services}
+      SVEVI_DB_DDL_AUTO: ${SVEVI_DB_DDL_AUTO:-validate}
+      JAVA_TOOL_OPTIONS: ${SVEVI_WEB_JAVA_OPTIONS:--Xms128m -Xmx2g -Djava.io.tmpdir=/data/tmp}
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_PORT: 8080
+      SDFA_ANNOTATION_CATALOG: /app/tools/annotation/resources.json
+      SDFA_ANNOTATION_RESOURCE_ROOT: /app/resources
+      SDFA_REPORT_SCRIPT: /app/tools/result_export/build_report.py
+      SDFA_EXPORT_SCRIPT: /app/tools/result_export/export_results.py
+      SDFA_COOKIES_SECURE: ${SDFA_COOKIES_SECURE:-true}
+      SDFA_CORS_ALLOWED_ORIGINS: ${SDFA_CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+    volumes:
+      - ${SVEVI_WEB_DATA_DIR:-web_data}:/data
+      - ${SVEVI_RESOURCE_ROOT:-./resources}:/app/resources:ro
+    networks:
+      - sdfa-network
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    image: svevi-web-frontend:${SVEVI_WEB_TAG:-local}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:${SVEVI_WEB_PORT:-3000}:80"
+    depends_on:
+      - backend
+    networks:
+      - sdfa-network
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  postgres_data:
+  web_data:
+
+networks:
+  sdfa-network:
+    driver: bridge

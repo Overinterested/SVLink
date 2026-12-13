@@ -1,0 +1,12 @@
+{
+  "id": "demo_point",
+  "coordinate": "local:demo_point:v1",
+  "label": "Demo point associations",
+  "assembly": "GRCh38",
+  "model": "point",
+  "category": "gwas",
+  "coordinateSystem": "1-based-inclusive",
+  "contigs": {"chr1": 248956422, "chr2": 242193529},
+  "license": {"redistribution": "local-only"},
+  "fieldTypes": {"sample_count": "int32"}
+}

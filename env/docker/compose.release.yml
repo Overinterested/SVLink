@@ -1,0 +1,6 @@
+# Use after compose.local.yml; run with --no-build to use published images.
+services:
+  backend:
+    image: wenjiepeng/svevi-local-backend:1.0.4
+  frontend:
+    image: wenjiepeng/svevi-local-frontend:1.0.4

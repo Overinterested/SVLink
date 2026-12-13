@@ -1,0 +1,72 @@
+# Copy to /etc/svevi/svevi-server.yml and edit values for this server.
+# Apply changes with a restart; the running process does not hot-reload this file.
+svevi:
+  product-name: SVEvi
+  logging:
+    slow-request-ms: 2000
+    # Enable briefly for a specific investigation; normal polling otherwise logs at DEBUG.
+    log-successful-requests: false
+  # Use an absolute GNU time executable inside the backend environment for process benchmarks.
+  benchmark:
+    gnu-time-path: ""
+  # Immutable resource models installed once; retain versions used by existing tasks.
+  gene-locus-root: /srv/svevi/resources/gene-locus-store
+  limits:
+    max-upload-bytes: 500000000
+    max-decompressed-bytes: 2147483648
+    max-input-records: 50000
+    max-sv-length-bp: 1000000
+    max-page-size: 100
+    max-queued-tasks: 500
+    max-active-jobs: 4
+    max-parallel-slots: 8
+    max-concurrent-result-reads: 16
+    max-reference-detail-reads: 16
+    heavy-io-concurrency: 4
+    download-concurrency: 10
+    stream-export-concurrency: 10
+    stream-export-max-rows: 1000000
+    stream-export-max-uncompressed-bytes: 2147483648
+    stream-export-timeout-sec: 900
+    # One ECC annotation JVM; shared by all resource workers. Not an RSS limit.
+    java-max-heap: 20g
+    java-active-processor-count: 4
+    task-timeout-sec: 3600
+    task-disk-quota-bytes: 21474836480
+    retention-days: 15
+    max-keep-days: 15
+    export-retention-hours: 2
+    disk-high-watermark: 0.80
+    disk-critical-watermark: 0.90
+    sqlite-query-timeout-sec: 15
+    sqlite-cache-kib: 4096
+    max-resource-threads: 4
+    result-read-wait-ms: 100
+    queue-poll-interval-ms: 2000
+    cleanup-interval-ms: 3600000
+    # Per-reference object limit in bytes (256 MiB; applies to writing and reading).
+    max-record-object-bytes: 268435456
+    # Maximum length of one string in task-local reference JSON. This parser-specific
+    # limit grows buffers on demand; the complete reference object remains capped
+    # separately by max-record-object-bytes.
+    max-result-json-string-chars: 96000000
+
+# Main service log: rotate daily or at 50 MB, gzip old segments,
+# retain up to 14 daily periods and 1 GB of archives (not a filesystem quota).
+logging:
+  file:
+    name: /var/lib/svevi/logs/svevi-web.log
+  level:
+    com.fudan.sdfa: INFO
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 14
+      total-size-cap: 1GB
+      clean-history-on-start: true
+
+# Example:
+# Set SVEVI_DB_URL/SVEVI_DB_USER/SVEVI_DB_PASSWORD privately first.
+# SPRING_PROFILES_ACTIVE=prod \
+# SPRING_CONFIG_ADDITIONAL_LOCATION=file:/etc/svevi/svevi-server.yml \
+# java -jar svevi-web-server.jar

@@ -1,0 +1,39 @@
+{
+  "schema": "svevi-legacy-coordinate-sources/v1",
+  "historicalManifest": "releases/2026-10-05/metadata/runs/20261004T175151Z-2570/download-manifest.tsv",
+  "resources": [
+    {
+      "id": "1000g_sv", "variant": "main", "release": "freeze_V3", "adapter": "vcf_sv",
+      "raw": "known_sv/1000g/1KGP_3202.gatksv_svtools_novelins.freeze_V3.wAF.vcf.gz",
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20210124.SV_Illumina_Integration/1KGP_3202.gatksv_svtools_novelins.freeze_V3.wAF.vcf.gz",
+      "bytes": 1810096553, "md5": "44be92aae63a812c19c2d6c91b22b4b9",
+      "sha256": "0b9a263579ff9d035da6d43861ed22c55e2bbf26e35ec91afc2ee7fdbf2c284f",
+      "assemblyEvidence": "VCF reference=file:///cromwell_root/human-b38/GRCh38DH/all_sequences.fa; chr1 length=248956422; GRCh38 historical download manifest."
+    },
+    {
+      "id": "hgsvc_sv", "variant": "insdel", "release": "HGSVC2024v1.0", "adapter": "vcf_sv",
+      "raw": "known_sv/hgsvc3/variants_GRCh38_sv_insdel_alt_HGSVC2024v1.0.vcf.gz",
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/release/Variant_Calls/1.0/GRCh38/variants_GRCh38_sv_insdel_alt_HGSVC2024v1.0.vcf.gz",
+      "bytes": 53014672, "md5": "5dbd0b1ccdf277eae4a93b1e79d2510a",
+      "sha256": "cbdf253d1796b5cbcbaf17db072ebaa64a44204a263389522d64bc36292faac2",
+      "assemblyEvidence": "Official URL GRCh38 directory; VCF reference=file://hg38.no_alt.fa.gz; chr1 length=248956422."
+    },
+    {
+      "id": "hgsvc_sv", "variant": "inv", "release": "HGSVC2024v1.0", "adapter": "vcf_sv",
+      "raw": "known_sv/hgsvc3/variants_GRCh38_sv_inv_sym_HGSVC2024v1.0.vcf.gz",
+      "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/release/Variant_Calls/1.0/GRCh38/variants_GRCh38_sv_inv_sym_HGSVC2024v1.0.vcf.gz",
+      "bytes": 22606, "md5": "95b1312dfd3905442a3a0880be8bb9fb",
+      "sha256": "6de1f3d1cd47a9e57d342c686b585e02d6ac60c566743a4fbfb86cec4cac6da7",
+      "assemblyEvidence": "Official URL GRCh38 directory; VCF reference=file://hg38.no_alt.fa.gz; chr1 length=248956422."
+    },
+    {
+      "id": "screen_ccre", "variant": "main", "release": "ENCSR800VNX-ENCFF420VPZ", "adapter": "ccre",
+      "raw": "regulatory/encode/ENCFF420VPZ.bed.gz",
+      "url": "https://encode-public.s3.amazonaws.com/2023/02/27/f8be19b8-5226-4e19-bbdf-636b05c6a45f/ENCFF420VPZ.bed.gz",
+      "bytes": 32795453, "md5": "ea1820bd71581ba01c94fc600fbf794d",
+      "sha256": "39d75c8e034d4c81b32020b14a9a616b6204215dccde18934450d02440e8f850",
+      "assemblyEvidence": "ENCODE file JSON accession ENCFF420VPZ: assembly=GRCh38; dataset=/annotations/ENCSR800VNX/; file_format=bed; file_format_type=bed9+; file_size=32795453; md5sum=ea1820bd71581ba01c94fc600fbf794d; date_created=2023-02-27T14:52:56.198295+00:00.",
+      "metadataUrl": "https://www.encodeproject.org/files/ENCFF420VPZ/?format=json"
+    }
+  ]
+}

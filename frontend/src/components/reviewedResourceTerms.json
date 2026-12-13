@@ -1,0 +1,180 @@
+[
+  {
+    "label": "1000 Genomes data policy",
+    "url": "https://www.internationalgenome.org/IGSR_disclaimer/",
+    "identities": [
+      ["1000g_sv","GRCh38","freeze_V3-coordinate-v2"],
+      ["1000g_sv_grch37","GRCh37","freeze_V3-coordinate-v2-lifted-to-GRCh37"]
+    ]
+  },
+  {
+    "label": "CC0 1.0",
+    "url": "https://www.clinicalgenome.org/docs/terms-of-use/",
+    "identities": [
+      ["clingen_cnv","GRCh38","v2.1"],
+      ["clingen_cnv_grch37","GRCh37","v2.1"],
+      ["clingen_gene","GRCh38","snapshot-20261017"],
+      ["clingen_gene_grch37","GRCh37","snapshot-20261017"],
+      ["clingen_region","GRCh38","snapshot-20261017"],
+      ["clingen_region_grch37","GRCh37","snapshot-20261017"]
+    ]
+  },
+  {
+    "label": "ClinVar data use",
+    "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/",
+    "identities": [
+      ["clinvar","GRCh38","20261004"],
+      ["clinvar_grch37","GRCh37","20261004"]
+    ]
+  },
+  {
+    "label": "CC BY 4.0",
+    "url": "https://zenodo.org/records/11511513",
+    "identities": [
+      ["colors_sv","GRCh38","v1.0.0"],
+      ["colors_sv_grch37","GRCh37","v1.0.0-lifted-to-GRCh37"]
+    ]
+  },
+  {
+    "label": "UCSC data terms",
+    "url": "https://genome.ucsc.edu/license/",
+    "identities": [
+      ["cytoBand","GRCh38","snapshot-20261017"],
+      ["cytoBand_grch37","GRCh37","snapshot-20261017"],
+      ["phastcons","GRCh38","snapshot-2026-10-09"],
+      ["phastcons_grch37","GRCh37","100way-snapshot-20261017"],
+      ["phylop","GRCh38","snapshot-2026-10-09"],
+      ["phylop_grch37","GRCh37","100way-snapshot-20261017"],
+      ["simple_repeat","GRCh38","snapshot-20261017"],
+      ["simple_repeat_grch37","GRCh37","snapshot-20261017"],
+      ["ucsc_gap","GRCh38","snapshot-20261017"],
+      ["ucsc_gap_grch37","GRCh37","snapshot-20261017"],
+      ["ucsc_rmsk","GRCh38","snapshot-20261017"],
+      ["ucsc_rmsk_grch37","GRCh37","snapshot-20261017"],
+      ["ucsc_segdup","GRCh38","snapshot-20261017"],
+      ["ucsc_segdup_grch37","GRCh37","snapshot-20261017"]
+    ]
+  },
+  {
+    "label": "CC BY-NC-ND 4.0 (academic branch)",
+    "url": "https://www.dbnsfp.org/license/",
+    "identities": [
+      ["dbnsfp","GRCh37","5.4a"],
+      ["dbnsfp","GRCh38","5.4a"]
+    ]
+  },
+  {
+    "label": "NCBI data policy",
+    "url": "https://www.ncbi.nlm.nih.gov/home/about/policies/#data",
+    "identities": [
+      ["dbvar_nstd102","GRCh38","archive_snapshot-2026-10-05"],
+      ["dbvar_nstd102_grch37","GRCh37","variant-region-snapshot-20261105"],
+      ["dbvar_nstd186","GRCh38","archive_snapshot-2026-10-05"],
+      ["dbvar_nstd186_grch37","GRCh37","variant-region-snapshot-20261105"],
+      ["refseq","GRCh38","RS2025_08"],
+      ["refseq_grch37","GRCh37","GCF_000001405.25_GRCh37.p13"]
+    ]
+  },
+  {
+    "label": "ENCODE data use",
+    "url": "https://www.encodeproject.org/help/citing-encode/",
+    "identities": [
+      ["encode","GRCh38","ENCSR800VNX-ENCFF420VPZ-coordinate-v2"],
+      ["encode_grch37","GRCh37","ENCSR800VNX-ENCFF420VPZ-coordinate-v2-lifted-to-GRCh37"]
+    ]
+  },
+  {
+    "label": "GNU GPL v3",
+    "url": "https://zenodo.org/records/1491733",
+    "identities": [
+      ["encode_blacklist","GRCh38","v2"],
+      ["encode_blacklist_grch37","GRCh37","v2"]
+    ]
+  },
+  {
+    "label": "No licence stated",
+    "url": "https://lcbb.swjtu.edu.cn/enhancerDB2.0/html/download.php",
+    "identities": [
+      ["enhancerdb2","GRCh38","hg19-derived"],
+      ["enhancerdb2_grch37","GRCh37","2.0-hg19-snapshot-20261017"]
+    ]
+  },
+  {
+    "label": "CC BY 4.0",
+    "url": "https://fantom.gsc.riken.jp/5/",
+    "identities": [
+      ["fantom5","GRCh38","hg38-reprocessed-snapshot-20261017"],
+      ["fantom5_grch37","GRCh37","phase1-and-2-hg19-provider-snapshot-20261105"]
+    ]
+  },
+  {
+    "label": "CC0 1.0",
+    "url": "https://thegencc.org/terms",
+    "identities": [
+      ["gencc","Independent","snapshot-20261017-new"]
+    ]
+  },
+  {
+    "label": "GENCODE open access",
+    "url": "https://www.gencodegenes.org/pages/data_access.html",
+    "identities": [
+      ["gene","GRCh38","v50"],
+      ["gene_grch37","GRCh37","v44lift37"]
+    ]
+  },
+  {
+    "label": "gnomAD data policy",
+    "url": "https://raw.githubusercontent.com/broadinstitute/gnomad-browser/main/browser/about/policies/terms.md",
+    "identities": [
+      ["gnomad_constraint","Independent","v4.1"]
+    ]
+  },
+  {
+    "label": "CC0 1.0 (primary data)",
+    "url": "https://raw.githubusercontent.com/broadinstitute/gnomad-browser/main/browser/about/policies/terms.md",
+    "identities": [
+      ["gnomad_sv","GRCh38","v4.1"],
+      ["gnomad_sv_grch37","GRCh37","r2.1"]
+    ]
+  },
+  {
+    "label": "EMBL-EBI terms",
+    "url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "identities": [
+      ["gwas_catalog","GRCh38","2026-10-22"],
+      ["gwas_catalog_grch37","GRCh37","2026-10-22"]
+    ]
+  },
+  {
+    "label": "CC0 1.0",
+    "url": "https://www.genenames.org/about/license/",
+    "identities": [
+      ["hgnc","Independent","snapshot-20261017"]
+    ]
+  },
+  {
+    "label": "HGSVC3 data reuse",
+    "url": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/README_HGSVC3_datareuse_statement.md",
+    "identities": [
+      ["hgsvc3_insdel","GRCh38","HGSVC2024v1.0-coordinate-v2"],
+      ["hgsvc3_insdel_grch37","GRCh37","HGSVC2024v1.0-coordinate-v2-lifted-to-GRCh37"],
+      ["hgsvc3_inv","GRCh38","HGSVC2024v1.0-coordinate-v2"],
+      ["hgsvc3_inv_grch37","GRCh37","HGSVC2024v1.0-coordinate-v2-lifted-to-GRCh37"]
+    ]
+  },
+  {
+    "label": "NCBI / Ensembl data terms",
+    "url": "https://www.ncbi.nlm.nih.gov/home/about/policies/#data",
+    "identities": [
+      ["mane","Independent","v1.5"]
+    ]
+  },
+  {
+    "label": "Licence version unconfirmed",
+    "url": "https://bismap.hoffmanlab.org/",
+    "identities": [
+      ["umap","GRCh38","k100-single-read-provider-snapshot"],
+      ["umap_grch37","GRCh37","k100-single-read-provider-snapshot"]
+    ]
+  }
+]

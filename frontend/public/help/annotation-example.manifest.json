@@ -1,0 +1,26 @@
+{
+  "assembly": "GRCh38",
+  "source": "CN405",
+  "sourceRecords": 132312,
+  "records": 2000,
+  "seed": 20261108,
+  "method": "uniform reservoir sampling without replacement; original source order",
+  "genotypeColumnsIncluded": false,
+  "retainedInfoFields": [
+    "SVTYPE",
+    "SVLEN",
+    "END",
+    "CHR2",
+    "CIPOS",
+    "CIEND",
+    "STRANDS"
+  ],
+  "svTypes": {
+    "DEL": 1012,
+    "DUP": 47,
+    "INS": 930,
+    "INV": 11
+  },
+  "contigs": 23,
+  "sha256": "e790ddb467b960eff19a7db73de81ce51051ff93bc79bb5e223f641ee8515569"
+}

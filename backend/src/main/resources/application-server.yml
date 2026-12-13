@@ -1,0 +1,34 @@
+spring:
+  h2:
+    console:
+      enabled: false
+  datasource:
+    url: jdbc:h2:file:${SDFA_STATE_DATABASE:./data/sdfa_db};AUTO_SERVER=TRUE
+  servlet:
+    multipart:
+      max-file-size: ${svevi.limits.max-upload-bytes}B
+      max-request-size: ${svevi.limits.max-upload-bytes}B
+
+sdfa:
+  report-profile: ${SDFA_REPORT_PROFILE:server}
+  snv-catalog: ${SDFA_SNV_CATALOG:../tools/annotation/snv-resources.json}
+  max-active-jobs: ${svevi.limits.max-active-jobs}
+  max-parallel-slots: ${svevi.limits.max-parallel-slots}
+  max-input-records: ${svevi.limits.max-input-records}
+  max-page-size: ${svevi.limits.max-page-size}
+  max-concurrent-result-reads: ${svevi.limits.max-concurrent-result-reads}
+  result-read-wait-ms: ${svevi.limits.result-read-wait-ms}
+  sqlite-query-timeout-sec: ${svevi.limits.sqlite-query-timeout-sec}
+  sqlite-cache-kib: ${svevi.limits.sqlite-cache-kib}
+  max-resource-threads: ${svevi.limits.max-resource-threads}
+  java-max-heap: ${svevi.limits.java-max-heap}
+  java-active-processor-count: ${svevi.limits.java-active-processor-count}
+  retention-days: ${svevi.limits.retention-days}
+  max-keep-days: ${svevi.limits.max-keep-days}
+  task-disk-quota-bytes: ${svevi.limits.task-disk-quota-bytes}
+  disk-high-watermark: ${svevi.limits.disk-high-watermark}
+  disk-critical-watermark: ${svevi.limits.disk-critical-watermark}
+  stream-export-concurrency: ${svevi.limits.stream-export-concurrency}
+  stream-export-max-rows: ${svevi.limits.stream-export-max-rows}
+  stream-export-max-uncompressed-bytes: ${svevi.limits.stream-export-max-uncompressed-bytes}
+  stream-export-timeout-sec: ${svevi.limits.stream-export-timeout-sec}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1000g_sv",
+    "label": "1000G",
+    "path": "known_sv/1000G_SV_freezeV3_GRCh38.ecc",
+    "release": "freeze V3",
+    "assembly": "GRCh38",
+    "category": "known_sv",
+    "available": true,
+    "defaultSelected": false,
+    "sourceUrl": "https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20210124.SV_Illumina_Integration/",
+    "unavailableReason": "Optional comparison resource; excluded from the default public catalog to reduce storage and duplicate population evidence."
+  },
+  {
+    "id": "ucsc_gap",
+    "label": "UCSC gap",
+    "path": "interval/UCSC_gap_GRCh38.ecc",
+    "release": "hg38 table snapshot",
+    "assembly": "GRCh38",
+    "category": "interval",
+    "available": true,
+    "defaultSelected": false,
+    "sourceUrl": "https://hgdownload.soe.ucsc.edu/goldenpath/hg38/database/",
+    "unavailableReason": "Optional assembly-context resource; excluded from the default catalog because it produced negligible SV overlap in the CN405 audit."
+  }
+]

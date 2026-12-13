@@ -1,0 +1,6 @@
+.sdfa-known-type-switch { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.sdfa-known-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sdfa-known-filter-grid > label { display: grid; gap: 6px; font-size: 12px; }
+.sdfa-known-filter-grid .ant-input-number { width: 100%; }
+@media (max-width: 900px) { .sdfa-known-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .sdfa-known-filter-grid { grid-template-columns: 1fr; } }

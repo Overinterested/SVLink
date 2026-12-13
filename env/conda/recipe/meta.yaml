@@ -1,0 +1,37 @@
+package:
+  name: svevi-local
+  version: 1.0.4
+
+source:
+  path: ../../../data/releases/local-1.0.4
+
+build:
+  noarch: python
+  number: 0
+  script: "{{ PYTHON }} -m pip install --no-deps --no-build-isolation svevi_local-1.0.4-py3-none-any.whl"
+  entry_points:
+    - svevi-local = svevi_local.cli:main
+    - svevi-web-local = svevi_local.cli:web
+
+requirements:
+  host:
+    - python 3.11.*
+    - pip
+  run:
+    - python >=3.11
+    - openjdk 17.*
+    - openssl >=3
+
+test:
+  imports:
+    - svevi_local
+    - svevi_report_export
+  commands:
+    - svevi-local --help
+
+about:
+  summary: SVEvi local annotation CLI and private resource manager
+  license: CC-BY-SA-4.0
+  description: |
+    CLI and private resource manager. The complete React/Spring website also
+    requires the matching SVEvi source/JAR bundle and the Help deployment guide.

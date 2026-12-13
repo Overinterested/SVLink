@@ -1,0 +1,11 @@
+**
+!frontend
+!frontend/**
+!env
+!env/local_site*.md
+frontend/node_modules/
+frontend/dist/
+frontend/tests/
+**/.env*
+**/.npmrc
+**/*.tsbuildinfo

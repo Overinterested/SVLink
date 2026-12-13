@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">SVEvi workflow</title>
+  <desc id="desc">VCF or BED structural variants are annotated and filtered using gene, regulatory and known-SV resources. Indexed results support interactive genomic views, on-demand attributes and tailored downloads through the web, API or local deployment.</desc>
+  <defs>
+    <linearGradient id="surface" x2="720" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#F8F5FA"/><stop offset="1" stop-color="#EDF5F1"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="m2 1 5 4-5 4" stroke="#8A9A9F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="438" rx="24" fill="url(#surface)" stroke="#E3DFE7"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#26384A">
+    <text x="30" y="38" font-size="12" font-weight="700" letter-spacing="1.8" fill="#7E6D8D">FROM STRUCTURAL VARIANTS TO GENOMIC CONTEXT</text>
+    <path d="M178 182H221M433 182H476M324 302V270" stroke="#8A9A9F" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="26" y="93" width="152" height="181" rx="16" fill="white" stroke="#DED7E3"/>
+    <rect x="46" y="113" width="55" height="25" rx="7" fill="#EAE3F0"/><text x="57" y="130" font-size="13" font-weight="700" fill="#756184">VCF</text>
+    <rect x="108" y="113" width="50" height="25" rx="7" fill="#E7EFEC"/><text x="118" y="130" font-size="13" font-weight="700" fill="#53796E">BED</text>
+    <text x="46" y="169" font-size="16" font-weight="700">Your SVs</text>
+    <g stroke="#B9C7CC" stroke-width="2"><path d="M46 194H157M46 219H157M46 244H157"/></g>
+    <rect x="65" y="188" width="46" height="12" rx="3" fill="#D98C78"/>
+    <path d="m75 213 16 6-16 6m40-12-16 6 16 6" stroke="#9480A9" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="106" y="238" width="32" height="12" rx="3" fill="#8FB7A9"/>
+    <rect x="221" y="90" width="212" height="184" rx="22" fill="#E8E0EF" stroke="#D1C3DD"/>
+    <circle cx="250" cy="117" r="5" fill="#A48BAF"/>
+    <text x="327" y="146" font-size="36" font-weight="700" text-anchor="middle" letter-spacing="-1.2">SVEvi</text>
+    <text x="327" y="178" font-size="15" text-anchor="middle" fill="#685B77">Structure-aware annotation</text>
+    <path d="M245 194H409" stroke="#D1C3DD"/>
+    <rect x="241" y="212" width="77" height="34" rx="10" fill="white" fill-opacity=".8"/>
+    <text x="279" y="234" font-size="14" text-anchor="middle" fill="#685B77">Filter</text>
+    <rect x="328" y="212" width="85" height="34" rx="10" fill="white" fill-opacity=".8"/>
+    <text x="370" y="234" font-size="14" text-anchor="middle" fill="#685B77">Query</text>
+    <rect x="476" y="76" width="218" height="216" rx="16" fill="white" stroke="#D4E1DB"/>
+    <text x="495" y="104" font-size="15" font-weight="700">Explore the context</text>
+    <rect x="495" y="119" width="180" height="73" rx="8" fill="#F3F7F5"/>
+    <rect x="554" y="128" width="45" height="55" rx="3" fill="#F1D9CE" fill-opacity=".8"/>
+    <path d="M508 143H661M508 168H661" stroke="#9DB8AC" stroke-width="2"/>
+    <g fill="#83AB9B"><path d="M515 137h17v12h-17zM548 137h11v12h-11zM601 137h24v12h-24zM520 162h12v12h-12zM566 162h23v12h-23zM626 162h23v12h-23z"/></g>
+    <text x="495" y="217" font-size="14" fill="#5A6D7D">Gene &amp; transcript views</text>
+    <text x="495" y="244" font-size="14" fill="#5A6D7D">On-demand attributes</text>
+    <text x="495" y="271" font-size="14" fill="#5A6D7D">Tailored downloads</text>
+    <rect x="141" y="305" width="369" height="66" rx="13" fill="white" stroke="#D4E1DB"/>
+    <text x="325" y="327" font-size="11" font-weight="700" letter-spacing="1.4" text-anchor="middle" fill="#71867E">CONNECTED RESOURCES</text>
+    <text x="183" y="352" font-size="14" fill="#53796E">Genes</text><circle cx="247" cy="347" r="2" fill="#C0CFC7"/>
+    <text x="265" y="352" font-size="14" fill="#53796E">Regulatory</text><circle cx="354" cy="347" r="2" fill="#C0CFC7"/>
+    <text x="373" y="352" font-size="14" fill="#53796E">Known SVs</text>
+    <path d="M30 392H690" stroke="#DCE4E0"/>
+    <text x="360" y="419" font-size="13" text-anchor="middle" fill="#6C7E82">WEB INTERFACE  ·  PROGRAMMATIC API  ·  LOCAL DEPLOYMENT</text>
+  </g>
+</svg>

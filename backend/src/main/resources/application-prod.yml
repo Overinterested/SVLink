@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: ${SVEVI_DB_URL:${SDFA_DB_URL:}}
+    username: ${SVEVI_DB_USER:${SDFA_DB_USER:}}
+    password: ${SVEVI_DB_PASSWORD:${SDFA_DB_PASSWORD:}}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 10000
+      validation-timeout: 5000
+      initialization-fail-timeout: 10000
+
+  jpa:
+    hibernate:
+      ddl-auto: ${SVEVI_DB_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+sdfa:
+  report-profile: ${SDFA_REPORT_PROFILE:server}
