@@ -17,7 +17,7 @@ class CoordinateIndexTest(unittest.TestCase):
     def test_real_ecc_index_and_annotation_oracle(self):
         implementation = SRC / 'EccCoordinateIndex.java'
         self.assertTrue(implementation.exists(), 'The interval-safe dual coordinate index is not implemented')
-        with tempfile.TemporaryDirectory(prefix='svevi-coordinate-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='svlink-coordinate-') as tmp:
             work = Path(tmp)
             cp = str(work) + os.pathsep + str(ROOT / 'backend/libs/*')
             sources = [SRC / name for name in ('EccCoordinateIndex.java', 'AnnotateEccProgram.java', 'SpecializedEccProgram.java', 'GeneFeatureEcc.java', 'TypedAttributeJson.java')]

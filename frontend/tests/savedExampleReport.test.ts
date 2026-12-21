@@ -46,5 +46,5 @@ test('published example JSON does not expose the expired task ID', () => {
 
 test('local distribution links to the hosted CN405 report', () => {
   const page = readFileSync(new URL('../public/examples/cn405-2000/index.html', import.meta.url), 'utf8');
-  assert.ok(page.includes('href="https://pog.fudan.edu.cn/svevi/examples/cn405-2000/index.html"'));
+  assert.ok(page.includes('href="https://pog.fudan.edu.cn/svlink/examples/cn405-2000/index.html"'));
 });

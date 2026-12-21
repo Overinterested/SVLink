@@ -1,4 +1,4 @@
-# SVEvi: 按资源类型建立 CHM13v2.0 ECC 候选库
+# SVLink: 按资源类型建立 CHM13v2.0 ECC 候选库
 
 本流程处理服务器上已经存在的资源，先清点，再按类别执行。计算仅在 compute01 进行；不会通过 SSH 自动启动服务器任务，不覆盖原 ECC，不修改线上 catalog。dbNSFP 在本批次计划中排除。
 
@@ -26,8 +26,8 @@ https://github.com/marbl/CHM13
 在 Mac 终端运行。这里只传脚本和说明，不包含注释大文件或 Java runtime。
 
 ```bash
-cd '/path/to/SVEvi'
-scp data/resource-management/svevi-chm13-liftover-20261107.tar.gz data/resource-management/svevi-chm13-liftover-20261107.tar.gz.sha256 web.example.org:/srv/svevi/resources/
+cd '/path/to/SVLink'
+scp data/resource-management/svlink-chm13-liftover-20261107.tar.gz data/resource-management/svlink-chm13-liftover-20261107.tar.gz.sha256 web.example.org:/srv/svlink/resources/
 ```
 
 ## 3. compute01：解压与固定路径
@@ -35,12 +35,12 @@ scp data/resource-management/svevi-chm13-liftover-20261107.tar.gz data/resource-
 切换到 compute01 后运行。Python 至少 3.9（资源清点代码使用了 3.9 的路径 API）；避免使用之前的 `/bin/python3` 3.6.8。Java 和 javac 都显式使用 17。
 
 ```bash
-export ROOT=/srv/svevi/resources
+export ROOT=/srv/svlink/resources
 cd "$ROOT"
-sha256sum -c svevi-chm13-liftover-20261107.tar.gz.sha256
+sha256sum -c svlink-chm13-liftover-20261107.tar.gz.sha256
 export CHM="$ROOT/script/resource_manager/chm13-20261107"
 mkdir -p "$CHM"
-tar -xzf svevi-chm13-liftover-20261107.tar.gz -C "$CHM"
+tar -xzf svlink-chm13-liftover-20261107.tar.gz -C "$CHM"
 export PYTHON_BIN=/opt/conda/bin/python3
 export JAVA_BIN="$HOME/bin/java17"
 export JAVAC_BIN="$HOME/bin/javac17"
@@ -90,7 +90,7 @@ less -S "$PLAN/plan.tsv"
 
 ```json
 {
-  "enhancerdb2@main": "/srv/svevi/resources/managed/enhancerdb2/GRCh37/2.0-hg19-snapshot-20261017/builds/20261019T121358Z-09956691/resource.ecc"
+  "enhancerdb2@main": "/srv/svlink/resources/managed/enhancerdb2/GRCh37/2.0-hg19-snapshot-20261017/builds/20261019T121358Z-09956691/resource.ecc"
 }
 ```
 

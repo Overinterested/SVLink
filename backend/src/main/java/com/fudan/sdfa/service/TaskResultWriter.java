@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.databind.node.*;
 import com.fasterxml.jackson.core.exc.StreamConstraintsException;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -24,7 +24,7 @@ final class TaskResultWriter {
     private final ReferenceRecordJson referenceJson;
     TaskResultWriter(ObjectMapper mapper) { this(mapper, null); }
     TaskResultWriter(ObjectMapper mapper, LocalResourceRepository repository) {
-        this(mapper, repository, new ReferenceRecordJson(mapper, new SveviLimitsProperties()));
+        this(mapper, repository, new ReferenceRecordJson(mapper, new SvlinkLimitsProperties()));
     }
     TaskResultWriter(ObjectMapper mapper, LocalResourceRepository repository, ReferenceRecordJson referenceJson) {
         this.mapper = mapper;

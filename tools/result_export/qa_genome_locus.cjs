@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
   try{for(const width of [1440,390]){
    const page=await browser.newPage({viewport:{width,height:950}});page.setDefaultTimeout(30000);let requests=0;const errors=[];
    page.on('request',r=>{if(r.url().includes('/genome-locus?'))requests++;});page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(url);assert.equal(await page.locator('header h1').innerText(),'SVEvi');
+   await page.goto(url);assert.equal(await page.locator('header h1').innerText(),'SVLink');
    assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');
    await page.locator('[data-view="variants"]').click();await page.locator('[data-genome]').first().waitFor();
    assert.equal(requests,0,'No locus data request before click');

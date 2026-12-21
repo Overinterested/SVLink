@@ -1,6 +1,6 @@
 package com.fudan.sdfa.exception;
 
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 import com.fudan.sdfa.dto.TaskResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
-    private final SveviLimitsProperties limits;
+    private final SvlinkLimitsProperties limits;
 
-    public GlobalExceptionHandler(SveviLimitsProperties limits) {
+    public GlobalExceptionHandler(SvlinkLimitsProperties limits) {
         this.limits = limits;
     }
 

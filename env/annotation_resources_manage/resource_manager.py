@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local resource administration adapter; one existing SVEvi registry, no new DB."""
+"""Local resource administration adapter; one existing SVLink registry, no new DB."""
 import argparse
 import base64
 import concurrent.futures
@@ -22,9 +22,9 @@ import uuid
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
 sys.path.insert(0, str(PROJECT / 'tools/local'))
-from svevi_local.common import atomic_json, canonical, contained, read_json, sha256, text_lines, checked_name
-from svevi_local.registry import Registry
-from svevi_local.server import Manager, LocalServer, Handler
+from svlink_local.common import atomic_json, canonical, contained, read_json, sha256, text_lines, checked_name
+from svlink_local.registry import Registry
+from svlink_local.server import Manager, LocalServer, Handler
 
 CATEGORIES = ('reference_genome', 'gene', 'interval', 'regulatory', 'conservation', 'known_sv', 'gwas', 'clinical', 'other')
 SUFFIXES = ('.ecc', '.tsv', '.bed', '.gtf', '.gff', '.vcf', '.tsv.gz', '.bed.gz', '.gtf.gz', '.vcf.gz')
@@ -263,7 +263,7 @@ def linkage(registry, assembly):
         raise ValueError('Active resources for this assembly have different contig maps. Rebuild them with the same complete reference map or deactivate incompatible versions before integration.')
     return dict(repository=str(registry.root),assembly=assembly,digests=digests,
                 springArguments=['--sdfa.local-repository='+str(registry.root),'--sdfa.public-resource-packages='+','.join(digests)],
-                warning='Configuration only; SVEvi is not restarted. The public submission page is currently validated for GRCh38 only. Other assemblies require local_custom and separate display validation.')
+                warning='Configuration only; SVLink is not restarted. The public submission page is currently validated for GRCh38 only. Other assemblies require local_custom and separate display validation.')
 
 
 class ResourceManager(Manager):
@@ -369,12 +369,12 @@ def worker(request):
         elif action=='linkage':result=linkage(registry,p['assembly'])
         elif action in ('activate','deactivate','verify','remove'):result=getattr(registry,action)(p['reference'])
         elif action=='sync':
-            from svevi_local.catalog import sync
+            from svlink_local.catalog import sync
             result=sync(registry,p['url'],p['publicKey'],p['keyId'],p['hosts'],p.get('allowLoopback',False))
         elif action=='install':
-            from svevi_local.catalog import install
+            from svlink_local.catalog import install
             result=install(registry,p['digest'],p['publicKey'],p['keyId'],p['hosts'],job,p.get('allowLoopback',False))
-        else:raise ValueError('This operation is not available in the manager. Use the corresponding svevi-local command.')
+        else:raise ValueError('This operation is not available in the manager. Use the corresponding svlink-local command.')
         registry.job(job,action,'COMPLETED',result=result)
     except Exception as error:
         registry.job(job,action,'FAILED',error=str(error));raise
@@ -383,8 +383,8 @@ def worker(request):
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='worker':
         return worker(sys.argv[2])
-    p=argparse.ArgumentParser(description='SVEvi annotation resource manager using the shared registry')
-    p.add_argument('--repo',default=os.environ.get('SVEVI_LOCAL_REPOSITORY',str(Path.home()/'.local/share/svevi')))
+    p=argparse.ArgumentParser(description='SVLink annotation resource manager using the shared registry')
+    p.add_argument('--repo',default=os.environ.get('SVLINK_LOCAL_REPOSITORY',str(Path.home()/'.local/share/svlink')))
     sub=p.add_subparsers(dest='action',required=True)
     for name in ('preview','import'):
         cmd=sub.add_parser(name);cmd.add_argument('source',type=Path);cmd.add_argument('--recipe',required=True,type=Path)

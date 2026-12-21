@@ -22,7 +22,7 @@ def main():
     for name, (url, _) in SOURCES.items(): print('[PLAN] '+name+' '+url,flush=True)
     if not a.run: return
     a.output=a.output.resolve(); a.output.mkdir(parents=True,exist_ok=False)
-    manifest=dict(schema='svevi-assembly-dependencies/v1',startedAt=now(),status='RUNNING',files={})
+    manifest=dict(schema='svlink-assembly-dependencies/v1',startedAt=now(),status='RUNNING',files={})
     try:
         for name,(url,fmt) in SOURCES.items():
             evidence=probe(url,fmt,2); save(a.output/(name+'.links.json'),evidence)

@@ -5,16 +5,16 @@ set -Eeuo pipefail
 # This script downloads raw files only. It does not build ECC resources.
 #
 # Usage on web01:
-#   cd /srv/svevi/resource
+#   cd /srv/svlink/resource
 #   bash download_annotation_resources.sh
 #
 # Optional:
-#   RESOURCE_ROOT=/srv/svevi/resource bash download_annotation_resources.sh
+#   RESOURCE_ROOT=/srv/svlink/resource bash download_annotation_resources.sh
 #   GNOMAD_SV_URL='https://...' DGV_URL='https://...' bash download_annotation_resources.sh
 #   DOWNLOAD_ANNOTSV=1 bash download_annotation_resources.sh
 #   DRY_RUN=1 bash download_annotation_resources.sh
 
-RESOURCE_ROOT="${RESOURCE_ROOT:-/srv/svevi/resource}"
+RESOURCE_ROOT="${RESOURCE_ROOT:-/srv/svlink/resource}"
 MAX_JOBS="${MAX_JOBS:-4}"
 DRY_RUN="${DRY_RUN:-0}"
 DOWNLOAD_ANNOTSV="${DOWNLOAD_ANNOTSV:-0}"

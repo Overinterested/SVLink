@@ -8,16 +8,16 @@ COPY --from=java-runtime /opt/java/openjdk /opt/java/openjdk
 ENV PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_NO_CACHE_DIR=1 \
-    HOME=/data/svevi-home \
+    HOME=/data/svlink-home \
     JAVA_HOME=/opt/java/openjdk \
     PATH="/opt/java/openjdk/bin:${PATH}"
 
 WORKDIR /app
 COPY pyproject.toml ./
-COPY tools/local/svevi_local ./tools/local/svevi_local
+COPY tools/local/svlink_local ./tools/local/svlink_local
 COPY tools/result_export ./tools/result_export
 RUN pip install --no-deps . \
-    && mkdir -p /data/svevi-home
+    && mkdir -p /data/svlink-home
 
-ENTRYPOINT ["svevi-local"]
+ENTRYPOINT ["svlink-local"]
 CMD ["doctor"]

@@ -93,7 +93,7 @@ def check_java(java, javac):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root',type=Path,default=Path('/srv/svevi/resources'))
+    p.add_argument('--root',type=Path,default=Path('/srv/svlink/resources'))
     p.add_argument('--dependencies',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True,help='New evidence/projection batch directory; never overwritten')
     p.add_argument('--java',default=os.environ.get('JAVA_BIN','java17'))

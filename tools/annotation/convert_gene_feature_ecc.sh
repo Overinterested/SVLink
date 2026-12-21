@@ -8,7 +8,7 @@ fi
 SOURCE="$1"
 OUTPUT="$2"
 RUNTIME="$3"
-[[ -f "$SOURCE" && -f "$RUNTIME/annotate-ecc-sveiv.jar" && -f "$RUNTIME/ecc-alpha-5.1.jar" && -f "$RUNTIME/SDFA5.0.jar" ]] || {
+[[ -f "$SOURCE" && -f "$RUNTIME/annotate-ecc-svlink.jar" && -f "$RUNTIME/ecc-alpha-5.1.jar" && -f "$RUNTIME/SDFA5.0.jar" ]] || {
   echo '缺少源 ECC 或构建后的 annotation runtime。' >&2; exit 1;
 }
 [[ ! -e "$OUTPUT" ]] || { echo "输出已存在，拒绝覆盖：$OUTPUT" >&2; exit 1; }

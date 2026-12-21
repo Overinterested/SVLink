@@ -143,7 +143,7 @@ export const taskService = {
     const form = document.createElement('form');
     form.method = 'POST'; form.action = `${API_BASE_URL}/tasks/${encodeURIComponent(taskId)}/exports/stream`;
     form.style.display = 'none';
-    const frame = document.createElement('iframe'); frame.name = `svevi-download-${crypto.randomUUID()}`; frame.hidden = true;
+    const frame = document.createElement('iframe'); frame.name = `svlink-download-${crypto.randomUUID()}`; frame.hidden = true;
     form.target = frame.name;
     frame.onload = () => {
       const text = frame.contentDocument?.body?.textContent?.trim();

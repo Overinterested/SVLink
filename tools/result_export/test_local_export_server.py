@@ -12,7 +12,7 @@ from unittest.mock import patch
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
-from svevi_report_export.build_full_report import schema
+from svlink_report_export.build_full_report import schema
 from object_store import ObjectWriter, compact_record
 from serve_report import ReportServer
 
@@ -44,11 +44,11 @@ class LocalExportServerTest(unittest.TestCase):
             server=ReportServer(report,database,0)
             thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
             base='http://127.0.0.1:'+str(server.server_port)
-            headers={'X-SVEVI-Export-Token':server.token,'Content-Type':'application/json'}
+            headers={'X-SVLINK-Export-Token':server.token,'Content-Type':'application/json'}
             def request(path,data=None,extra=None):
                 return urlopen(Request(base+path,data=json.dumps(data).encode() if data is not None else None,headers={**headers,**(extra or {})}),timeout=10)
             try:
-                with urlopen(base) as response:self.assertIn('__SVEVI_EXPORT_API__',response.read().decode())
+                with urlopen(base) as response:self.assertIn('__SVLINK_EXPORT_API__',response.read().decode())
                 with self.assertRaises(HTTPError):urlopen(base+'/export-api/fields')
                 with self.assertRaises(HTTPError):request('/export-api/fields',extra={'Origin':'https://other.example'})
                 with request('/export-api/record?recordKey=r0') as response:

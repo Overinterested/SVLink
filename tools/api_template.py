@@ -1,4 +1,4 @@
-"""Minimal SVEvi Web API client: upload credentials internally, Task ID for reads."""
+"""Minimal SVLink Web API client: upload credentials internally, Task ID for reads."""
 import argparse
 import time
 import requests
@@ -6,7 +6,7 @@ import requests
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('base_url', help='For example: https://sdfa.example.org/svevi/api/v1')
+    parser.add_argument('base_url', help='For example: https://sdfa.example.org/svlink/api/v1')
     parser.add_argument('vcf')
     parser.add_argument('--resources', default='gene', help='Comma-separated available annotation resource IDs')
     parser.add_argument('--assembly', choices=('GRCh37', 'GRCh38', 'T2T-CHM13v2.0'), default='GRCh38',

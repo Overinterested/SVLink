@@ -24,7 +24,7 @@ def save(path,value):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root',type=Path,default=Path('/srv/svevi/resources'))
+    p.add_argument('--root',type=Path,default=Path('/srv/svlink/resources'))
     p.add_argument('--java',default=str(Path.home()/'bin/java17'))
     p.add_argument('--javac',default=str(Path.home()/'bin/javac17'))
     p.add_argument('--jar',default='jar')
@@ -139,13 +139,13 @@ def main():
     settings=[]
     for entry in status:
         if entry['status']=='PASSED':
-            key='SDFA_DBNSFP_CONTEXT_ECC' if entry['assembly']=='GRCh38' else 'SVEVI_DBNSFP_CONTEXT_ECC_GRCH37'
+            key='SDFA_DBNSFP_CONTEXT_ECC' if entry['assembly']=='GRCh38' else 'SVLINK_DBNSFP_CONTEXT_ECC_GRCH37'
             settings.append(key+'='+entry['context'])
     (out/'dbnsfp-candidate.env').write_text('\n'.join(settings)+'\n')
     if a.refresh_inventory:
         subprocess.run([sys.executable,str(HERE/'resource_inventory.py'),'--root',str(root),'--output',str(root/'management/report')],check=True)
     print('[RESULTS] '+str(out),flush=True)
-    print('Candidate context ECC bindings only. Deploy the updated backend/runtime and configure both assembly paths before restarting SVEvi.',flush=True)
+    print('Candidate context ECC bindings only. Deploy the updated backend/runtime and configure both assembly paths before restarting SVLink.',flush=True)
     if any(s['status']!='PASSED' for s in status):raise SystemExit(1)
 
 

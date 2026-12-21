@@ -39,7 +39,7 @@ def checked(root, item):
 
 
 def export_transfer(root, manifest):
-    transfer = dict(schema='svevi-offline-assembly-download/v1', createdAt=now(),
+    transfer = dict(schema='svlink-offline-assembly-download/v1', createdAt=now(),
                     downloadHost=socket.gethostname(), resources=[], notReady=[])
     for row in entries(manifest):
         if row['key'] not in KEYS:
@@ -60,7 +60,7 @@ def export_transfer(root, manifest):
 
 def adopt(root, incoming, run=False):
     transfer = read_json(incoming / 'transfer.json')
-    if transfer.get('schema') != 'svevi-offline-assembly-download/v1':
+    if transfer.get('schema') != 'svlink-offline-assembly-download/v1':
         raise ValueError('Unsupported transfer manifest')
     known = {row['key']: row for row in entries(HERE / 'collection-manifest.json')}
     seen = set()
@@ -102,7 +102,7 @@ def adopt(root, incoming, run=False):
         if not run:
             print('[READY_TO_ADOPT]', key, flush=True)
             continue
-        operation = dict(schema='svevi-offline-import/v1', startedAt=now(), status='RUNNING',
+        operation = dict(schema='svlink-offline-import/v1', startedAt=now(), status='RUNNING',
                          key=key, incoming=str(incoming), downloadHost=transfer['downloadHost'],
                          downloadEvidence=str(evidence_path), source=item['source'])
         operation_path = root / 'management/offline-imports' / (new_id() + '.json')

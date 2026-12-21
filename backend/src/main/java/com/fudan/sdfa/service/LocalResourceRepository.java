@@ -13,7 +13,7 @@ import java.security.*;
 import java.nio.*;
 import java.nio.channels.*;
 import java.util.zip.GZIPInputStream;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 
 /** Reads trusted, immutable registry packages; clients provide logical identities only. */
 @Service
@@ -24,8 +24,8 @@ public class LocalResourceRepository {
  private final java.util.concurrent.Semaphore details;
  private static final Set<String> liveReadOwners=java.util.concurrent.ConcurrentHashMap.newKeySet();
  @org.springframework.beans.factory.annotation.Autowired
- public LocalResourceRepository(ObjectMapper mapper, SveviLimitsProperties limits){this.mapper=mapper;this.details=new java.util.concurrent.Semaphore(Math.max(1, limits.getMaxReferenceDetailReads()), true);}
- public LocalResourceRepository(ObjectMapper mapper){this(mapper,new SveviLimitsProperties());}
+ public LocalResourceRepository(ObjectMapper mapper, SvlinkLimitsProperties limits){this.mapper=mapper;this.details=new java.util.concurrent.Semaphore(Math.max(1, limits.getMaxReferenceDetailReads()), true);}
+ public LocalResourceRepository(ObjectMapper mapper){this(mapper,new SvlinkLimitsProperties());}
  public boolean enabled(){return configuredRoot!=null&&!configuredRoot.isBlank();}
  public void configure(Path repository,List<String> allowed){configuredRoot=repository.toString();publicPackages=String.join(",",allowed);}
  public void pin(String owner,List<String> digests) throws IOException {

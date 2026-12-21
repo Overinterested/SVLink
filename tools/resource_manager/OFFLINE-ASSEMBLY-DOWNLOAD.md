@@ -21,7 +21,7 @@
 恢复脚本默认 `COLLECTION_DOWNLOAD_TIMEOUT_SECONDS=180`（单次网络读取等待上限，非总任务时长）、`COLLECTION_DOWNLOAD_ATTEMPTS=10`，可在启动前 export 调整。每下载约 256 MiB 在对应 operations 日志中写出 `[DOWNLOAD_PROGRESS]`。短响应保留续传条件；完整文件格式/校验错误则清除续传条件，防止拼接坏文件。
 
 ```bash
-cd '/path/to/SVEvi'
+cd '/path/to/SVLink'
 export LOCAL_INPUT='/opt/SDFA_5.0/resources/grch37-offline-20261105'
 mkdir -p "$LOCAL_INPUT"
 df -h "$LOCAL_INPUT"
@@ -61,17 +61,17 @@ PY
 先上传 v5 工具包（约几百 KB），共享目录中解压；此操作不执行转换：
 
 ```bash
-scp data/resource-management/svevi-assembly-completion-20261105-v5.tar.gz \
-  data/resource-management/svevi-assembly-completion-20261105-v5.tar.gz.sha256 \
-  web.example.org:/srv/svevi/resources/
+scp data/resource-management/svlink-assembly-completion-20261105-v5.tar.gz \
+  data/resource-management/svlink-assembly-completion-20261105-v5.tar.gz.sha256 \
+  web.example.org:/srv/svlink/resources/
 ```
 
 整个下载目录包含原始文件、依赖、操作记录和 transfer.json，不要只复制三个原始文件。rsync 可重跑续传网络传输，不使用 --delete：
 
 ```bash
-ssh web.example.org 'mkdir -p /srv/svevi/resources/incoming/grch37-offline-20261105'
+ssh web.example.org 'mkdir -p /srv/svlink/resources/incoming/grch37-offline-20261105'
 rsync -avh --partial --progress "$LOCAL_INPUT/" \
-  web.example.org:/srv/svevi/resources/incoming/grch37-offline-20261105/
+  web.example.org:/srv/svlink/resources/incoming/grch37-offline-20261105/
 ```
 
 ## 3. 在 compute01 登记已传输资源
@@ -79,14 +79,14 @@ rsync -avh --partial --progress "$LOCAL_INPUT/" \
 本步不访问外网，也不进行 ECC 转换，但会流式读取原文件计算哈希，因此放在计算节点执行。
 
 ```bash
-export ROOT=/srv/svevi/resources
+export ROOT=/srv/svlink/resources
 export RM="$ROOT/script/assembly-completion-20261105-v5"
 export PYTHON_BIN=/opt/conda/bin/python3
 export INCOMING="$ROOT/incoming/grch37-offline-20261105"
 cd "$ROOT"
-sha256sum -c svevi-assembly-completion-20261105-v5.tar.gz.sha256
+sha256sum -c svlink-assembly-completion-20261105-v5.tar.gz.sha256
 mkdir -p "$RM"
-tar -xzf "$ROOT/svevi-assembly-completion-20261105-v5.tar.gz" -C "$RM"
+tar -xzf "$ROOT/svlink-assembly-completion-20261105-v5.tar.gz" -C "$RM"
 
 export ADOPT_LOG="$ROOT/management/assembly-adopt-$(date +%Y%m%dT%H%M%S).log"
 nohup bash "$RM/recover_assembly_downloads.sh" adopt \
@@ -140,13 +140,13 @@ v6 工具包提供 `recover_gnomad_grch37.py`，仅对已复核 SHA-256 为 `c84
 在原批次结束后，于 compute01 用新工具目录单独重试 gnomAD，不中断已有评分任务：
 
 ```bash
-export ROOT=/srv/svevi/resources
+export ROOT=/srv/svlink/resources
 export RM="$ROOT/script/assembly-completion-20261107-v6"
 export PYTHON_BIN=/opt/conda/bin/python3
 cd "$ROOT"
-sha256sum -c svevi-assembly-completion-20261107-v6.tar.gz.sha256
+sha256sum -c svlink-assembly-completion-20261107-v6.tar.gz.sha256
 mkdir -p "$RM"
-tar -xzf svevi-assembly-completion-20261107-v6.tar.gz -C "$RM"
+tar -xzf svlink-assembly-completion-20261107-v6.tar.gz -C "$RM"
 source "$RM/assembly_completion.env"
 export RECOVERY_LOG="$ROOT/management/gnomad-grch37-recovery-$(date +%Y%m%dT%H%M%S).log"
 nohup "$PYTHON_BIN" "$RM/recover_gnomad_grch37.py" --root "$ROOT" --plan "$ROOT/management/assembly-completion-20261105-plan" --run > "$RECOVERY_LOG" 2>&1 < /dev/null &

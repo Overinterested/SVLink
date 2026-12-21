@@ -117,7 +117,7 @@ def build_plan(snapshot, selection=None):
                          sourceRelease=source.get('metadata', {}).get('release') if source else None,
                          sourceHashes=source.get('hashes', {}) if source else {},
                          targetFiles=target, sourceAlternatives=alternatives, activationAllowed=False))
-    return dict(schema='svevi-chm13-plan/v1', generatedAt=now(), sourceSnapshotAt=snapshot.get('generatedAt'),
+    return dict(schema='svlink-chm13-plan/v1', generatedAt=now(), sourceSnapshotAt=snapshot.get('generatedAt'),
                 sourceHost=snapshot.get('host'), excluded=['dbnsfp'], targetAssembly=TARGET,
                 resources=sorted(rows, key=lambda r:(r['phase'],r['key'])), activationAllowed=False)
 
@@ -142,7 +142,7 @@ def download_dependencies(output, execute):
     if not execute:
         return
     output.mkdir(parents=True, exist_ok=False)
-    value = dict(schema='svevi-chm13-dependencies/v1', startedAt=now(), status='RUNNING', files={},
+    value = dict(schema='svlink-chm13-dependencies/v1', startedAt=now(), status='RUNNING', files={},
                  chainSource='T2T official CHM13 README; chain/v1_nflo',
                  scope='Coordinate mapping. No target FASTA allele validation; no native annotation download.')
     try:
@@ -190,7 +190,7 @@ def command_for(row, dependencies, output, root, java, javac, heap, threads):
 
 def run_phase(args):
     plan = json.loads(args.plan.read_text(encoding='utf-8'))
-    if plan.get('schema') != 'svevi-chm13-plan/v1':
+    if plan.get('schema') != 'svlink-chm13-plan/v1':
         raise ValueError('Expected CHM13 plan.json')
     selected = [r for r in plan['resources'] if r['phase']==args.phase]
     ready = [r for r in selected if r['action']=='PROJECT_COORDINATES']
@@ -207,7 +207,7 @@ def run_phase(args):
         raise ValueError('No executable projection in this phase; see plan.tsv actions')
     validate_dependencies(args.dependencies)
     args.output.mkdir(parents=True, exist_ok=False)
-    report = dict(schema='svevi-chm13-batch/v1',phase=args.phase,startedAt=now(),status='RUNNING',
+    report = dict(schema='svlink-chm13-batch/v1',phase=args.phase,startedAt=now(),status='RUNNING',
                   planPath=str(args.plan),planSha256=hashes(args.plan,{},'all')['sha256'],
                   manualResources=[r['key'] for r in selected if r not in ready],resources=[],activationAllowed=False)
     save(args.output/'batch.json', report)
@@ -265,7 +265,7 @@ def main():
     run.add_argument('--phase',choices=PHASES,required=True)
     run.add_argument('--dependencies',type=Path,required=True)
     run.add_argument('--output',type=Path,required=True)
-    run.add_argument('--root',type=Path,default=Path('/srv/svevi/resources'))
+    run.add_argument('--root',type=Path,default=Path('/srv/svlink/resources'))
     run.add_argument('--java',default=os.environ.get('JAVA_BIN','java17'))
     run.add_argument('--javac',default=os.environ.get('JAVAC_BIN','javac17'))
     run.add_argument('--heap',default=os.environ.get('COLLECTION_HEAP','80g'))

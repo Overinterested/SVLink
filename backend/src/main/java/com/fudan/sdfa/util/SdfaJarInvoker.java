@@ -24,7 +24,7 @@ public class SdfaJarInvoker {
     private final AnnotationResourceService annotationResources;
     @Autowired private ProcessBenchmark benchmark = ProcessBenchmark.DISABLED;
     @Value("${sdfa.local-repository:}") private String localRepository;
-    @Value("${sdfa.local-cli:../tools/local/svevi_local/cli.py}") private String localCli;
+    @Value("${sdfa.local-cli:../tools/local/svlink_local/cli.py}") private String localCli;
     @Value("${sdfa.report-python:python3}") private String localPython;
 
     public SdfaJarInvoker(AnnotationResourceService annotationResources) {
@@ -58,7 +58,7 @@ public class SdfaJarInvoker {
     @jakarta.annotation.PostConstruct
     public void validateRuntimeLimits() {
         if(javaMaxHeap==null||!javaMaxHeap.matches("[1-9][0-9]*[kKmMgG]"))
-            throw new IllegalArgumentException("svevi.limits.java-max-heap must be a positive JVM heap size, for example 20g");
+            throw new IllegalArgumentException("svlink.limits.java-max-heap must be a positive JVM heap size, for example 20g");
         if(maxResourceThreads<1||maxResourceThreads>64||javaActiveProcessorCount<1||javaActiveProcessorCount>64)
             throw new IllegalArgumentException("Resource threads and Java active processor count must be in [1,64]");
     }

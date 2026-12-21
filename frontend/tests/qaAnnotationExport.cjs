@@ -25,9 +25,9 @@ const variant = {variantKey:'v1',id:'SV-1',chrom:'1',start:100,end:200,length:10
       // Use a real HTTP attachment, including in WebKit, rather than an intercepted navigation.
       server=http.createServer(async (req,res)=>{
         const u=new URL(req.url,'http://127.0.0.1');let data;
-        if(!u.pathname.startsWith('/svevi/api/v1/')) {
+        if(!u.pathname.startsWith('/svlink/api/v1/')) {
           const dist=path.resolve(__dirname,'../dist');
-          let file=path.resolve(dist,'.'+u.pathname.replace(/^\/svevi/,''));
+          let file=path.resolve(dist,'.'+u.pathname.replace(/^\/svlink/,''));
           if(!file.startsWith(dist+path.sep)||!fs.existsSync(file)||fs.statSync(file).isDirectory())file=path.join(dist,'index.html');
           res.setHeader('Content-Type',({'.js':'application/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.png':'image/png'})[path.extname(file)]||'application/octet-stream');
           return fs.createReadStream(file).pipe(res);
@@ -56,7 +56,7 @@ const variant = {variantKey:'v1',id:'SV-1',chrom:'1',start:100,end:200,length:10
         res.setHeader('Content-Type','application/json');res.end(JSON.stringify(data));
       });
       await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-      await page.goto(`http://127.0.0.1:${server.address().port}/svevi/summary/export-qa`);
+      await page.goto(`http://127.0.0.1:${server.address().port}/svlink/summary/export-qa`);
       await page.getByRole('tab',{name:'Variant explorer',exact:true}).click();
       const initial=page.getByRole('button',{name:/Export 2 matching SVs/});await initial.waitFor().catch(async e=>{console.error(await page.locator('body').innerText(),errors);throw e;});
       assert.equal(await page.getByText('Input AF not reported',{exact:true}).count(),0);
@@ -121,12 +121,12 @@ const variant = {variantKey:'v1',id:'SV-1',chrom:'1',start:100,end:200,length:10
       assert.equal(await download.failure(),null);
       assert.deepEqual(exports.at(-1).columns,['id']);assert.deepEqual(exports.at(-1).annotationColumns,[{resourceId:'gnomad_sv',attribute:'AF'}]);assert.equal(exports.at(-1).separator,'|');
       assert.equal(gunzipSync(fs.readFileSync(await download.path())).toString(),'id\tgnomAD@AF\nSV-1\t0.1|0.2|0.3|0.4\n');
-      assert.equal(page.url().endsWith('/svevi/summary/export-qa'),true);
+      assert.equal(page.url().endsWith('/svlink/summary/export-qa'),true);
       rejectDownload=true;
       await page.getByRole('button',{name:/Export 1 matching SVs/}).click();
       await page.getByRole('dialog').getByRole('button',{name:/Download TSV.gz/}).click();
       await page.getByText('Stream export capacity is full; retry shortly',{exact:true}).waitFor();
-      assert.equal(page.url().endsWith('/svevi/summary/export-qa'),true,'Rejected downloads must preserve the current page and filters');
+      assert.equal(page.url().endsWith('/svlink/summary/export-qa'),true,'Rejected downloads must preserve the current page and filters');
       assert.equal(await page.getByText('File size will be available after preparation.',{exact:false}).count(),0);
       zeroHits=true;await page.reload();
       await page.getByText('No overlap annotation hits were reported for the selected resources.',{exact:false}).waitFor();

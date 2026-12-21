@@ -4,7 +4,7 @@
 
 本批仅处理 1000G SV、HGSVC3 INSDEL、HGSVC3 INV、SCREEN cCRE。排除 dbNSFP，不改变活动 catalog，不覆盖原始文件、旧 ECC 或 CoLoRS 的已完成候选。
 
-服务器原始目录为 `/srv/svevi/resources/releases/2026-10-05/GRCh38/raw`。文件路径和历史下载 URL 是线索，不是唯一证据：VCF 还检查 `##reference` 和 chr1 长度；cCRE 使用 ENCODE accession 元数据及精确文件校验值确认。
+服务器原始目录为 `/srv/svlink/resources/releases/2026-10-05/GRCh38/raw`。文件路径和历史下载 URL 是线索，不是唯一证据：VCF 还检查 `##reference` 和 chr1 长度；cCRE 使用 ENCODE accession 元数据及精确文件校验值确认。
 
 |资源|源版本证据|旧坐标处理|本次处理|
 |---|---|---|---|
@@ -37,7 +37,7 @@
 将新工具包解压至独立目录后，先执行计划：
 
 ```bash
-export ROOT=/srv/svevi/resources
+export ROOT=/srv/svlink/resources
 export RM="$ROOT/script/assembly-completion-20261107-v7"
 export CHAINS="$ROOT/management/liftover-dependencies-20261105-local-verified"
 export PYTHON_BIN="$HOME/miniconda3/bin/python3"

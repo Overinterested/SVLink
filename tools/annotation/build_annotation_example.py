@@ -58,7 +58,7 @@ def build(source, output, count=2000, seed=20261108):
         raise ValueError('Selected contigs missing from source dictionary')
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('w', newline='\n') as stream:
-        stream.write('##fileformat=VCFv4.2\n##reference=GRCh38\n##source=SVEvi-fixed-CN405-example\n')
+        stream.write('##fileformat=VCFv4.2\n##reference=GRCh38\n##source=SVLink-fixed-CN405-example\n')
         for contig, length in contigs.items():
             if contig in used:
                 stream.write('##contig=<ID={},length={}>\n'.format(contig, length))

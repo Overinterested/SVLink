@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 
 @Component
 public class TaskWorker {
@@ -32,12 +32,12 @@ public class TaskWorker {
     private volatile boolean ready;
     private final AtomicInteger activeJobs = new AtomicInteger();
     private final java.util.Set<String> dispatched = java.util.concurrent.ConcurrentHashMap.newKeySet();
-    private final SveviLimitsProperties limits;
+    private final SvlinkLimitsProperties limits;
     private int maxActiveJobs;
     private int maxParallelSlots;
     @org.springframework.beans.factory.annotation.Autowired
-    public TaskWorker(TaskService tasks,TaskRepository repository,TaskStorageService storage,@Qualifier("taskExecutor") Executor executor,ObjectMapper mapper,SveviLimitsProperties limits,HeavyIoBudget heavyIo){this.tasks=tasks;this.repository=repository;this.storage=storage;this.executor=executor;this.mapper=mapper;this.limits=limits;this.maxActiveJobs=limits.getMaxActiveJobs();this.maxParallelSlots=limits.getMaxParallelSlots();this.heavyIo=heavyIo;}
-    public TaskWorker(TaskService tasks,TaskRepository repository,TaskStorageService storage,Executor executor,ObjectMapper mapper) { this(tasks,repository,storage,executor,mapper,new SveviLimitsProperties(),new HeavyIoBudget()); }
+    public TaskWorker(TaskService tasks,TaskRepository repository,TaskStorageService storage,@Qualifier("taskExecutor") Executor executor,ObjectMapper mapper,SvlinkLimitsProperties limits,HeavyIoBudget heavyIo){this.tasks=tasks;this.repository=repository;this.storage=storage;this.executor=executor;this.mapper=mapper;this.limits=limits;this.maxActiveJobs=limits.getMaxActiveJobs();this.maxParallelSlots=limits.getMaxParallelSlots();this.heavyIo=heavyIo;}
+    public TaskWorker(TaskService tasks,TaskRepository repository,TaskStorageService storage,Executor executor,ObjectMapper mapper) { this(tasks,repository,storage,executor,mapper,new SvlinkLimitsProperties(),new HeavyIoBudget()); }
     @jakarta.annotation.PostConstruct
     public void validateLimits() {
         if(maxParallelSlots < 2 || maxActiveJobs < 1)

@@ -13,7 +13,7 @@ public class WebConfig implements WebMvcConfigurer {
     private final ResultReadBudgetInterceptor resultReads;
     @Value("${sdfa.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000}")
     private String allowedOrigins;
-    @Value("${svevi.limits.stream-export-timeout-sec:900}")
+    @Value("${svlink.limits.stream-export-timeout-sec:900}")
     private long streamExportTimeoutSeconds = 900;
     public WebConfig(TaskAccessInterceptor access,ResultReadBudgetInterceptor resultReads) { this.access = access;this.resultReads=resultReads; }
     @Override public void configureAsyncSupport(AsyncSupportConfigurer configurer) {

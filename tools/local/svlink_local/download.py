@@ -63,7 +63,7 @@ def download(url,target,expected_sha,size,hosts,progress=None,allow_loopback=Fal
         position=part.stat().st_size if part.exists() else 0
         if info.get('url')!=url or info.get('sha256')!=expected_sha or position>size:
             position=0
-        headers={'Accept-Encoding':'identity','User-Agent':'SVEVI-resource/1'}
+        headers={'Accept-Encoding':'identity','User-Agent':'SVLINK-resource/1'}
         if position and info.get('etag','').startswith('"'):
             headers.update(Range=f'bytes={position}-',**{'If-Range':info['etag']})
         else:position=0

@@ -23,7 +23,7 @@ export default function ReferenceLocusView({ value, variant }: { value: Annotati
   const left = width < 600 ? 95 : 160, right = width - 25, x = (p: number) => left + (p - start) / Math.max(1, end - start + 1) * (right - left);
   const ticks = width < 600 ? [...new Set([start, Math.round((start + end) / 2), end])] : locusTicks(start, end);
   const zoom = (f: number) => { const center = (start + end) / 2, half = Math.max(5, (end - start + 1) * f / 2); setRegion({ start: Math.max(1, Math.floor(center - half)), end: Math.ceil(center + half) }); };
-  const save = () => { if (!svg.current) return; const url = URL.createObjectURL(new Blob([svg.current.outerHTML], { type: 'image/svg+xml' })); const link = document.createElement('a'); link.href = url; link.download = 'SVEvi-reference-locus.svg'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+  const save = () => { if (!svg.current) return; const url = URL.createObjectURL(new Blob([svg.current.outerHTML], { type: 'image/svg+xml' })); const link = document.createElement('a'); link.href = url; link.download = 'SVLink-reference-locus.svg'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
   return <section aria-label="Selected reference record locus">
     <Typography.Title level={4}>Genome locus</Typography.Title>
     <div style={{ overflowWrap: 'anywhere' }}><b>Input SV:</b> {variant?.id || value.variantId} · {input.chrom}:{input.start?.toLocaleString()}–{input.end?.toLocaleString()} · {variant?.type}</div>

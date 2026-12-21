@@ -3,7 +3,7 @@ if __package__ in (None, ''):
     import sys
     from pathlib import Path
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-    __package__='svevi_local'
+    __package__='svlink_local'
 import argparse
 import json
 import os
@@ -14,8 +14,8 @@ from .registry import Registry
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(prog='svevi-local',description='Private local SV resource registry (FAM/PED/dbNSFP excluded)')
-    parser.add_argument('--repo',default=os.environ.get('SVEVI_LOCAL_REPOSITORY',str(Path.home()/'.local/share/svevi')))
+    parser=argparse.ArgumentParser(prog='svlink-local',description='Private local SV resource registry (FAM/PED/dbNSFP excluded)')
+    parser.add_argument('--repo',default=os.environ.get('SVLINK_LOCAL_REPOSITORY',str(Path.home()/'.local/share/svlink')))
     sub=parser.add_subparsers(dest='action',required=True)
     imp=sub.add_parser('import');imp.add_argument('source',type=Path);imp.add_argument('--schema',required=True,type=Path)
     ecc=sub.add_parser('import-ecc');ecc.add_argument('source',type=Path);ecc.add_argument('--schema',required=True,type=Path);ecc.add_argument('--ecc-jar',required=True,type=Path)

@@ -128,7 +128,7 @@ public class TaskController {
         if (Files.isSymbolicLink(directory) || !Files.isRegularFile(directory.resolve("index.html")))
             return ResponseEntity.notFound().build();
         return ResponseEntity.ok().contentType(MediaType.parseMediaType("application/zip"))
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"svevi_" + taskId + "_report.zip\"")
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"svlink_" + taskId + "_report.zip\"")
                 .body(zipDirectory(taskId, directory, true));
     }
 
@@ -230,7 +230,7 @@ public class TaskController {
         response.setErrorMessage(TaskService.persistedFailure(task.getErrorMessage()));
         response.setWarningMessage(task.getWarningMessage());
         response.setExpiresAt(task.getExpiresAt());response.setKeptUntil(task.getKeptUntil());response.setStorageBytes(task.getStorageBytes());
-        response.setResultUrl("/svevi/api/v1/tasks/" + task.getId() + "/download");
+        response.setResultUrl("/svlink/api/v1/tasks/" + task.getId() + "/download");
         return response;
     }
 }

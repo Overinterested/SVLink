@@ -3,7 +3,7 @@ import json
 import re
 from collections import OrderedDict
 from pathlib import Path
-from svevi_report_export.object_store import detail_record, record_prefix
+from svlink_report_export.object_store import detail_record, record_prefix
 
 GWAS_FIELDS = ['SNPS', 'DISEASE/TRAIT', 'P-VALUE', 'OR or BETA', 'MAPPED_GENE', 'STUDY ACCESSION']
 
@@ -52,12 +52,12 @@ def write_assets(connection, output, resources, object_root, reader=None):
                         streams.popitem(last=False)[1].close()
                     streams[prefix] = (directory/(prefix+'.js')).open('a' if prefix in written else 'w', encoding='utf-8')
                     if prefix not in written:
-                        streams[prefix].write('window.__SVEVI_POINT_RECORDS__=window.__SVEVI_POINT_RECORDS__||{};\n')
+                        streams[prefix].write('window.__SVLINK_POINT_RECORDS__=window.__SVLINK_POINT_RECORDS__||{};\n')
                         written.add(prefix)
                 streams.move_to_end(prefix)
                 record = detail_record(object_root, json.loads(text),reader)
                 record['recordKey'] = key
-                streams[prefix].write('window.__SVEVI_POINT_RECORDS__['+json.dumps(key)+']='+
+                streams[prefix].write('window.__SVLINK_POINT_RECORDS__['+json.dumps(key)+']='+
                     json.dumps(project(record, resource), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')+';\n')
         finally:
             for stream in streams.values():
@@ -69,7 +69,7 @@ def refresh(output):
     """Upgrade presentation of an existing full report without recalculating annotation."""
     import sqlite3
     from contextlib import closing
-    from svevi_report_export.refresh_report_assets import refresh as refresh_report
+    from svlink_report_export.refresh_report_assets import refresh as refresh_report
     output = Path(output).resolve()
     path = output/'data/resources.json'
     resources = json.loads(path.read_text())

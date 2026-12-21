@@ -220,10 +220,10 @@ class TaskResultWriterTest {
             import importlib.util,json,sqlite3,sys
             from pathlib import Path
             source=Path.cwd().parent/'tools'/'result_export'
-            spec=importlib.util.spec_from_file_location('svevi_report_export',source/'__init__.py',submodule_search_locations=[str(source)])
+            spec=importlib.util.spec_from_file_location('svlink_report_export',source/'__init__.py',submodule_search_locations=[str(source)])
             package=importlib.util.module_from_spec(spec);sys.modules[spec.name]=package;spec.loader.exec_module(package)
-            from svevi_report_export.build_full_report import schema,scan_normalized_input,import_resource,finish_indexes
-            from svevi_report_export.object_store import detail_record
+            from svlink_report_export.build_full_report import schema,scan_normalized_input,import_resource,finish_indexes
+            from svlink_report_export.object_store import detail_record
             d=Path(sys.argv[1]);actual=sqlite3.connect(sys.argv[2]); oracle=sqlite3.connect(':memory:');schema(oracle)
             ov=scan_normalized_input(oracle,d/'input-variants.jsonl.gz','task','GRCh38')
             r=json.loads((d/'catalog.json').read_text())[0];r.update(json.loads((d/'resource-runs.json').read_text())[0]);r.update(name=r['label'],version=r['release'],path=str(d/r['path']))
@@ -265,7 +265,7 @@ class TaskResultWriterTest {
             import argparse,hashlib,sys
             from pathlib import Path
             from unittest.mock import patch
-            from svevi_report_export import build_full_report as report
+            from svlink_report_export import build_full_report as report
             d=Path(sys.argv[1]);db=Path(sys.argv[2]);before=hashlib.sha256(db.read_bytes()).hexdigest()
             args=argparse.Namespace(task_id='task',vcf=d/'input.vcf',annotation_dir=d,output=d/'export',assembly='GRCh38',resource_root=d,catalog=d/'catalog.json',reference_context_only=False,profile=sys.argv[3],gencode_gtf=None,refseq_gtf=None,prepared_index=db)
             with patch.object(report,'schema',side_effect=AssertionError('Python must not create schema')),patch.object(report,'scan_normalized_input',side_effect=AssertionError('Python must not import variants')),patch.object(report,'import_resource',side_effect=AssertionError('Python must not import resources')),patch.object(report,'finish_indexes',side_effect=AssertionError('Python must not build indexes')):
@@ -274,7 +274,7 @@ class TaskResultWriterTest {
             assert not (d/'results.sqlite').exists(),'Renderer published Java database'
             """;
         var builder=new ProcessBuilder(python.toString(),"-c",code,dir.toString(),db.toString(),profile).redirectErrorStream(true);
-        if(Files.isDirectory(dir.resolve("gene-store")))builder.environment().put("SVEVI_GENE_LOCUS_ROOT",dir.resolve("gene-store").toString());
+        if(Files.isDirectory(dir.resolve("gene-store")))builder.environment().put("SVLINK_GENE_LOCUS_ROOT",dir.resolve("gene-store").toString());
         Process process=builder.start();
         String output=new String(process.getInputStream().readAllBytes(),StandardCharsets.UTF_8);assertEquals(0,process.waitFor(),output);
         new TaskResultWriter(mapper).publish(dir);
@@ -361,8 +361,8 @@ class TaskResultWriterTest {
         String code="""
             import json,sqlite3,sys
             from pathlib import Path
-            from svevi_report_export.build_full_report import schema,scan_normalized_input,import_resource,finish_indexes,dump
-            from svevi_report_export.compact_storage import compact_index
+            from svlink_report_export.build_full_report import schema,scan_normalized_input,import_resource,finish_indexes,dump
+            from svlink_report_export.compact_storage import compact_index
             d=Path(sys.argv[1]);actual=sqlite3.connect(sys.argv[2]);oracle=sqlite3.connect(':memory:');schema(oracle)
             ov=scan_normalized_input(oracle,d/'input-variants.jsonl.gz','task','GRCh38')
             r=json.loads((d/'local-resources.json').read_text())[0];r.update(json.loads((d/'resource-runs.json').read_text())[0]);r.update(name=r['label'],version=r['release'],path='package:'+r['packageDigest'])

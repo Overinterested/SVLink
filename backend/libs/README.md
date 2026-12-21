@@ -1,6 +1,6 @@
 # Local Java dependencies
 
-Obtain matching binaries from the project maintainer or an authorized SDFA/ECC distribution. Place these files directly in this directory. The repository does not distribute the binaries. Check their SHA-256 digests before building; the parser verifies its pinned library at runtime.
+The [complete SVLink website bundle](../../env/local_site.en.md) supplies the three required JARs. Verify its external checksum and internal manifest before copying them into a Git checkout. Place these files directly in this directory. The repository does not distribute the binaries. Check their SHA-256 digests before building; the parser verifies its pinned library at runtime.
 
 - Maven: `ecc-alpha-5.1-web.jar`.
 - Current annotation runtime and local website: `SDFA5.0.jar` and `ecc-alpha-5.1.jar`, in addition to the web JAR.

@@ -8,7 +8,7 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = '1.0.4'
-TREES = ('backend/src', 'backend/libs', 'frontend/src', 'frontend/public',
+TREES = ('benchmarks/hg002', 'backend/src', 'backend/libs', 'frontend/src', 'frontend/public',
          'frontend/tests', 'tools/annotation', 'tools/resource_manager',
          'tools/local', 'tools/result_export', 'env',
          'docs/gene-ecc-server-migration-20261027.md',
@@ -26,20 +26,23 @@ RELEASE_JARS = {'SDFA5.0.jar', 'ecc-alpha-5.1.jar', 'ecc-alpha-5.1-web.jar'}
 EXAMPLE_PATH = 'frontend/public/examples/cn405-2000/index.html'
 EXAMPLE_LANDING = b'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>SVEvi saved example</title>
-<h1>SVEvi saved example</h1>
-<p>The saved CN405 report is hosted on the public SVEvi website. Opening it does not submit your local input or results.</p>
-<p><a href="https://pog.fudan.edu.cn/svevi/examples/cn405-2000/index.html" rel="noreferrer">Open the public example report</a></p>
+<title>SVLink saved example</title>
+<h1>SVLink saved example</h1>
+<p>The saved CN405 report is hosted on the public SVLink website. Opening it does not submit your local input or results.</p>
+<p><a href="https://pog.fudan.edu.cn/svlink/examples/cn405-2000/index.html" rel="noreferrer">Open the public example report</a></p>
 </html>
 '''
 
 
 def excluded(relative):
     name = relative.as_posix()
+    if name == 'tools/resource_manager/assembly_completion.env':
+        # Generic assembly defaults sourced by complete_assembly_resources.sh.
+        return False
     return (
         any(part in EXCLUDED or part.startswith('.env') for part in relative.parts)
         or any(name == path or name.startswith(path + '/') for path in EXCLUDED_PATHS)
-        or relative.suffix in {'.log', '.pyc', '.env', '.pem', '.key', '.sqlite', '.pdf'}
+        or relative.suffix in {'.log', '.pyc', '.env', '.pem', '.key', '.sqlite', '.pdf', '.bak', '.back', '.jks', '.p12'}
         or (name.startswith('backend/libs/') and relative.suffix == '.jar'
             and relative.name not in RELEASE_JARS)
     )
@@ -67,7 +70,7 @@ def package(output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('xb') as stream, tarfile.open(fileobj=stream, mode='w:gz', compresslevel=6) as archive:
         for name, payload in sorted(selected.items()):
-            archive_path = 'svevi-local-site-' + VERSION + '/' + name
+            archive_path = 'svlink-local-site-' + VERSION + '/' + name
             if isinstance(payload, bytes):
                 info = tarfile.TarInfo(archive_path)
                 info.size = len(payload)
@@ -80,7 +83,7 @@ def package(output):
             info.mode = 0o755 if payload.suffix == '.sh' else 0o644
             with payload.open('rb') as source:
                 archive.addfile(info, source)
-        info = tarfile.TarInfo('svevi-local-site-' + VERSION + '/manifest.sha256')
+        info = tarfile.TarInfo('svlink-local-site-' + VERSION + '/manifest.sha256')
         data = manifest.encode()
         info.size, info.mode = len(data), 0o644
         archive.addfile(info, io.BytesIO(data))

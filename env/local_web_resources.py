@@ -62,7 +62,7 @@ def prepare_resources(root, run, check_only=False):
     staged, pairs = [], []
     for resource in catalog:
         source = Path(resource['path'])
-        model_root = os.environ.get('SVEVI_TEST_GENE_MODELS')
+        model_root = os.environ.get('SVLINK_TEST_GENE_MODELS')
         if model_root and resource['id'] in {'gene', 'refseq'}:
             source = Path(model_root).expanduser().resolve() / (resource['id'] + '.gene-rna.ecc')
             resource = dict(resource, geneModelSchema='svevi-gene-rna/v2')

@@ -14,11 +14,11 @@
 .sdfa-locus-detail { padding: 10px 12px; margin-top: 10px; background: #f3f6f8; border: 1px solid #dae1e7; border-radius: 4px; display: grid; gap: 3px; }
 .sdfa-locus-svg [role="button"] { cursor: pointer; }
 .sdfa-locus-svg [role="button"]:focus { outline: 2px solid #1668bd; outline-offset: 2px; }
-.sveiv-genome-locus { display: grid; gap: 12px; }
-.sveiv-locus-controls { display: flex; gap: 12px; align-items: end; }
-.sveiv-locus-controls label { display: grid; gap: 5px; min-width: 0; width: min(420px, calc(100% - 46px)); }
-.sveiv-locus-controls .ant-select { width: 100%; }
-.sveiv-locus-window { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.svlink-genome-locus { display: grid; gap: 12px; }
+.svlink-locus-controls { display: flex; gap: 12px; align-items: end; }
+.svlink-locus-controls label { display: grid; gap: 5px; min-width: 0; width: min(420px, calc(100% - 46px)); }
+.svlink-locus-controls .ant-select { width: 100%; }
+.svlink-locus-window { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .sdfa-summary-page .ant-card-head-title { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
 .sdfa-summary-page .ant-card-head-wrapper { gap: 12px; }
 @media (max-width: 900px) { .sdfa-explorer-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

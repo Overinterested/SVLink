@@ -9,8 +9,8 @@ const resources = readFileSync(new URL('../src/components/HelpResources.tsx', im
 
 test('Help diagrams retain the supplied PNG dimensions and offer image previews', () => {
   for (const [filename, width, height] of [
-    ['svevi-graphical-abstract.png', 2488, 1234],
-    ['svevi-architecture.png', 1526, 1314],
+    ['svlink-graphical-abstract.png', 2488, 1234],
+    ['svlink-architecture.png', 1526, 1314],
   ] as const) {
     const png = readFileSync(new URL(`../public/help/${filename}`, import.meta.url));
     assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
@@ -46,7 +46,7 @@ test('Help input instructions match the two supported web input assemblies', () 
 });
 
 test('Help qualifies illustrated capabilities and distinguishes CLI from local web input', () => {
-  const workflowCaption = help.split('svevi-graphical-abstract.png')[1]?.split('</figcaption>')[0];
+  const workflowCaption = help.split('svlink-graphical-abstract.png')[1]?.split('</figcaption>')[0];
   assert.ok(workflowCaption?.includes('Current web input is GRCh37/GRCh38'));
   assert.ok(workflowCaption?.includes('GWAS analysis is not available in this workflow'));
   assert.ok(deployment.includes('The local CLI also supports T2T-CHM13v2.0 with matching validated resources'));
@@ -55,13 +55,13 @@ test('Help qualifies illustrated capabilities and distinguishes CLI from local w
   assert.ok(deployment.includes('当前网页界面（包括本地网站）仅接受 GRCh37/GRCh38'));
 });
 
-test('resource help separates provider sources and SVEvi downloads without a redundant status column', () => {
+test('resource help separates provider sources and SVLink downloads without a redundant status column', () => {
   assert.ok(resources.includes("title: 'Source'"));
-  assert.ok(resources.includes("title: 'SVEvi Downloads'"));
+  assert.ok(resources.includes("title: 'SVLink Downloads'"));
   assert.ok(!resources.includes("title: 'Status'"));
   assert.ok(resources.includes('resourceVersionLabel(item)'));
   for (const source of [help, deployment, resources]) {
-    assert.ok(!/\bECC\b/.test(source), 'public Help terminology must be SVEvi Format');
+    assert.ok(!/\bECC\b/.test(source), 'public Help terminology must be SVLink Format');
   }
   assert.ok(resources.includes('redistribution'));
   assert.ok(resources.includes('resourceDistribution(item)'));
@@ -79,14 +79,53 @@ test('download checksums identify the downloaded archive, never the underlying r
   assert.ok(!resources.includes('item.sha256'));
 });
 
-test('local deployment guides consistently target the matching 1.0.4 bundle', () => {
-  for (const method of ['', '.docker']) for (const language of ['en', 'zh-CN']) {
-    const guide = readFileSync(new URL(`../../env/local_site${method}.${language}.md`, import.meta.url), 'utf8');
-    assert.ok(guide.includes('svevi-local-site-1.0.4.tar.gz'));
-    assert.ok(guide.includes('/svevi-local-site/1.0.4/download'));
-    assert.ok(!guide.includes('svevi-local-site-1.0.1'));
-    assert.ok(!guide.includes('svevi-local-site-1.0.2'));
-    assert.ok(guide.includes('backend/libs/ecc-alpha-5.1.jar'), 'literal dependency names remain valid');
-  }
-  assert.ok(deployment.includes('Install svevi-local=1.0.4 from Anaconda.org for the CLI and resource manager'));
+const bundle = 'svlink-local-site-1.0.4';
+const archiveUrl = `https://pog.fudan.edu.cn/svlink/downloads/${bundle}.tar.gz`;
+const obsoleteInstall = /anaconda\.org(?!\/conda-forge\b)|svlink-local=\d|compose\.release\.yml|docker (?:compose .+ )?pull\b|docker hub/i;
+
+test('Help links the source archive and its checksum and describes local installation', () => {
+  assert.ok(deployment.includes(archiveUrl));
+  assert.ok(deployment.includes('href={archive}'));
+  assert.ok(deployment.includes("href={archive + '.sha256'}"));
+  assert.ok(deployment.includes('python -m pip install --no-deps .'));
+  assert.ok(deployment.includes('env/docker/compose.local.yml build backend frontend'));
+  assert.doesNotMatch(deployment, obsoleteInstall);
 });
+
+for (const language of ['en', 'zh-CN']) {
+  for (const name of ['local_site', 'local_site.docker', 'README']) {
+    const file = `${name}.${language}.md`;
+    test(`${file} verifies the SVLink bundle before installing from source`, () => {
+      const guide = readFileSync(new URL(`../../env/${file}`, import.meta.url), 'utf8');
+      assert.doesNotMatch(guide, obsoleteInstall);
+      assert.deepEqual(guide.match(/https:\/\/\S+\/svlink-local-site-\S+/g), [archiveUrl, `${archiveUrl}.sha256`]);
+      assert.ok(guide.includes(`SVLINK_ARCHIVE=${bundle}.tar.gz`));
+      const verify = guide.indexOf('-c "$SVLINK_ARCHIVE.sha256"');
+      const extract = guide.indexOf('tar -xzf "$SVLINK_ARCHIVE"');
+      const root = guide.indexOf(`cd ${bundle}`);
+      const manifest = guide.indexOf('-c manifest.sha256');
+      assert.ok(verify >= 0 && verify < extract && extract < root && root < manifest,
+        'Check the archive, extract it and verify its manifest from the bundle root');
+      for (const jar of ['SDFA5.0.jar', 'ecc-alpha-5.1.jar', 'ecc-alpha-5.1-web.jar']) {
+        assert.ok(guide.includes(`backend/libs/${jar}`), jar);
+      }
+
+      if (name === 'local_site.docker') {
+        assert.ok(guide.indexOf('env/docker/compose.local.yml build backend frontend') > manifest);
+        for (const command of guide.match(/docker compose (?!version\b|ls\b).+/g) ?? []) {
+          assert.ok(command.includes('-f env/docker/compose.local.yml'), command);
+        }
+        assert.match(guide, /compose\.local\.yml up -d --no-build --pull never/);
+      } else {
+        assert.ok(guide.includes('env/conda/environment.yml'));
+        const install = guide.indexOf('python -m pip install --no-deps .');
+        assert.ok(install > manifest);
+        assert.match(guide, /conda run (?:--prefix "\$SVLINK_CONDA_PREFIX"|-n svlink-local) python -m pip install --no-deps \./);
+        if (name === 'README') {
+          assert.ok(guide.includes('https://github.com/Overinterested/SVLink'));
+          assert.ok(guide.indexOf('docker build -f env/docker/Dockerfile -t svlink-local:1.0.4 .') > manifest);
+        }
+      }
+    });
+  }
+}

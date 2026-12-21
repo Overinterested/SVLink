@@ -3,7 +3,7 @@ package com.fudan.sdfa.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 import com.fudan.sdfa.exception.SdfaException;
 import com.fudan.sdfa.util.ProcessBenchmark;
 import org.springframework.beans.factory.annotation.Value;
@@ -64,12 +64,12 @@ public class ResultService {
     @org.springframework.beans.factory.annotation.Autowired private SharedGeneLocusStore sharedGeneLocus;
     @org.springframework.beans.factory.annotation.Autowired private LocalResourceRepository localRepository;
     @org.springframework.beans.factory.annotation.Autowired private ProcessBenchmark benchmark = ProcessBenchmark.DISABLED;
-    @Value("${svevi.gene-locus-root:}") private String geneLocusRoot="";
+    @Value("${svlink.gene-locus-root:}") private String geneLocusRoot="";
 
     public ResultService(ObjectMapper objectMapper, FileService fileService,
                          AnnotationResourceService annotationResources, SqliteResultReader sqlite) {
         this(objectMapper, fileService, annotationResources, sqlite,
-                new ReferenceRecordJson(objectMapper, new SveviLimitsProperties()));
+                new ReferenceRecordJson(objectMapper, new SvlinkLimitsProperties()));
     }
 
     @org.springframework.beans.factory.annotation.Autowired
@@ -104,7 +104,7 @@ public class ResultService {
                     contextOnly ? resultDirectory.resolve("unused-context-catalog.json") : annotationResources.catalogPath(),
                     reportProfile, contextOnly);
             List<String> command = new ArrayList<>(List.of(resolvePythonCommand(),
-                    "-m", "svevi_report_export.build_full_report",
+                    "-m", "svlink_report_export.build_full_report",
                     "--task-id", taskId, "--vcf", vcf.toAbsolutePath().normalize().toString(),
                     "--annotation-dir", resultDirectory.toAbsolutePath().normalize().toString(),
                     "--output", resultDirectory.resolve("export").toAbsolutePath().normalize().toString(),
@@ -732,7 +732,7 @@ public class ResultService {
         long started = System.nanoTime();
         String outcome = "FAILED";
         ProcessBuilder builder = new ProcessBuilder(command);
-        if(!geneLocusRoot.isBlank())builder.environment().put("SVEVI_GENE_LOCUS_ROOT",geneLocusRoot);
+        if(!geneLocusRoot.isBlank())builder.environment().put("SVLINK_GENE_LOCUS_ROOT",geneLocusRoot);
         builder.directory(resultDirectory.toFile());
         builder.redirectErrorStream(true);
         builder.redirectOutput(ProcessBuilder.Redirect.appendTo(resultDirectory.resolve("report.log").toFile()));

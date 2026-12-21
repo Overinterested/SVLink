@@ -41,10 +41,10 @@ public class TaskStreamExportService {
             "inputFraction", "referenceFraction", "reciprocalOverlap", "metricStatus", "typeMatch", "retained");
     private static final List<String> REFERENCE_COLUMNS = List.of("variantKey", "recordKey", "resource", "recordId");
 
-    @Value("${svevi.limits.stream-export-concurrency:10}") private int configuredConcurrency = 10;
-    @Value("${svevi.limits.stream-export-max-rows:1000000}") private long maxRows = 1_000_000L;
-    @Value("${svevi.limits.stream-export-max-uncompressed-bytes:2147483648}") private long maxBytes = 2_147_483_648L;
-    @Value("${svevi.limits.stream-export-timeout-sec:900}") private long timeoutSeconds = 900L;
+    @Value("${svlink.limits.stream-export-concurrency:10}") private int configuredConcurrency = 10;
+    @Value("${svlink.limits.stream-export-max-rows:1000000}") private long maxRows = 1_000_000L;
+    @Value("${svlink.limits.stream-export-max-uncompressed-bytes:2147483648}") private long maxBytes = 2_147_483_648L;
+    @Value("${svlink.limits.stream-export-timeout-sec:900}") private long timeoutSeconds = 900L;
 
     private volatile Semaphore slots;
     private volatile int slotCount = -1;

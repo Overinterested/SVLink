@@ -17,6 +17,7 @@ class LocalReleaseTest(unittest.TestCase):
                 'backend/libs/ecc-alpha-5.1.jar',
                 'backend/libs/ecc-alpha-5.1-web.jar',
                 'env/annotation_resources_manage/run.sh',
+                'tools/resource_manager/assembly_completion.env',
                 'tools/result_export/open-targets-genes.json',
                 'docs/dbnsfp-reenable-20261107.md',
             )
@@ -24,6 +25,8 @@ class LocalReleaseTest(unittest.TestCase):
                 'env/annotation_resources_manage/_state/registry.sqlite',
                 'env/annotation_resources_manage/_state/log/service.log.previous',
                 'env/.DS_Store',
+                'tools/resource_manager/private.env',
+                'tools/resource_manager/private.env.bak',
             )
             for name in included + excluded:
                 member = root / name
@@ -33,8 +36,11 @@ class LocalReleaseTest(unittest.TestCase):
             with patch.object(package_local_release, 'ROOT', root):
                 package_local_release.package(output)
 
+            digest = hashlib.sha256(output.read_bytes()).hexdigest()
+            self.assertEqual(output.with_name(output.name + '.sha256').read_text(),
+                             f'{digest}  {output.name}\n')
             with tarfile.open(output, 'r:gz') as archive:
-                prefix = f'svevi-local-site-{package_local_release.VERSION}/'
+                prefix = f'svlink-local-site-{package_local_release.VERSION}/'
                 self.assertCountEqual(
                     archive.getnames(), [prefix + name for name in (*included, 'manifest.sha256')],
                 )

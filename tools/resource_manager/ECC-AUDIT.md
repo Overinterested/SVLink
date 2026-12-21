@@ -2,11 +2,11 @@
 
 ## 在服务器运行
 
-解压工具包到 `/srv/svevi/resources/script/resource_manager/` 后，在 resources 目录执行：
+解压工具包到 `/srv/svlink/resources/script/resource_manager/` 后，在 resources 目录执行：
 
 ```bash
 nohup bash script/resource_manager/audit_resource_ecc.sh \
-  --root /srv/svevi/resources \
+  --root /srv/svlink/resources \
   --java java17 --javac javac --heap 512m --run \
   > managed-ecc-audit.log 2>&1 &
 ```
@@ -49,8 +49,8 @@ bash script/resource_manager/update_resource_inventory.sh
 在 Mac 本地运行，替换 HOST 为你已配置的服务器 SSH 主机名：
 
 ```bash
-scp HOST:/srv/svevi/resources/management/report/index.html ~/Desktop/resource-inventory.html
-scp HOST:/srv/svevi/resources/management/report/resource-actions.tsv ~/Desktop/resource-actions.tsv
+scp HOST:/srv/svlink/resources/management/report/index.html ~/Desktop/resource-inventory.html
+scp HOST:/srv/svlink/resources/management/report/resource-actions.tsv ~/Desktop/resource-actions.tsv
 ```
 
 页面是该采集时间的完整离线快照，可直接浏览器打开；实时服务器状态需服务器再次扫描后重新拉取，或沿用 pull_resource_inventory.sh 的同步方式。

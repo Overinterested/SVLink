@@ -227,7 +227,7 @@ def audit(root, release, fetch=False, skip_resources=None, exclude_dbnsfp=False,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path(os.environ.get('RESOURCE_ROOT', '/srv/svevi/resources')))
+    parser.add_argument('--root', type=Path, default=Path(os.environ.get('RESOURCE_ROOT', '/srv/svlink/resources')))
     parser.add_argument('--release', default=os.environ.get('RESOURCE_RELEASE', '2026-10-09'))
     parser.add_argument('--fetch-checksums', action='store_true', help='Download missing small official checksum documents only')
     parser.add_argument('--skip-resource', action='append', default=[],

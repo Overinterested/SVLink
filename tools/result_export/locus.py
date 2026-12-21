@@ -1,4 +1,4 @@
-"""Local GTF transcript/locus indexing for SVEVI reports."""
+"""Local GTF transcript/locus indexing for SVLINK reports."""
 from __future__ import annotations
 
 import gzip

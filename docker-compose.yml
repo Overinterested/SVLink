@@ -23,7 +23,7 @@ services:
         max-file: "3"
 
   backend:
-    image: svevi-web-backend:${SVEVI_WEB_TAG:-local}
+    image: svlink-web-backend:${SVLINK_WEB_TAG:-local}
     build:
       context: .
       dockerfile: backend/docker/Dockerfile
@@ -36,8 +36,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${SDFA_DB_NAME:-sdfa_db}
       SPRING_DATASOURCE_USERNAME: ${SDFA_DB_USER:-sdfa}
       SPRING_DATASOURCE_PASSWORD: ${SDFA_DB_PASSWORD:?Set SDFA_DB_PASSWORD before starting production services}
-      SVEVI_DB_DDL_AUTO: ${SVEVI_DB_DDL_AUTO:-validate}
-      JAVA_TOOL_OPTIONS: ${SVEVI_WEB_JAVA_OPTIONS:--Xms128m -Xmx2g -Djava.io.tmpdir=/data/tmp}
+      SVLINK_DB_DDL_AUTO: ${SVLINK_DB_DDL_AUTO:-validate}
+      JAVA_TOOL_OPTIONS: ${SVLINK_WEB_JAVA_OPTIONS:--Xms128m -Xmx2g -Djava.io.tmpdir=/data/tmp}
       SPRING_PROFILES_ACTIVE: prod
       SERVER_PORT: 8080
       SDFA_ANNOTATION_CATALOG: /app/tools/annotation/resources.json
@@ -47,8 +47,8 @@ services:
       SDFA_COOKIES_SECURE: ${SDFA_COOKIES_SECURE:-true}
       SDFA_CORS_ALLOWED_ORIGINS: ${SDFA_CORS_ALLOWED_ORIGINS:-http://localhost:3000}
     volumes:
-      - ${SVEVI_WEB_DATA_DIR:-web_data}:/data
-      - ${SVEVI_RESOURCE_ROOT:-./resources}:/app/resources:ro
+      - ${SVLINK_WEB_DATA_DIR:-web_data}:/data
+      - ${SVLINK_RESOURCE_ROOT:-./resources}:/app/resources:ro
     networks:
       - sdfa-network
     restart: unless-stopped
@@ -59,12 +59,12 @@ services:
         max-file: "3"
 
   frontend:
-    image: svevi-web-frontend:${SVEVI_WEB_TAG:-local}
+    image: svlink-web-frontend:${SVLINK_WEB_TAG:-local}
     build:
       context: .
       dockerfile: frontend/Dockerfile
     ports:
-      - "127.0.0.1:${SVEVI_WEB_PORT:-3000}:80"
+      - "127.0.0.1:${SVLINK_WEB_PORT:-3000}:80"
     depends_on:
       - backend
     networks:

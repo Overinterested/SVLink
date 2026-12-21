@@ -68,7 +68,7 @@ class LocalSiteTest(unittest.TestCase):
                 (actual / name).touch()
                 (prefix / 'bin' / name).symlink_to(actual / name)
             with patch.dict(os.environ, {'CONDA_PREFIX': str(prefix), 'JAVA_HOME': '/host-java',
-                                         'SVEVI_JAVA_HOME': ''}), patch('local_site.subprocess.run') as run:
+                                         'SVLINK_JAVA_HOME': ''}), patch('local_site.subprocess.run') as run:
                 run.return_value = subprocess.CompletedProcess([], 0, '17.0.1', '')
                 tools = local_site.jdk()
             self.assertEqual(str((actual / 'java').resolve()), tools['java'])
@@ -89,7 +89,7 @@ class LocalSiteTest(unittest.TestCase):
             for name in ('java', 'javac', 'jar'):
                 (actual / name).touch()
             with patch.dict(os.environ, {'CONDA_PREFIX': tmp, 'JAVA_HOME': '/host-java',
-                                         'SVEVI_JAVA_HOME': ''}), patch('local_site.subprocess.run') as run:
+                                         'SVLINK_JAVA_HOME': ''}), patch('local_site.subprocess.run') as run:
                 run.return_value = subprocess.CompletedProcess([], 0, '17.0.1', '')
                 tools = local_site.jdk()
             self.assertEqual(str(actual.resolve() / 'java'), tools['java'])
@@ -152,7 +152,7 @@ class LocalSiteTest(unittest.TestCase):
             self.assertEqual(b'jar', (home / 'runtime/server.jar').read_bytes())
 
     def test_configuration_preserves_user_edits_and_space_paths(self):
-        with tempfile.TemporaryDirectory(prefix='svevi site ') as tmp:
+        with tempfile.TemporaryDirectory(prefix='svlink site ') as tmp:
             home = Path(tmp)
             (home / 'resources').mkdir()
             local_site.configure(home, {})

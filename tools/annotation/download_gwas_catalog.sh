@@ -4,7 +4,7 @@ set -Eeuo pipefail
 if [[ $# -gt 0 ]]; then
   cat <<'HELP'
 Usage: bash download_gwas_catalog.sh
-  RESOURCE_ROOT=/srv/svevi/resources
+  RESOURCE_ROOT=/srv/svlink/resources
   GWAS_RELEASE=2026-10-22          fixed official daily archive, YYYY-MM-DD
   PYTHON_BIN=python3
 Output: $RESOURCE_ROOT/releases/$GWAS_RELEASE/GRCh38/raw/gwas_catalog/
@@ -20,7 +20,7 @@ release = os.environ.get('GWAS_RELEASE', '2026-10-22')
 if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', release):
     raise SystemExit('GWAS_RELEASE must be YYYY-MM-DD')
 datetime.date.fromisoformat(release)
-root = Path(os.environ.get('RESOURCE_ROOT', '/srv/svevi/resources')).expanduser().resolve()
+root = Path(os.environ.get('RESOURCE_ROOT', '/srv/svlink/resources')).expanduser().resolve()
 out = root/'releases'/release/'GRCh38/raw/gwas_catalog'
 out.mkdir(parents=True, exist_ok=True)
 lock = (out/'.download.lock').open('a')

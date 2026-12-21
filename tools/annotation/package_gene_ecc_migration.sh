@@ -21,8 +21,8 @@ def sha(path):
         for data in iter(lambda:stream.read(1024*1024),b''):h.update(data)
     return h.hexdigest()
 with tempfile.TemporaryDirectory(prefix='.gene-migration-package-',dir=target.parent) as temp:
-    stage=Path(temp);bundle=stage/'svevi-gene-rna-v2';bundle.mkdir()
-    subprocess.run(['bash',str(tools/'build_sveiv_annotation_runtime.sh'),str(bundle/'runtime')],check=True)
+    stage=Path(temp);bundle=stage/'svlink-gene-rna-v2';bundle.mkdir()
+    subprocess.run(['bash',str(tools/'build_svlink_annotation_runtime.sh'),str(bundle/'runtime')],check=True)
     classes=stage/'preflight-classes';classes.mkdir()
     subprocess.run([os.environ.get('JAVAC_BIN','javac'),'-source','8','-target','8','-cp',str(bundle/'runtime/*'),'-d',str(classes),str(tools/'GeneEccPreflight.java')],check=True)
     subprocess.run([os.environ.get('JAR_BIN','jar'),'cf',str(bundle/'runtime/gene-ecc-preflight.jar'),'-C',str(classes),'.'],check=True)
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory(prefix='.gene-migration-package-',dir=target.pa
     shutil.copy2(tools/'GeneEccPreflight.java',bundle/'GeneEccPreflight.java')
     shutil.copy2(tools.parents[1]/'docs/gene-ecc-server-migration-20261027.md',bundle/'README.md')
     files={str(p.relative_to(bundle)):sha(p)for p in sorted(bundle.rglob('*'))if p.is_file()}
-    (bundle/'bundle-manifest.json').write_text(json.dumps(dict(schema='svevi-gene-migration-bundle/v1',modelSchema='svevi-gene-rna/v2',files=files),indent=2)+'\n')
+    (bundle/'bundle-manifest.json').write_text(json.dumps(dict(schema='svlink-gene-migration-bundle/v1',modelSchema='svevi-gene-rna/v2',files=files),indent=2)+'\n')
     archive=stage/'bundle.tar.gz'
     with tarfile.open(archive,'w:gz') as stream:stream.add(bundle,arcname=bundle.name)
     # A concurrent packager must not replace an already published archive.

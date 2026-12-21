@@ -4,7 +4,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from svevi_report_export.build_full_report import dump, offline_summary_assets, schema
+from svlink_report_export.build_full_report import dump, offline_summary_assets, schema
 from object_store import ObjectWriter, compact_record
 
 

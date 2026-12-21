@@ -39,7 +39,7 @@ def validate_lock(lock):
     if (lock.get('schema')!='svevi-analysis-lock/v1' or lock.get('resultSchemaVersion')!=4
         or lock.get('parserVersion')!=1 or lock.get('renderSchemaVersion')!=2):
         raise ValueError('Unsupported saved parser/result/render semantics')
-    if lock.get('engine') not in {VERSION,'svevi-local-java/2'}:raise ValueError('Unsupported saved engine semantics')
+    if lock.get('engine') not in {VERSION,'svlink-local-java/2'}:raise ValueError('Unsupported saved engine semantics')
     checked_digest(lock['engineDigest']);checked_digest(lock['inputSha256'])
     if not lock.get('resources') or len({r['packageDigest'] for r in lock['resources']})!=len(lock['resources']):
         raise ValueError('Invalid locked resources')
@@ -70,11 +70,11 @@ def validate_hit(values,event,record,lock=None,resource=None):
         fractions=[bp/(sub['end']-sub['start']+1),bp/(coord['end']-coord['start']+1)]
         if values[3]!=bp or any(abs(x-y)>1e-12 for x,y in zip(values[4:7],[*fractions,min(fractions)])):
             raise ValueError('Saved interval metrics differ from saved coordinates')
-    unknown=not record.get('referenceType') or lock and lock['engine']=='svevi-local-java/2' and record['referenceType']=='UNKNOWN'
+    unknown=not record.get('referenceType') or lock and lock['engine']=='svlink-local-java/2' and record['referenceType']=='UNKNOWN'
     expected=None if unknown else int(record['referenceType']==sub['type'])
     if values[8]!=expected:raise ValueError('Saved type match differs from saved types')
     if lock is not None:
-        java=lock['engine']=='svevi-local-java/2'
+        java=lock['engine']=='svlink-local-java/2'
         if point and java and values[3] is not None:raise ValueError('Saved Java point bp is not applicable')
         reasons=[];filters=lock.get('filters',{})
         if resource and resource.get('recordModel')=='sv_event':
@@ -98,7 +98,7 @@ def verify_locked_packages(registry,lock):
 
 def expected_loci(registry,versions,db,stage):
     """Rebuild data models from complete pinned feature hierarchies, independently of uploaded locus JSON."""
-    from svevi_report_export.locus import load_gtf,locus_payload
+    from svlink_report_export.locus import load_gtf,locus_payload
     result={}
     for digest,m in versions.items():
         if m['recordModel']!='gene_feature':continue
@@ -112,7 +112,7 @@ def expected_loci(registry,versions,db,stage):
                     attributes='; '.join(k+' "'+str(v).replace('"','')+'"' for k,v in attrs.items() if k in {'gene_id','transcript_id','gene_name','exon_number','transcript_name'})+';'
                     if not attrs.get('gene_id'):
                         attributes='gene_id "'+d['geneId']+'"; '+('transcript_id "'+d['transcriptId']+'"; ' if d.get('transcriptId') else '')
-                    stream.write('\t'.join(map(str,(c['chrom'],'SVEVI',d['feature'],c['start'],c['end'],'.',d['strand'],'.',attributes)))+'\n')
+                    stream.write('\t'.join(map(str,(c['chrom'],'SVLINK',d['feature'],c['start'],c['end'],'.',d['strand'],'.',attributes)))+'\n')
         source=m['label'];source_key=re.sub(r'[^a-z0-9_.-]+','_',source.lower())
         index=load_gtf(gtf,source)
         for gid,gene in index.items():
@@ -124,7 +124,7 @@ def expected_loci(registry,versions,db,stage):
 
 def table_export(database,target,kind='summary',filters=None,registry=None):
     import sys
-    from svevi_report_export.export_results import filter_sql,spreadsheet_cell
+    from svlink_report_export.export_results import filter_sql,spreadsheet_cell
     condition,params=filter_sql(filters or {})
     target=Path(target);target.parent.mkdir(parents=True,exist_ok=True);count=0
     with contextlib.closing(sqlite3.connect(Path(database).resolve().as_uri()+'?mode=ro',uri=True)) as db,gzip.open(target,'wt',encoding='utf-8',newline='') as stream:
@@ -239,8 +239,8 @@ def _import_replay(registry,source,public,key_id,output,owner=None):
             if len({m['referenceContigsDigest'] for m in versions.values()})!=1:raise ValueError('Saved resource dictionaries differ')
             from .convert import contig_name
             import sys
-            from svevi_report_export.build_full_report import schema,finish_indexes,offline_summary_assets,normalized_overview
-            from svevi_report_export.refresh_report_assets import refresh
+            from svlink_report_export.build_full_report import schema,finish_indexes,offline_summary_assets,normalized_overview
+            from svlink_report_export.refresh_report_assets import refresh
             partial=output/'results.sqlite.building';db=sqlite3.connect(partial);schema(db)
             try:
                 n=0
@@ -320,7 +320,7 @@ def _import_replay(registry,source,public,key_id,output,owner=None):
                         locus_keys.add(identity);seen_loci.add((src,key));atomic_json(export/'data/loci'/src/(key+'.json'),model)
                 if locus_keys!=set(expected):raise ValueError('Saved complete locus model missing')
                 if expected:
-                    from svevi_report_export.build_report import write_locus_assets
+                    from svlink_report_export.build_report import write_locus_assets
                     models={}
                     for (source,gid),model in expected.items():models.setdefault(model['source'],{})[gid]=model
                     write_locus_assets({'genes':genes,'manifest':manifest},export,models)
@@ -338,8 +338,8 @@ def portable(registry,task_root,target):
     """Materialize only task-matched public detail and complete locus into bounded offline HTML."""
     task=Path(task_root);target=Path(target);target.parent.mkdir(parents=True,exist_ok=True)
     import sys
-    from svevi_report_export.export_results import export_html
-    from svevi_report_export.object_store import ObjectWriter,compact_record
+    from svlink_report_export.export_results import export_html
+    from svlink_report_export.object_store import ObjectWriter,compact_record
     with contextlib.closing(sqlite3.connect((task/'results.sqlite').resolve().as_uri()+'?mode=ro',uri=True)) as db:
         resources=[json.loads(r[0]) for r in db.execute('SELECT json FROM resources')]
     for scope in ('portable','locus','detail'):redistribution_gate(registry,resources,scope)

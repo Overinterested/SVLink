@@ -3,7 +3,7 @@ import gzip
 import tempfile
 import unittest
 from pathlib import Path
-from svevi_report_export.build_report import parse_vcf, normalized_annotation_rows
+from svlink_report_export.build_report import parse_vcf, normalized_annotation_rows
 
 class PreviewTest(unittest.TestCase):
     def test_sample_genotypes_svlen_and_duplicate_coordinate(self):

@@ -1,5 +1,5 @@
 package:
-  name: svevi-local
+  name: svlink-local
   version: 1.0.4
 
 source:
@@ -8,10 +8,10 @@ source:
 build:
   noarch: python
   number: 0
-  script: "{{ PYTHON }} -m pip install --no-deps --no-build-isolation svevi_local-1.0.4-py3-none-any.whl"
+  script: "{{ PYTHON }} -m pip install --no-deps --no-build-isolation svlink_local-1.0.4-py3-none-any.whl"
   entry_points:
-    - svevi-local = svevi_local.cli:main
-    - svevi-web-local = svevi_local.cli:web
+    - svlink-local = svlink_local.cli:main
+    - svlink-web-local = svlink_local.cli:web
 
 requirements:
   host:
@@ -24,14 +24,14 @@ requirements:
 
 test:
   imports:
-    - svevi_local
-    - svevi_report_export
+    - svlink_local
+    - svlink_report_export
   commands:
-    - svevi-local --help
+    - svlink-local --help
 
 about:
-  summary: SVEvi local annotation CLI and private resource manager
+  summary: SVLink local annotation CLI and private resource manager
   license: CC-BY-SA-4.0
   description: |
     CLI and private resource manager. The complete React/Spring website also
-    requires the matching SVEvi source/JAR bundle and the Help deployment guide.
+    requires the matching SVLink source/JAR bundle and the Help deployment guide.

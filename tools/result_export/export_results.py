@@ -152,8 +152,8 @@ def license_preflight(database, scope, repository=None):
     import sys
     local=Path(__file__).resolve().parents[1]/'local'
     if str(local) not in sys.path:sys.path.insert(0,str(local))
-    from svevi_local.registry import Registry
-    from svevi_local.replay import redistribution_gate
+    from svlink_local.registry import Registry
+    from svlink_local.replay import redistribution_gate
     registry=Registry(repository) if repository else None
     redistribution_gate(registry,resources,scope)
     if scope=='portable':
@@ -261,7 +261,7 @@ def export_html(database, output, request, repository=None):
     with connect(database) as source:
         selection=select_variant_keys(source,condition,request)
         count = source.execute('SELECT count(*) FROM variants v' + selection, values).fetchone()[0]
-        if count > int(os.environ.get('SVEVI_HTML_MAX_VARIANTS', '20000')):
+        if count > int(os.environ.get('SVLINK_HTML_MAX_VARIANTS', '20000')):
             raise ValueError('HTML export has too many input records; narrow the filters or use streamed TSV/JSONL')
     db = sqlite3.connect(selected)
     try:
@@ -275,11 +275,11 @@ def export_html(database, output, request, repository=None):
         db.execute('INSERT INTO variants SELECT v.* FROM source.variants v JOIN export_selection s ON s.variant_key=v.variant_key')
         db.execute('INSERT INTO hits SELECT h.* FROM source.hits h JOIN variants v ON v.variant_key=h.variant_key JOIN source.reference_records r ON r.record_key=h.record_key WHERE '+hit_condition,hit_values)
         hit_count = db.execute('SELECT count(*) FROM hits').fetchone()[0]
-        if hit_count > int(os.environ.get('SVEVI_HTML_MAX_HITS', '500000')):
+        if hit_count > int(os.environ.get('SVLINK_HTML_MAX_HITS', '500000')):
             raise ValueError('HTML export has too many annotation relations; narrow the filters')
         db.execute('INSERT INTO reference_records SELECT r.* FROM source.reference_records r WHERE EXISTS(SELECT 1 FROM hits h WHERE h.record_key=r.record_key)')
         detail_bytes = db.execute("SELECT coalesce(sum(json_extract(json,'$.objectRef.size')),0) FROM reference_records").fetchone()[0]
-        if detail_bytes > int(os.environ.get('SVEVI_HTML_MAX_DETAIL_BYTES', str(512 * 1024 * 1024))):
+        if detail_bytes > int(os.environ.get('SVLINK_HTML_MAX_DETAIL_BYTES', str(512 * 1024 * 1024))):
             raise ValueError('HTML reference details exceed the configured byte budget; narrow the filters')
         resources = [json.loads(row[0]) for row in db.execute('SELECT json FROM source.resources')]
         source_manifest_row = db.execute("SELECT json FROM source.metadata WHERE key='manifest'").fetchone()
@@ -311,7 +311,7 @@ def export_html(database, output, request, repository=None):
                     ref=json.loads(text).get('sharedRef')
                     if ref:
                         shared_bytes+=reader.compressed_size(ref['packageDigest'],ref['recordKey'])
-                if detail_bytes+shared_bytes>int(os.environ.get('SVEVI_HTML_MAX_DETAIL_BYTES',str(512*1024*1024))):raise ValueError('HTML reference details exceed the configured byte budget; narrow the filters')
+                if detail_bytes+shared_bytes>int(os.environ.get('SVLINK_HTML_MAX_DETAIL_BYTES',str(512*1024*1024))):raise ValueError('HTML reference details exceed the configured byte budget; narrow the filters')
             offline_assets(db, report, genes, resources, database.parent, reader, include_filtered=True, overview=overview)
         manifest = {**source_manifest, 'analysisScope': {'status': 'filtered', 'description': str(count) + ' input records matching the recorded export filters; not a full-input report.'},
                     'exportRequest': request, 'offlineExplorerAvailable': True, 'offlineScope': 'filtered',
@@ -329,7 +329,7 @@ def export_html(database, output, request, repository=None):
         if source_manifest.get('sharedGeneLoci'):
             from .gene_locus_store import materialize
             from .build_report import write_locus_assets
-            models = materialize(os.environ.get('SVEVI_GENE_LOCUS_ROOT'), source_manifest['sharedGeneLoci'], genes, db)
+            models = materialize(os.environ.get('SVLINK_GENE_LOCUS_ROOT'), source_manifest['sharedGeneLoci'], genes, db)
             write_locus_assets({'genes': genes, 'manifest': manifest}, report, models)
             (report / 'data/manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
             selected_index = json.loads((report / 'data/loci-index.json').read_text())['paths']
@@ -358,9 +358,9 @@ def export_html(database, output, request, repository=None):
                     from .object_store import reference_session
                     with reference_session(repository) as reader:text=json.dumps(reader.locus(shared,path.stem),separators=(',',':'))
                 text=text.replace('</', '<\\/')
-                (report / asset).write_text('window.__SVEVI_LOCI__=window.__SVEVI_LOCI__||{};window.__SVEVI_LOCI__[' + json.dumps(asset) + ']=' + text + ';window.__SVEVI_LOCUS__=' + text + ';', encoding='utf-8')
+                (report / asset).write_text('window.__SVLINK_LOCI__=window.__SVLINK_LOCI__||{};window.__SVLINK_LOCI__[' + json.dumps(asset) + ']=' + text + ';window.__SVLINK_LOCUS__=' + text + ';', encoding='utf-8')
                 asset_index[key] = asset
-        (report / 'assets/loci-index.js').write_text('window.__SVEVI_LOCUS_INDEX__=' + json.dumps(asset_index) + ';window.__SVEVI_LOCUS_STATUS__={};')
+        (report / 'assets/loci-index.js').write_text('window.__SVLINK_LOCUS_INDEX__=' + json.dumps(asset_index) + ';window.__SVLINK_LOCUS_STATUS__={};')
         refresh(report)
         path = output / 'report.zip'
         partial = output / 'report.zip.partial'

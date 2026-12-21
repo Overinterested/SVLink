@@ -15,7 +15,7 @@ const assert = require('node:assert/strict');
       let request;
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
-      await page.route('**/svevi/api/v1/**', async (route) => {
+      await page.route('**/svlink/api/v1/**', async (route) => {
         const url = new URL(route.request().url());
         const name = url.pathname.split('/').at(-1);
         let body = {};

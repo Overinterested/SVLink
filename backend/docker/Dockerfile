@@ -14,7 +14,7 @@ COPY backend/src ./src
 COPY tools /app/tools
 COPY pyproject.toml /app/pyproject.toml
 RUN mvn -q -DskipTests package \
-    && bash /app/tools/annotation/build_sveiv_annotation_runtime.sh /app/runtime/annotation \
+    && bash /app/tools/annotation/build_svlink_annotation_runtime.sh /app/runtime/annotation \
     && bash /app/tools/annotation/build_dbnsfp_context_runtime.sh /app/runtime/dbnsfp
 
 FROM java-base AS runtime
@@ -31,9 +31,9 @@ RUN pip install --no-cache-dir -r tools/result_export/requirements.txt \
 
 ENV SPRING_PROFILES_ACTIVE=prod \
     SDFA_UPLOAD_DIR=/data/uploads SDFA_RESULT_DIR=/data/results \
-    SVEVI_LOG_FILE=/data/logs/svevi-web.log \
+    SVLINK_LOG_FILE=/data/logs/svlink-web.log \
     SDFA_JAR_PATH=/app/backend/libs/SDFA5.0.jar \
-    SDFA_ANNOTATE_ECC_JAR=/app/runtime/annotation/annotate-ecc-sveiv.jar \
+    SDFA_ANNOTATE_ECC_JAR=/app/runtime/annotation/annotate-ecc-svlink.jar \
     SDFA_DBNSFP_RUNTIME=/app/runtime/dbnsfp/dbnsfp-context.jar \
     SDFA_DBNSFP_LIBS=/app/backend/libs \
     TMPDIR=/data/tmp SQLITE_TMPDIR=/data/tmp \

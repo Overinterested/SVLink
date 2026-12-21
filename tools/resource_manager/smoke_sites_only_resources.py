@@ -15,7 +15,7 @@ PREFIXES = {'1000g_sv': '0001', 'hgsvc3_insdel': '0004', 'hgsvc3_inv': '0005', '
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, default=Path('/srv/svevi/resources'))
+    p.add_argument('--root', type=Path, default=Path('/srv/svlink/resources'))
     p.add_argument('--derived', type=Path, required=True)
     p.add_argument('--samples', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)

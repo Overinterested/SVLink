@@ -38,7 +38,7 @@ def measured(command,out,label,watch):
 
 def canonical_digest(path,kind):
     # External byte sorting retains duplicate multiplicity and bounds RAM.
-    with tempfile.TemporaryDirectory(prefix='svevi-gene-compare-')as tmp:
+    with tempfile.TemporaryDirectory(prefix='svlink-gene-compare-')as tmp:
         unsorted=Path(tmp)/'rows';ordered=Path(tmp)/'ordered'
         opener=gzip.open if path.suffix=='.gz'else open
         count=0
@@ -56,7 +56,7 @@ def canonical_digest(path,kind):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--project',type=Path,default=Path(__file__).resolve().parents[2]);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--input',type=Path,required=True);p.add_argument('--runtime',type=Path,required=True);p.add_argument('--repeats',type=int,default=1);p.add_argument('--keep-task-output',action='store_true');p.add_argument('--java',default='java');p.add_argument('--heap',default='768m')
-    a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True);root=a.project.resolve();out=a.output.resolve();cp=os.pathsep.join(map(str,[a.runtime.resolve()/'annotate-ecc-sveiv.jar',root/'backend/libs/SDFA5.0.jar',root/'backend/libs/ecc-alpha-5.1.jar']))
+    a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True);root=a.project.resolve();out=a.output.resolve();cp=os.pathsep.join(map(str,[a.runtime.resolve()/'annotate-ecc-svlink.jar',root/'backend/libs/SDFA5.0.jar',root/'backend/libs/ecc-alpha-5.1.jar']))
     if a.repeats<1:raise ValueError('repeats must be positive')
     base=[a.java,'-Xmx'+a.heap,'-Decc.cache='+str(out/'ecc-cache'),'-cp',cp];catalog=json.loads((root/'data/local-web-test/catalog.json').read_text());resources=[r for r in catalog if r['id']in ('gene','refseq')]
     report=dict(scope='CN405 gene resources only; unchanged source feature hits and separate gene flanks',cacheState='uncontrolled OS cache; independent JVMs; alternate order per repeat',heap=a.heap,input=str(a.input.resolve()),resources=[])

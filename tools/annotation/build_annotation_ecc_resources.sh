@@ -4,7 +4,7 @@
 set -Eeuo pipefail
 export LC_ALL=C
 
-RESOURCE_ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+RESOURCE_ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 OUTPUT_DIR="${OUTPUT_DIR:-$RESOURCE_ROOT/ecc}"
 WORK_DIR="${WORK_DIR:-$RESOURCE_ROOT/build-work}"
 RAW_ROOT="${RAW_ROOT:-}"
@@ -21,7 +21,7 @@ usage() {
   cat <<'EOF'
 Usage: bash build_annotation_ecc_resources.sh [options]
 
-The default root is /srv/svevi/resources.
+The default root is /srv/svlink/resources.
 The script searches these raw layouts, in order:
   resources/releases/2026-10-05/GRCh38/raw
   resources/GRCh38/raw

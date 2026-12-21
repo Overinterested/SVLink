@@ -19,7 +19,7 @@ const path = require('node:path');
       import Summary from '/src/pages/SvSummaryPage.tsx';
       import '/src/index.css';
       import '/src/App.css';
-      createRoot(document.getElementById('root')).render(React.createElement(BrowserRouter, { basename: '/svevi' },
+      createRoot(document.getElementById('root')).render(React.createElement(BrowserRouter, { basename: '/svlink' },
         React.createElement(Routes, null, React.createElement(Route, { path: '/summary/:taskId', element: React.createElement(Summary) }))));
     ` : undefined,
   }] });
@@ -33,7 +33,7 @@ const path = require('node:path');
       page.setDefaultTimeout(8000);
       const releases = new Map();
       const requests = [];
-      await page.route('**/svevi/api/v1/**', async route => {
+      await page.route('**/svlink/api/v1/**', async route => {
         const url = new URL(route.request().url());
         requests.push(url.pathname);
         let body = {};
@@ -55,7 +55,7 @@ const path = require('node:path');
         } else if (/\/tasks\/[^/]+$/.test(url.pathname)) body = { taskId: url.pathname.split('/').at(-1), status: 'COMPLETED' };
         await route.fulfill({ json: body });
       });
-      await page.goto(`${origin}/svevi/summary/task-a`);
+      await page.goto(`${origin}/svlink/summary/task-a`);
       await expect(page.getByRole('heading', { name: 'Structural variant evidence' })).toBeVisible();
       if (outcome === 'unknown') {
         await expect(page.getByText('Reference background status could not be read. Refresh the summary to retry.')).toBeVisible();
@@ -69,10 +69,10 @@ const path = require('node:path');
         };
         await beginExport('task-a');
         await page.evaluate(() => {
-          history.pushState({}, '', '/svevi/summary/task-b');
+          history.pushState({}, '', '/svlink/summary/task-b');
           window.dispatchEvent(new PopStateEvent('popstate'));
         });
-        await expect.poll(() => requests.includes('/svevi/api/v1/tasks/task-b/overview')).toBe(true);
+        await expect.poll(() => requests.includes('/svlink/api/v1/tasks/task-b/overview')).toBe(true);
         await expect(page.getByRole('heading', { name: 'Structural variant evidence' })).toBeVisible();
         await beginExport('task-b');
         await releases.get('task-a')();

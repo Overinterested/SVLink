@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="${1:-/srv/svevi/resources}"
+ROOT="${1:-/srv/svlink/resources}"
 RUNTIME="$(cd "$(dirname "$0")/runtime" && pwd)"
 OUT="$ROOT/management/cn405-locus-json-fix-$(date -u +%Y%m%dT%H%M%SZ)-$$"
 if [[ "${2:-}" == --verify-only ]]; then
@@ -8,7 +8,7 @@ OUT="${3:?Pass the completed benchmark directory}"
 else
 mkdir -p "$OUT"
 printf '%s\n' "$OUT" > "$ROOT/management/latest-locus-json-fix.txt"
-CP="$RUNTIME/annotate-ecc-sveiv.jar:$RUNTIME/SDFA5.0.jar:$RUNTIME/ecc-alpha-5.1.jar"
+CP="$RUNTIME/annotate-ecc-svlink.jar:$RUNTIME/SDFA5.0.jar:$RUNTIME/ecc-alpha-5.1.jar"
 /usr/bin/time -v -o "$OUT/time.txt" "$HOME/bin/java17" -Xmx20g -XX:ActiveProcessorCount=4 \
   "-Decc.cache=$OUT/ecc-cache" -cp "$CP" edu.sysu.pmglab.sdfa.command.AnnotateEccProgram \
   --input "$ROOT/script/coordinate-index-20261030/annotation-input-truncated.vcf" \

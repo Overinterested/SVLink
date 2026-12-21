@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 export LC_ALL=C
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 INPUT="${CLINGEN_GENE_INPUT:-$ROOT/releases/2026-10-09/GRCh38/raw/dosage/clingen/ClinGen_gene_curation_list_GRCh38.tsv}"
 REPORT="${CLINGEN_AUDIT_REPORT:-$ROOT/releases/2026-10-09/metadata/verification.json}"

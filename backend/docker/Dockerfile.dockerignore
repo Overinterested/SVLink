@@ -10,8 +10,8 @@
 !tools/annotation
 !tools/annotation/**
 !tools/local
-!tools/local/svevi_local
-!tools/local/svevi_local/**
+!tools/local/svlink_local
+!tools/local/svlink_local/**
 !tools/result_export
 !tools/result_export/**
 **/__pycache__/**

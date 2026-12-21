@@ -3,7 +3,7 @@ package com.fudan.sdfa.service;
 import org.springframework.stereotype.Service;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 
 /** One heavy disk operation across annotation, statistics and export. */
 @Service
@@ -11,7 +11,7 @@ public class HeavyIoBudget {
     private final Semaphore slots;
     private final java.util.LinkedHashSet<String> waiting = new java.util.LinkedHashSet<>();
     @org.springframework.beans.factory.annotation.Autowired
-    public HeavyIoBudget(SveviLimitsProperties limits) { slots = new Semaphore(Math.max(1, limits.getHeavyIoConcurrency()), true); }
+    public HeavyIoBudget(SvlinkLimitsProperties limits) { slots = new Semaphore(Math.max(1, limits.getHeavyIoConcurrency()), true); }
     public HeavyIoBudget() { slots = new Semaphore(1, true); }
     public Lease tryAcquire() { return tryAcquire("default"); }
     /** Polling clients retain FIFO interest without occupying a worker while waiting. */

@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from svevi_report_export.gene_evidence import (
+from svlink_report_export.gene_evidence import (
     OPEN_TARGETS, PROTEIN_CODING, classify_record, load_index, matches_open_targets, merge_target, open_targets_id,
     target_fields,
 )

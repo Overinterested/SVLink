@@ -1,12 +1,12 @@
 import json
 import sqlite3
 import unittest
-from svevi_report_export.build_full_report import schema
+from svlink_report_export.build_full_report import schema
 
 
 class CompactStorageTest(unittest.TestCase):
     def test_reference_payloads_are_deduplicated_and_view_is_lossless(self):
-        from svevi_report_export.compact_storage import compact_index, INDEX_SCHEMA
+        from svlink_report_export.compact_storage import compact_index, INDEX_SCHEMA
         db=sqlite3.connect(':memory:');schema(db)
         db.execute("INSERT INTO variants(variant_key,ordinal,json) VALUES('v1',1,'{}')")
         db.execute("INSERT INTO resources VALUES('gwas',?)", (json.dumps(dict(id='gwas',label='GWAS')),))
@@ -24,7 +24,7 @@ class CompactStorageTest(unittest.TestCase):
         self.assertEqual({'r1','r2','r3'},{row[0] for row in db.execute('SELECT record_key FROM reference_records')})
 
     def test_legacy_queries_keep_duplicate_relations_nulls_and_exact_metrics(self):
-        from svevi_report_export.compact_storage import compact_index
+        from svlink_report_export.compact_storage import compact_index
         db = sqlite3.connect(':memory:'); schema(db)
         db.execute("INSERT INTO variants(variant_key,ordinal,json) VALUES('v1',1,'{}')")
         db.execute("INSERT INTO resources VALUES('gwas',?)", (json.dumps(dict(id='gwas',label='GWAS',release='r1',assembly='GRCh38')),))
@@ -45,7 +45,7 @@ class CompactStorageTest(unittest.TestCase):
         self.assertNotIn('SCAN h',plan)
 
     def test_dangling_relation_fails_without_replacing_legacy_tables(self):
-        from svevi_report_export.compact_storage import compact_index
+        from svlink_report_export.compact_storage import compact_index
         db=sqlite3.connect(':memory:');schema(db)
         db.execute("INSERT INTO hits(variant_key,record_key) VALUES('missing','missing')")
         with self.assertRaisesRegex(ValueError,'closure'):compact_index(db)
@@ -53,7 +53,7 @@ class CompactStorageTest(unittest.TestCase):
 
     def test_integrity_failure_rolls_back_before_compact_index_can_be_published(self):
         from unittest.mock import patch
-        from svevi_report_export import compact_storage
+        from svlink_report_export import compact_storage
         db=sqlite3.connect(':memory:');schema(db)
         db.execute("INSERT INTO variants(variant_key,ordinal,json) VALUES('v1',1,'{}')")
         db.execute("INSERT INTO resources VALUES('gwas',?)", (json.dumps(dict(id='gwas',label='GWAS')),))

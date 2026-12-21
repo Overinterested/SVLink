@@ -88,7 +88,7 @@ class SdfaJarInvokerTest {
                 shift 5
                 "$@"
                 status=$?
-                printf 'svevi_metrics 0.12 4321\\n' > "$report"
+                printf 'svlink_metrics 0.12 4321\\n' > "$report"
                 exit "$status"
                 """);
         assertTrue(tool.toFile().setExecutable(true));

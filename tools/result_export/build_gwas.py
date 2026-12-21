@@ -370,7 +370,7 @@ def main():
     denovo = find_denovo_candidates(filtered, args.pedigree) if args.pedigree else []
     payload['gwas'] = {
         'status': 'ASSOCIATION_READY' if association else 'FILTERED_DATASET_READY',
-        'associationEngine': 'SVEVI-Web standard-library association scan' if association else 'Not configured',
+        'associationEngine': 'SVLINK-Web standard-library association scan' if association else 'Not configured',
         'message': 'Association statistics were calculated with a lightweight genotype-level scan.' if association else 'The filtered population SV dataset is ready. Configure an association runner to calculate p-values.',
         'pedigreeProvided': bool(args.pedigree),
         'associationRequested': bool(args.association),

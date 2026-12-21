@@ -60,7 +60,7 @@ class CompletionPlanTest(unittest.TestCase):
 class LiftIntervalTest(unittest.TestCase):
     def test_real_ecc_forward_reverse_ambiguity_gaps_and_boundaries(self):
         jar = REPO/'backend/libs/ecc-alpha-5.1.jar'
-        with tempfile.TemporaryDirectory(prefix='svevi-lift-') as d:
+        with tempfile.TemporaryDirectory(prefix='svlink-lift-') as d:
             work = Path(d)
             fixture = work/'LiftFixture.java'
             fixture.write_text('''import edu.sysu.pmglab.ecc.*;import edu.sysu.pmglab.ecc.record.*;import edu.sysu.pmglab.ecc.type.*;
@@ -170,7 +170,7 @@ try(ECCWriter w=o.instance()){BoxRecord r=w.getRecord();for(int i=0;i<rows.lengt
             root = work/'resources'; (root/'runtime').mkdir(parents=True)
             (root/'runtime/ecc-alpha-5.1.jar').symlink_to(jar)
             plan_file = work/'plan.json'
-            plan_file.write_text(json.dumps(dict(schema='svevi-chm13-plan/v1',resources=[dict(
+            plan_file.write_text(json.dumps(dict(schema='svlink-chm13-plan/v1',resources=[dict(
                 key='enhancerdb2@main',resourceId='enhancerdb2',component='main',phase='02-regulatory',
                 action='PROJECT_COORDINATES',reason='test',sourceAssembly='GRCh37',sourcePath=str(source),sourceRelease='v1')])) )
             staged = subprocess.run(['bash',str(HERE/'chm13_resources.sh'),'run','--plan',str(plan_file),
@@ -185,7 +185,7 @@ try(ECCWriter w=o.instance()){BoxRecord r=w.getRecord();for(int i=0;i<rows.lengt
             self.assertEqual(before,source.read_bytes())
 
     def test_native_build_has_verified_indexes_and_stable_manifest_hashes(self):
-        with tempfile.TemporaryDirectory(prefix='svevi-native-') as d:
+        with tempfile.TemporaryDirectory(prefix='svlink-native-') as d:
             work=Path(d); root=work/'resources'
             source=work/'source.bed'; source.write_text('chr1\t19\t20\tlater\nchr1\t0\t10\tearlier\n')
             sizes=work/'chrom.sizes'; sizes.write_text('chr1\t2000\n')

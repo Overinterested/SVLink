@@ -51,7 +51,7 @@ def plan(snapshot, manifest):
                 targetAssembly=target, sourceAssembly=source, category=group['category'], action=action,
                 targetFiles=files, sourceFiles=group['files'].get(source, []), officialSources=options,
                 reason=reason, activationAllowed=False))
-    return dict(schema='svevi-assembly-completion/v1', generatedAt=now(),
+    return dict(schema='svlink-assembly-completion/v1', generatedAt=now(),
         sourceSnapshotAt=snapshot.get('generatedAt'), sourceHost=snapshot.get('host'),
         excluded=['dbnsfp', 'Independent', 'CHM13'], resources=rows,
         scope='Inventory evidence only. Different releases/callsets are not interchangeable. No catalog activation.')

@@ -73,7 +73,7 @@ export default function Contact() {
     }
   };
 
-  return <div className="svevi-contact">
+  return <div className="svlink-contact">
     <h1 className="sdfa-eyebrow contact-title">CONTACT &amp; FEEDBACK</h1>
     <div className="contact-columns">
       <section className="contact-details" aria-labelledby="contact-details-title">
@@ -88,11 +88,11 @@ export default function Contact() {
       </section>
       <section className="contact-feedback" aria-labelledby="feedback-title">
         <h2 id="feedback-title">Feedback</h2>
-        <p className="contact-muted">Questions, problems, and suggestions about SVEvi are welcome.</p>
+        <p className="contact-muted">Questions, problems, and suggestions about SVLink are welcome.</p>
         {configFailed ? <Alert type="warning" showIcon message="Feedback service is unavailable" description={<span>Please <a href={`mailto:${EMAIL}`}>contact us by email</a> or <Button type="link" onClick={loadConfig}>retry</Button>.</span>} />
           : !settings ? <p role="status">Checking feedback availability…</p>
           : !settings.enabled ? <Alert type="info" showIcon message="Online feedback is disabled in this deployment" description={<span>Send your feedback to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. This installation does not forward feedback to another server.</span>} />
-          : receipt ? <div role="status"><Alert type="success" showIcon message="Feedback received" description={<><p>Your feedback has been saved for the SVEvi team. Keep this reference:</p><Typography.Text copyable>{receipt.id}</Typography.Text><p>{receipt.hasEmail ? 'The team can use your email to reply.' : 'No reply email was provided, so the team cannot reply directly.'}</p></>} /><Button onClick={() => setReceipt(null)} style={{ marginTop: 16 }}>Send another message</Button></div>
+          : receipt ? <div role="status"><Alert type="success" showIcon message="Feedback received" description={<><p>Your feedback has been saved for the SVLink team. Keep this reference:</p><Typography.Text copyable>{receipt.id}</Typography.Text><p>{receipt.hasEmail ? 'The team can use your email to reply.' : 'No reply email was provided, so the team cannot reply directly.'}</p></>} /><Button onClick={() => setReceipt(null)} style={{ marginTop: 16 }}>Send another message</Button></div>
           : <Form form={form} layout="vertical" initialValues={{ type: 'problem' }} onFinish={submit} disabled={sending} requiredMark="optional" onValuesChange={() => { key.current = null; }}>
             <div className="contact-field-pair">
               <Form.Item name="type" label="Feedback type" rules={[{ required: true }]}><Select options={[{ value: 'problem', label: 'Report a problem' }, { value: 'annotation', label: 'Annotation or resource question' }, { value: 'suggestion', label: 'Feature suggestion' }, { value: 'other', label: 'Other' }]} /></Form.Item>
@@ -107,11 +107,11 @@ export default function Contact() {
             {error && <Alert className="contact-submit-error" type="error" showIcon message={error} />}
             <Button type="primary" htmlType="submit" aria-label="Send feedback" icon={<SendOutlined aria-hidden />} loading={sending}>Send feedback</Button>
           </Form>}
-        <p className="contact-direct-email"><MailOutlined /> You can also <a href={`mailto:${EMAIL}`}>email the SVEvi team</a>.</p>
+        <p className="contact-direct-email"><MailOutlined /> You can also <a href={`mailto:${EMAIL}`}>email the SVLink team</a>.</p>
       </section>
     </div>
     <section className="contact-team" aria-labelledby="contact-team-title">
-      <h2 id="contact-team-title">SVEvi team</h2>
+      <h2 id="contact-team-title">SVLink team</h2>
       <div className="contact-member-grid">{members.map(member => <article key={member.name} className="contact-member"><img src={member.photo} alt={member.name} width="240" height="300" loading="lazy" /><h3>{member.name}</h3><p>{member.roles.map(role => <span key={role}>{role}</span>)}</p></article>)}</div>
     </section>
   </div>;

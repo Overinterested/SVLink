@@ -1,5 +1,7 @@
 # dbNSFP 5.4a GRCh38 分组 ECC 转换
 
+> 历史开发记录。当前 SVLink 拒绝包含 dbNSFP 的新注释任务。下述安装与验证步骤不适用于当前网站。
+
 2026-11-07 更新：本页保留原 GRCh38 构建步骤。新增 GRCh37 明确使用 `hg19_chr/hg19_pos(1-based)`，以及两个组装的 ECCOptions 双索引审计、专用安装和配置流程，见 [dbNSFP 恢复接入与双组装检查](dbnsfp-reenable-20261107.md)。不要把旧版脚本生成的旁置 ranges.tsv 当成 ECCOptions 索引。
 
 本流程单独转换 dbNSFP，不调用 `build_priority_resources.sh`，因此不受
@@ -102,10 +104,10 @@ SV 区间内的 dbNSFP SNP 是区域背景记录，不能据此断言被测试�
 
 ## 1. 安装脚本
 
-把独立脚本包上传到服务器 `/srv/svevi/resources/` 后解压：
+把独立脚本包上传到服务器 `/srv/svlink/resources/` 后解压：
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 mkdir -p script
 tar -xzf sdfa-dbnsfp-ecc-20261010.tar.gz -C script
 ```
@@ -152,15 +154,15 @@ export JAVAC_BIN=/your/jdk/bin/javac
 ## 3. 单独启动 dbNSFP 转换
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 
 export DBNSFP_THREADS=8
 export DBNSFP_HEAP=8g
 export DBNSFP_SORT_MEMORY=4G
 
 nohup bash script/build_dbnsfp_ecc.sh \
-  --input /srv/svevi/resources/releases/2026-10-09/GRCh38/snv/dbnsfp/dbNSFP5.4a_grch38.gz \
-  --ecc-jar /srv/svevi/resources/runtime/ecc-alpha-5.1.jar \
+  --input /srv/svlink/resources/releases/2026-10-09/GRCh38/snv/dbnsfp/dbNSFP5.4a_grch38.gz \
+  --ecc-jar /srv/svlink/resources/runtime/ecc-alpha-5.1.jar \
   > dbnsfp-ecc-build.log 2>&1 &
 ```
 
@@ -171,7 +173,7 @@ releases/2026-10-09/GRCh38/snv/dbnsfp/ecc-builds/<UTC时间-PID>/
 ```
 
 日志最前面的 `[output]` 会给出准确路径。如需固定输出目录，追加
-`--output /srv/svevi/resources/dbnsfp-5.4a-grch38-ecc-v4`；
+`--output /srv/svlink/resources/dbnsfp-5.4a-grch38-ecc-v4`；
 该目录必须尚不存在。既有成品不自动覆盖。
 
 排序可能需要大量临时磁盘，不能用压缩文件大小推断所需空间：临时行接近
@@ -180,7 +182,7 @@ releases/2026-10-09/GRCh38/snv/dbnsfp/ecc-builds/<UTC时间-PID>/
 但仍需充足临时磁盘。使用容量更大的临时盘时，在启动前设置：
 
 ```bash
-export DBNSFP_SORT_TMP=/your/large/scratch/svevi
+export DBNSFP_SORT_TMP=/your/large/scratch/svlink
 df -h /your/large/scratch
 ```
 

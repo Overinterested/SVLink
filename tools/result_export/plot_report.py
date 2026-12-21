@@ -1,4 +1,4 @@
-"""Publication-oriented figures for SVEVI reports.
+"""Publication-oriented figures for SVLINK reports.
 
 The preferred renderer uses scienceplots and seaborn.  A small SVG fallback is
 kept in the same module so a minimal server Python installation still produces

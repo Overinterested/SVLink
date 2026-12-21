@@ -403,7 +403,7 @@ def convert_worker(row, directory, stage):
         raise ValueError('Source coordinate definition is unresolved; no ECC publication permitted')
     missing=[name for name in dependency_requirements(row) if name not in source_manifest.get('dependencies',{})]
     if missing:raise ValueError('Offline conversion missing dependencies: '+','.join(missing)+'; run collection_pipeline.py prepare-dependencies on the network node first')
-    jar=Path(os.environ.get('ECC_JAR',str(Path(os.environ.get('RESOURCE_ROOT','/srv/svevi/resources'))/'runtime/ecc-alpha-5.1.jar'))).resolve()
+    jar=Path(os.environ.get('ECC_JAR',str(Path(os.environ.get('RESOURCE_ROOT','/srv/svlink/resources'))/'runtime/ecc-alpha-5.1.jar'))).resolve()
     if not jar.is_file():raise ValueError('ECC_JAR missing: '+str(jar))
     cp=compile_runtime(stage,jar)
     java=os.environ.get('JAVA_BIN','java');heap=os.environ.get('COLLECTION_HEAP','4g')
@@ -541,7 +541,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['download','convert','prepare-dependencies','import-offline','check-links','adopt','worker-download','worker-convert','worker-prepare','worker-offline'])
     parser.add_argument('--asset-dir',type=Path,help='Verified offline files directory; default packaged recovery-assets')
-    parser.add_argument('--root',type=Path,default=Path(os.environ.get('RESOURCE_ROOT','/srv/svevi/resources')))
+    parser.add_argument('--root',type=Path,default=Path(os.environ.get('RESOURCE_ROOT','/srv/svlink/resources')))
     parser.add_argument('--manifest',type=Path,default=HERE/'collection-manifest.json')
     parser.add_argument('--only',help='Comma-separated resource IDs or exact id@assembly@variant keys')
     parser.add_argument('--assemblies',default='GRCh37,GRCh38,Independent')

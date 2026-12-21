@@ -21,8 +21,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.local.svevi_local.convert import records as source_records, validate_schema
-from tools.local.svevi_local.common import checked_name
+from tools.local.svlink_local.convert import records as source_records, validate_schema
+from tools.local.svlink_local.common import checked_name
 from tools.result_export.gene_locus_store import install, LocusReader
 
 MAIN = 'edu.sysu.pmglab.sdfa.command.'
@@ -84,8 +84,8 @@ class Builder:
         self.javac_bin = os.environ.get('JAVAC_BIN', 'javac')
         self.runtime = Path(runtime).expanduser().resolve() if runtime else self.output / 'runtime'
         if not runtime:
-            self.run(['bash', ROOT / 'tools/annotation/build_sveiv_annotation_runtime.sh', self.runtime])
-        for name in ('annotate-ecc-sveiv.jar', 'SDFA5.0.jar', 'ecc-alpha-5.1.jar'):
+            self.run(['bash', ROOT / 'tools/annotation/build_svlink_annotation_runtime.sh', self.runtime])
+        for name in ('annotate-ecc-svlink.jar', 'SDFA5.0.jar', 'ecc-alpha-5.1.jar'):
             if not (self.runtime / name).is_file():
                 raise ValueError('Missing runtime dependency: ' + str(self.runtime / name))
         self.cp = str(self.output / 'classes') + os.pathsep + str(self.runtime / '*')

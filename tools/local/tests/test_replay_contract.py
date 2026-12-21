@@ -6,11 +6,11 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
-from svevi_local.common import canonical, atomic_json, sha256
-from svevi_local.engine import annotate
-from svevi_local.registry import Registry
-from svevi_local.replay import export_replay, import_replay, portable, table_export
-from svevi_local.signing import keygen, sign
+from svlink_local.common import canonical, atomic_json, sha256
+from svlink_local.engine import annotate
+from svlink_local.registry import Registry
+from svlink_local.replay import export_replay, import_replay, portable, table_export
+from svlink_local.signing import keygen, sign
 from test_registry import schema
 
 
@@ -29,7 +29,7 @@ class ReplayContractTests(unittest.TestCase):
 
     def test_web_attribute_export_resolves_shared_details_and_checks_detail_policy(self):
         import gzip
-        from svevi_report_export.export_results import export_table
+        from svlink_report_export.export_results import export_table
         source=self.root/'scores.tsv'
         source.write_text('chrom\tstart\tend\tname\tAF\nchr1\t1\t100\ta\t0.1\nchr1\t1\t100\tb\t0.3\n')
         cfg=schema(resource='scores',fmt='tsv')
@@ -138,21 +138,21 @@ class ReplayContractTests(unittest.TestCase):
 
     def test_actual_web_export_script_uses_installed_license(self):
         import subprocess,sys
-        from svevi_local import replay
+        from svlink_local import replay
         for policy in ('allowed','local-only','recipe-only'):
             cfg=schema(resource='web'+policy.replace('-',''));cfg['license']={'redistribution':policy}
             p=self.root/(policy+'.bed');p.write_text('chr2\t0\t5\tzero\n');ref=self.reg.import_resource(p,cfg)
             task=self.root/('web-'+policy);annotate(self.reg,self.input,task,[ref])
             for fmt in ('tsv','html'):
                 out=self.root/('web-export-'+policy+fmt)
-                cmd=[sys.executable,'-m','svevi_report_export.export_results','--database',str(task/'results.sqlite'),'--output',str(out),'--format',fmt,'--request-json','{}','--repository',str(self.reg.root)]
+                cmd=[sys.executable,'-m','svlink_report_export.export_results','--database',str(task/'results.sqlite'),'--output',str(out),'--format',fmt,'--request-json','{}','--repository',str(self.reg.root)]
                 result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
                 self.assertEqual(policy=='allowed',result.returncode==0,result.stderr.decode()[-500:])
                 if policy!='allowed':self.assertFalse(out.exists())
 
     def test_shared_reference_cannot_downgrade_export_manifest(self):
         import sys
-        from svevi_report_export.export_results import license_preflight
+        from svlink_report_export.export_results import license_preflight
         for mode in ('missing','downgrade','missing_table'):
             target=self.root/(mode+'.sqlite')
             import shutil

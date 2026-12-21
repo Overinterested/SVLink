@@ -17,7 +17,7 @@ class RequestLogFilterTest {
     @Test void submissionAndStatsRoutesAreNotMistakenForTaskIds() throws Exception {
         var filter=new RequestLogFilter();
         for(String route:new String[]{"annotate","standardize","merge","gwas","stats"}){
-            filter.doFilter(new MockHttpServletRequest("POST","/svevi/api/v1/tasks/"+route),
+            filter.doFilter(new MockHttpServletRequest("POST","/svlink/api/v1/tasks/"+route),
                     new MockHttpServletResponse(),(req,res)->assertNull(MDC.get("taskId")));
             assertNull(MDC.get("taskId"));
         }
@@ -45,7 +45,7 @@ class RequestLogFilterTest {
         capture.start(); logger.addAppender(capture);
         MDC.put("caller", "preserved");
         try {
-            var request = new MockHttpServletRequest("GET", "/svevi/api/v1/tasks/task-123/variants");
+            var request = new MockHttpServletRequest("GET", "/svlink/api/v1/tasks/task-123/variants");
             request.setQueryString("query=private-gene&token=private-token");
             request.addHeader("Authorization", "private-authorization");
             request.addHeader("X-Request-ID", "malicious-id");

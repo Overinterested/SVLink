@@ -5,7 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 
-const output = fs.mkdtempSync(path.join(os.tmpdir(), 'svevi-offline-matches-'));
+const output = fs.mkdtempSync(path.join(os.tmpdir(), 'svlink-offline-matches-'));
 const put = (name, text) => {
   const file = path.join(output, name);
   fs.mkdirSync(path.dirname(file), {recursive: true});
@@ -37,14 +37,14 @@ const variant = {id: 'Breakends', variantKey: 'v1', ordinal: 1, ...point('1', 25
     {subEvent: '3', ...point('2', 150), type: 'BND'}], annotations};
 const embedded = {overview: {variantCount: 1, annotationResources: ['GWAS', 'Intervals'], svTypeCounts: {BND: 1}}, resources,
   manifest: {reportSchemaVersion: 2, offlineExplorerAvailable: true}};
-put('index.html', fs.readFileSync(path.join(__dirname, 'report_template.html'), 'utf8').replace('__SVEVI_EMBEDDED_DATA__', JSON.stringify(embedded)));
+put('index.html', fs.readFileSync(path.join(__dirname, 'report_template.html'), 'utf8').replace('__SVLINK_EMBEDDED_DATA__', JSON.stringify(embedded)));
 for (const file of ['report.js', 'report.css', 'attribute-export.js', 'reference-locus.js', 'genome-locus.js']) {
   put('assets/' + file, fs.readFileSync(path.join(__dirname, file)));
 }
-asset('variant-index.js', '__SVEVI_VARIANT_INDEX__', [['v1', 1, 'Breakends', '1', 25, 25, 'BND', 1, null, null, ['GWAS', 'Intervals'], []]]);
-asset('variants/000000.js', '__SVEVI_VARIANT_CHUNKS__', {0: {v1: variant}});
-asset('entities-data.js', '__SVEVI_ENTITIES__', {genes: []});
-asset('details.js', '__SVEVI_ANNOTATION_DETAILS__', details);
+asset('variant-index.js', '__SVLINK_VARIANT_INDEX__', [['v1', 1, 'Breakends', '1', 25, 25, 'BND', 1, null, null, ['GWAS', 'Intervals'], []]]);
+asset('variants/000000.js', '__SVLINK_VARIANT_CHUNKS__', {0: {v1: variant}});
+asset('entities-data.js', '__SVLINK_ENTITIES__', {genes: []});
+asset('details.js', '__SVLINK_ANNOTATION_DETAILS__', details);
 
 (async () => {
   let browser;

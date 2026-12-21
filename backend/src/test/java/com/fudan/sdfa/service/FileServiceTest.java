@@ -22,7 +22,7 @@ class FileServiceTest {
                 (resource, context) -> when(resource.exists()).thenReturn(false))) {
             var error = assertThrows(com.fudan.sdfa.exception.SdfaException.class, files::prepareExampleFile);
             assertEquals("Example input is not installed; upload a VCF or BED file", error.getMessage());
-            var response = new com.fudan.sdfa.exception.GlobalExceptionHandler(new com.fudan.sdfa.config.SveviLimitsProperties())
+            var response = new com.fudan.sdfa.exception.GlobalExceptionHandler(new com.fudan.sdfa.config.SvlinkLimitsProperties())
                     .handleSdfaException(error);
             assertEquals(400, response.getStatusCode().value());
             try (var paths = Files.list(directory)) { assertEquals(0, paths.count()); }
@@ -151,7 +151,7 @@ class FileServiceTest {
     }
 
     @Test void removingEveryVariantGivesAnExplicitError() throws Exception {
-        var limits = new com.fudan.sdfa.config.SveviLimitsProperties();
+        var limits = new com.fudan.sdfa.config.SvlinkLimitsProperties();
         limits.setMaxSvLengthBp(12_000);
         FileService files=new FileService(mock(FileRepository.class), limits);
         Path bed=Files.writeString(directory.resolve("long.bed"),"chr1\t0\t1000001\n");
@@ -226,7 +226,7 @@ class FileServiceTest {
 
     @Test void oversizedCompressedBedLineIsRejectedBeforeReadingTheRestOfTheLine() throws Exception {
         var repository=mock(FileRepository.class);
-        var limits=new com.fudan.sdfa.config.SveviLimitsProperties();
+        var limits=new com.fudan.sdfa.config.SvlinkLimitsProperties();
         limits.setMaxDecompressedBytes(2L*1024*1024);
         var files=new FileService(repository,limits);
         ReflectionTestUtils.setField(files,"uploadDir",directory.toString());

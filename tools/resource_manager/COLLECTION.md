@@ -7,7 +7,7 @@
 在计算节点、之前的任务已结束后：
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 export JAVA_BIN=java17
 export JAVAC_BIN=javac
 export ECC_JAR="$PWD/runtime/ecc-alpha-5.1.jar"
@@ -69,16 +69,16 @@ tail -f "$LOG"
 本地：
 
 ```bash
-cd /path/to/SVEvi
+cd /path/to/SVLink
 bash tools/resource_manager/package_resource_manager.sh
 scp data/resource-management/sdfa-resource-manager.tar.gz \
-  user@web01:/srv/svevi/resources/
+  user@web01:/srv/svlink/resources/
 ```
 
 服务器：
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 mkdir -p script/resource_manager
 tar -xzf sdfa-resource-manager.tar.gz -C script/resource_manager
 cd script/resource_manager
@@ -92,7 +92,7 @@ javac --version
 ## 三、先检查计划及链接
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 
 # 默认 core，包含 GRCh37、GRCh38，以及不依赖组装的关联表；不启动下载。
 bash script/resource_manager/download_managed_resources.sh --plan
@@ -107,7 +107,7 @@ python3 script/resource_manager/check_collection_links.py \
 ## 四、下载
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 
 # 先用小文件熟悉流程；两组装分别保存，不覆盖原目录。
 nohup bash script/resource_manager/download_managed_resources.sh \
@@ -132,7 +132,7 @@ nohup bash script/resource_manager/download_managed_resources.sh \
 下载完成后在合适计算节点运行；不要在 web01 登录节点直接运行大 conservation 构建。
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 export JAVA_BIN=java17
 export JAVAC_BIN=javac
 export ECC_JAR="$PWD/runtime/ecc-alpha-5.1.jar"
@@ -198,7 +198,7 @@ ClinGen recurrent 子集目录额外加 `--recurrent_cnv`，避免与 region 文
 更新下载/转换包后无需手动编辑 HTML。
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 bash script/resource_manager/update_resource_inventory.sh
 ```
 
@@ -216,7 +216,7 @@ nohup bash script/resource_manager/update_resource_inventory.sh --watch 300 \
 本地同步一个 HTML：
 
 ```bash
-bash /path/to/SVEvi/tools/resource_manager/pull_resource_inventory.sh
+bash /path/to/SVLink/tools/resource_manager/pull_resource_inventory.sh
 open "$HOME/Desktop/SDFA-resource-management/index.html"
 ```
 

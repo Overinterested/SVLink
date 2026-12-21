@@ -186,7 +186,7 @@ public class InputContractCheck {
     def test_real_java_snapshot_builds_report_with_parser_coordinates_and_no_genotypes(self):
         import argparse
         import sqlite3
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);vcf=root/'input.vcf'
@@ -198,7 +198,7 @@ public class InputContractCheck {
             with gzip.open(output,'rt') as stream:expected=[json.loads(line) for line in stream]
             (root/'dbnsfp.json').write_text(json.dumps(dict(status='READY',generation='a'*64)))
             args=argparse.Namespace(task_id='contract',vcf=vcf,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'unused',gencode_gtf=None,refseq_gtf=None,reference_context_only=True,profile='server')
-            with patch('svevi_report_export.plot_report.build_figures',return_value={}):build(args)
+            with patch('svlink_report_export.plot_report.build_figures',return_value={}):build(args)
             with sqlite3.connect(root/'results.sqlite') as db:
                 actual=[json.loads(row[0]) for row in db.execute('SELECT json FROM variants ORDER BY ordinal')]
                 self.assertEqual(expected,actual)

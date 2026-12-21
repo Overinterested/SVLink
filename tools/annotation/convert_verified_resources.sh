@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 export LC_ALL=C
 
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 export PATH="$ROOT/tools:$PATH"
 RELEASE="${RESOURCE_RELEASE:-2026-10-09}"
 # This entry point reads the audit snapshot; it never calls the downloader.

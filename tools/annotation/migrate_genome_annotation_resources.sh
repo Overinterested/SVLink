@@ -69,7 +69,7 @@ def main():
     if any(spec['assemblyReport'] is not None and os.path.samefile(spec['path'],spec['assemblyReport'])for spec in specs):raise ValueError('GTF and assembly report must be distinct files')
     bundle=Path(os.environ['GENE_MIGRATION_BUNDLE']);runtime=bundle/'runtime'
     manifest=json.loads((bundle/'bundle-manifest.json').read_text())
-    if manifest.get('schema')!='svevi-gene-migration-bundle/v1':raise ValueError('Unsupported bundle manifest')
+    if manifest.get('schema')!='svlink-gene-migration-bundle/v1':raise ValueError('Unsupported bundle manifest')
     def sha(path):
         h=hashlib.sha256()
         with path.open('rb') as stream:
@@ -80,7 +80,7 @@ def main():
         if os.path.commonpath([str(bundle.resolve()),str(file)])!=str(bundle.resolve()):
             raise ValueError('Invalid bundle path')
         if not file.is_file()or sha(file)!=expected:raise ValueError('Bundle SHA256 mismatch: '+name)
-    for name in ['annotate-ecc-sveiv.jar','ecc-alpha-5.1.jar','SDFA5.0.jar','gene-ecc-preflight.jar']:
+    for name in ['annotate-ecc-svlink.jar','ecc-alpha-5.1.jar','SDFA5.0.jar','gene-ecc-preflight.jar']:
         if 'runtime/'+name not in manifest['files']:raise ValueError('Missing pinned runtime: '+name)
     java=shutil.which(os.environ.get('JAVA_BIN','java'))
     if java is None:raise ValueError('Java executable not found; set JAVA_BIN to an executable, e.g. $HOME/bin/java17')
@@ -120,10 +120,10 @@ def main():
             right.rmdir();publication=publish_without_replacing(left,right)
         print('Publication mode: '+publication,flush=True)
         stage=Path(tempfile.mkdtemp(prefix='.'+output.name+'.building-',dir=output.parent));print('Working directory: '+str(stage),flush=True)
-        report=dict(schema='svevi-gene-migration/v1',status='RUNNING',modelSchema='svevi-gene-rna/v2',assemblies=list(dict.fromkeys(spec['assembly'] for spec in specs)),heap=heap,sourceHeap=source_heap,pythonExecutable=sys.executable,pythonVersion=platform.python_version(),javaExecutable=java,javaVersion=java_version,publicationMode=publication,backingDirectory=str(stage) if publication=='symlink-noreplace' else str(output),startedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),bundleSha256=sha(bundle/'bundle-manifest.json'),resources=[])
+        report=dict(schema='svlink-gene-migration/v1',status='RUNNING',modelSchema='svevi-gene-rna/v2',assemblies=list(dict.fromkeys(spec['assembly'] for spec in specs)),heap=heap,sourceHeap=source_heap,pythonExecutable=sys.executable,pythonVersion=platform.python_version(),javaExecutable=java,javaVersion=java_version,publicationMode=publication,backingDirectory=str(stage) if publication=='symlink-noreplace' else str(output),startedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),bundleSha256=sha(bundle/'bundle-manifest.json'),resources=[])
         def save():
             (stage/'migration.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
-        classpath=os.pathsep.join(str(runtime/name)for name in ['gene-ecc-preflight.jar','annotate-ecc-sveiv.jar','SDFA5.0.jar','ecc-alpha-5.1.jar'])
+        classpath=os.pathsep.join(str(runtime/name)for name in ['gene-ecc-preflight.jar','annotate-ecc-svlink.jar','SDFA5.0.jar','ecc-alpha-5.1.jar'])
         base=[java,'-Xms64m','-Xmx'+heap,'-Decc.cache='+str(stage/'.ecc-cache'),'-cp',classpath]
         mainclass='edu.sysu.pmglab.sdfa.command.'
         def tree_size():return sum(p.stat().st_size for p in stage.rglob('*')if p.is_file()and not p.is_symlink())

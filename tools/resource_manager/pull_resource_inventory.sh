@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 REMOTE="${1:?specify the SSH destination}"
-REMOTE_REPORT="${2:-/srv/svevi/resources/management/report/index.html}"
+REMOTE_REPORT="${2:-/srv/svlink/resources/management/report/index.html}"
 DESTINATION="${3:-$HOME/Desktop/SDFA-resource-management/index.html}"
 [[ "$REMOTE" != -* && "$REMOTE_REPORT" == /* && "$REMOTE_REPORT" != *$'\n'* ]] || { printf 'Invalid remote or absolute remote file path\n' >&2; exit 2; }
 mkdir -p "$(dirname "$DESTINATION")"

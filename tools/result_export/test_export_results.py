@@ -5,14 +5,14 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from svevi_report_export.build_full_report import schema
+from svlink_report_export.build_full_report import schema
 
 
 class ExportTest(unittest.TestCase):
     def test_html_subset_summary_uses_saved_filter_quality_and_frequency(self):
         import zipfile
-        from svevi_report_export.build_full_report import normalized_overview
-        from svevi_report_export.export_results import export_html
+        from svlink_report_export.build_full_report import normalized_overview
+        from svlink_report_export.export_results import export_html
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);database=root/'results.sqlite'
             with sqlite3.connect(database) as db:
@@ -39,8 +39,8 @@ class ExportTest(unittest.TestCase):
     def test_shared_gene_models_are_materialized_only_for_portable_download(self):
         import sys,zipfile
         from unittest.mock import patch
-        from svevi_report_export.gene_locus_store import install
-        from svevi_report_export.export_results import export_html
+        from svlink_report_export.gene_locus_store import install
+        from svlink_report_export.export_results import export_html
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);source=root/'source.ecc';source.write_bytes(b'fixture')
             lines=[]
@@ -64,7 +64,7 @@ class ExportTest(unittest.TestCase):
                 db.execute('INSERT INTO metadata VALUES(?,?)',('manifest',json.dumps({'sharedGeneLoci':{'gencode':ref}})))
             stamp=(folder/'loci.sqlite').stat().st_mtime_ns
             self.assertFalse((root/'export/data/loci/gencode/G.json').exists())
-            with patch.dict('os.environ',{'SVEVI_GENE_LOCUS_ROOT':str(store)}):
+            with patch.dict('os.environ',{'SVLINK_GENE_LOCUS_ROOT':str(store)}):
                 archive=export_html(database,root/'requested',dict(filters={}))
             with zipfile.ZipFile(archive) as package:
                 wrapper=package.read('assets/loci/gencode/G.js').decode()
@@ -76,7 +76,7 @@ class ExportTest(unittest.TestCase):
             self.assertEqual(stamp,(folder/'loci.sqlite').stat().st_mtime_ns)
 
     def test_read_connections_close_on_success_and_error(self):
-        from svevi_report_export.export_results import connect
+        from svlink_report_export.export_results import connect
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'results.sqlite'
             sqlite3.connect(path).close()
@@ -88,9 +88,9 @@ class ExportTest(unittest.TestCase):
             with self.assertRaises(sqlite3.ProgrammingError):db.execute('SELECT 1')
 
     def test_server_locus_json_materializes_in_requested_html_export(self):
-        from svevi_report_export.export_results import export_html
-        from svevi_report_export.build_report import write_locus_assets
-        from svevi_report_export.locus import load_gtf
+        from svlink_report_export.export_results import export_html
+        from svlink_report_export.build_report import write_locus_assets
+        from svlink_report_export.locus import load_gtf
         import zipfile
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);database=root/'results.sqlite'
@@ -119,7 +119,7 @@ class ExportTest(unittest.TestCase):
                 self.assertIn('GENCODE|G',package.read(next(name for name in names if name.endswith('assets/loci-index.js'))).decode())
 
     def test_gzip_attributes_keep_source_order_duplicate_values_missing_and_all_hits(self):
-        from svevi_report_export.export_results import export_table
+        from svlink_report_export.export_results import export_table
         from object_store import ObjectWriter, compact_record
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -159,7 +159,7 @@ class ExportTest(unittest.TestCase):
             self.assertFalse((root/'out'/'tsv.gz.partial').exists())
 
     def test_attribute_validation_and_list_escaping(self):
-        from svevi_report_export.annotation_export import list_token, separator_value
+        from svlink_report_export.annotation_export import list_token, separator_value
         for value in ('', '\t', '\n', '\\', '123456789'):
             with self.assertRaises(ValueError):
                 separator_value({'separator': value})
@@ -168,7 +168,7 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(list_token(False, ','), 'false')
 
     def test_filtered_stream_keeps_all_rows_and_selected_columns(self):
-        from svevi_report_export.export_results import export_table
+        from svlink_report_export.export_results import export_table
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             database = root / 'results.sqlite'
@@ -190,7 +190,7 @@ class ExportTest(unittest.TestCase):
             self.assertEqual(rows[-1][0], 'v000001099')
 
     def test_export_threshold_override_uses_candidate_links_like_web_queries(self):
-        from svevi_report_export.export_results import filter_sql
+        from svlink_report_export.export_results import filter_sql
         with sqlite3.connect(':memory:') as db:
             schema(db);db.execute("INSERT INTO variants(variant_key,json) VALUES('v1','{}')")
             db.execute("INSERT INTO resources VALUES('known','{\"category\":\"known_sv\"}')")
@@ -203,7 +203,7 @@ class ExportTest(unittest.TestCase):
                 self.assertEqual(expected,db.execute('SELECT count(*) FROM variants v'+condition,values).fetchone()[0])
 
     def test_association_export_preserves_duplicate_occurrences_and_filtered_links(self):
-        from svevi_report_export.export_results import export_table
+        from svlink_report_export.export_results import export_table
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);database=root/'results.sqlite'
             with sqlite3.connect(database) as db:
@@ -229,7 +229,7 @@ class ExportTest(unittest.TestCase):
                 export_table(database,root/'invalid','jsonl',dict(mode='associations',variantKeys='v1'))
 
     def test_current_hit_filters_match_associations_attributes_and_html(self):
-        from svevi_report_export.export_results import export_table, export_html
+        from svlink_report_export.export_results import export_table, export_html
         import zipfile
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);database=root/'results.sqlite'
@@ -284,7 +284,7 @@ class ExportTest(unittest.TestCase):
             self.assertEqual(10,len(path.read_text().splitlines()))
             with sqlite3.connect(database) as db:
                 self.assertEqual([(0,),(0,)],db.execute("SELECT retained FROM hits WHERE record_key='low'").fetchall())
-                from svevi_report_export.compact_storage import compact_index
+                from svlink_report_export.compact_storage import compact_index
                 compact_index(db)
             request=dict(filters=cases[1][0],variantKeys=['v1'])
             path=export_table(database,root/'compact','jsonl',dict(request,mode='associations'))
@@ -294,7 +294,7 @@ class ExportTest(unittest.TestCase):
                 self.assertEqual(2,json.loads(package.read('data/overview.json'))['annotationHitCount'])
 
     def test_invalid_filter_and_column_are_rejected(self):
-        from svevi_report_export.export_results import filter_sql, validate_columns
+        from svlink_report_export.export_results import filter_sql, validate_columns
         with self.assertRaises(ValueError):
             filter_sql({'minAf': 1.1})
         with self.assertRaises(ValueError):

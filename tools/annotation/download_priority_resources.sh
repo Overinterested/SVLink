@@ -2,11 +2,11 @@
 set -Eeuo pipefail
 export LC_ALL=C
 
-# Download the next resource batch for /srv/svevi.
+# Download the next resource batch for /srv/svlink.
 # Run the whole script with nohup on the server; each file uses wget -c and is
 # written to a .part file before atomic rename. No ECC is built in this phase.
 
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 RELEASE="${RESOURCE_RELEASE:-2026-10-09}"
 GRCH38="$ROOT/releases/$RELEASE/GRCh38/raw"
 CHM13="$ROOT/releases/$RELEASE/CHM13/raw"
@@ -19,7 +19,7 @@ usage(){ cat <<'EOF'
 Usage: bash download_priority_resources.sh [--download|--plan]
 
 Environment:
-  RESOURCE_ROOT=/srv/svevi/resources
+  RESOURCE_ROOT=/srv/svlink/resources
   RESOURCE_RELEASE=2026-10-09
   UMAP_URL=<verified Umap GRCh38 URL>       optional; not guessed
   DBNSFP_URL=<licensed dbNSFP URL>          optional; not downloaded when local files exist

@@ -3,7 +3,7 @@
 set -euo pipefail
 TASK_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 RESOURCE_PYTHON="${PYTHON:-python3}"
-RUN_DIR="${SVEVI_MANAGER_RUN_DIR:-$TASK_DIR/_state/service}"
+RUN_DIR="${SVLINK_MANAGER_RUN_DIR:-$TASK_DIR/_state/service}"
 mkdir -p -- "$RUN_DIR"
 chmod 700 "$RUN_DIR"
 umask 077

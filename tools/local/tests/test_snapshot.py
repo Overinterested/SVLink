@@ -4,10 +4,10 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from svevi_local.registry import Registry
-from svevi_local.snapshot import install_observed
-from svevi_report_export.build_full_report import schema
-from svevi_report_export.object_store import ObjectWriter, compact_record
+from svlink_local.registry import Registry
+from svlink_local.snapshot import install_observed
+from svlink_report_export.build_full_report import schema
+from svlink_report_export.object_store import ObjectWriter, compact_record
 
 
 class SnapshotTests(unittest.TestCase):
@@ -33,16 +33,16 @@ class SnapshotTests(unittest.TestCase):
                 db.execute("UPDATE reference_records SET json=json_set(json_remove(json,'$.objectRef'),'$.sharedRef',json_object('packageDigest',?,'recordKey',record_key))",(digest,))
                 resource['packageDigest']=digest;db.execute('UPDATE resources SET json=?',(json.dumps(resource),))
                 db.execute('INSERT INTO metadata VALUES(?,?)',('manifest',json.dumps(dict(storageSchemaVersion=5))))
-            from svevi_report_export.genome_locus import reference_record,reference_matches
+            from svlink_report_export.genome_locus import reference_record,reference_matches
             self.assertEqual('P1',reference_record(task/'results.sqlite','v1','gene','rs1',record_key='gene:1',repository=registry.root)['fields'][0]['value'])
             self.assertEqual(2,reference_matches(task/'results.sqlite','v1','gene',include_attributes=True,repository=registry.root)['total'])
-            from svevi_report_export.export_results import export_table
+            from svlink_report_export.export_results import export_table
             import gzip
             artifact=export_table(task/'results.sqlite',root/'export','tsv.gz',dict(columns=['variantKey'],annotationColumns=[dict(resourceId='gene',attribute='study')]),registry.root)
             with gzip.open(artifact,'rt') as stream:self.assertIn('P0,P1',stream.read())
             # Offline export must reconstruct shared attributes and the exact source locus model.
             import shutil,zipfile
-            from svevi_report_export.export_results import export_html
+            from svlink_report_export.export_results import export_html
             resource.update(category='gene',label='GENCODE')
             with sqlite3.connect(task/'results.sqlite') as db:
                 db.execute("UPDATE reference_records SET json=json_set(json,'$.geneId','g','$.geneSymbol','G')")
@@ -64,7 +64,7 @@ class SnapshotTests(unittest.TestCase):
             (loci/'g.json').write_text(json.dumps(dict(model,sourceVersion=2)))
             changed=install_observed(registry,task,resource);self.assertNotEqual(digest,changed)
             source=root/'input.vcf';source.write_text('unused')
-            from svevi_local.engine import annotate
+            from svlink_local.engine import annotate
             with self.assertRaisesRegex(ValueError,'Observed snapshots'):annotate(registry,source,root/'output',[digest])
             with registry.db() as db:self.assertEqual(0,db.execute('SELECT count(*) FROM pins').fetchone()[0])
 

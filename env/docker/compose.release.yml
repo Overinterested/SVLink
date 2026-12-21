@@ -1,6 +1,6 @@
-# Use after compose.local.yml; run with --no-build to use published images.
+# Optional override for maintainers with a verified mirror. Users should build compose.local.yml.
 services:
   backend:
-    image: wenjiepeng/svevi-local-backend:1.0.4
+    image: "${SVLINK_BACKEND_IMAGE:?Set the verified backend image reference}"
   frontend:
-    image: wenjiepeng/svevi-local-frontend:1.0.4
+    image: "${SVLINK_FRONTEND_IMAGE:?Set the verified frontend image reference}"

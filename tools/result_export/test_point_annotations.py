@@ -4,9 +4,9 @@ import sqlite3
 import tempfile
 import unittest
 
-from svevi_report_export.build_full_report import schema
-from svevi_report_export.genome_locus import reference_matches
-from svevi_report_export import point_annotations as points
+from svlink_report_export.build_full_report import schema
+from svlink_report_export.genome_locus import reference_matches
+from svlink_report_export import point_annotations as points
 
 
 class PointAnnotationsTest(unittest.TestCase):

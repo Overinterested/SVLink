@@ -15,7 +15,7 @@ final class ReferenceObjectWriter {
     static final List<String> COMPACT=List.of("recordKey","resourceId","resource","resourceLabel","recordId","recordIdType","release","assembly","referenceCoordinates","referenceType","geneId","geneSymbol","feature","sourceEccRow","frequency","detailKey","detailAsset","associationKind","identifierPolicy","summaryQueryOrdinal");
     final ObjectMapper mapper;final Path root;final Set<Path> written=new HashSet<>();
     private final ReferenceRecordJson referenceJson;
-    ReferenceObjectWriter(ObjectMapper mapper,Path root){this(mapper,root,new ReferenceRecordJson(mapper,new com.fudan.sdfa.config.SveviLimitsProperties()));}
+    ReferenceObjectWriter(ObjectMapper mapper,Path root){this(mapper,root,new ReferenceRecordJson(mapper,new com.fudan.sdfa.config.SvlinkLimitsProperties()));}
     ReferenceObjectWriter(ObjectMapper mapper, Path root, ReferenceRecordJson referenceJson) {
         this.mapper = mapper;
         this.root = root;

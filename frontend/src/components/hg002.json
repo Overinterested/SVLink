@@ -1,0 +1,92 @@
+[
+  {
+    "caller": "cuteSV 2.0.3",
+    "records": 1000,
+    "file": "samples/HG002_1000_SV_test.vcf.gz",
+    "bytes": 108212
+  },
+  {
+    "caller": "cuteSV 2.0.3",
+    "records": 3000,
+    "file": "samples/HG002_3000_SV_test.vcf.gz",
+    "bytes": 354688
+  },
+  {
+    "caller": "cuteSV 2.0.3",
+    "records": 5000,
+    "file": "samples/HG002_5000_SV_test.vcf.gz",
+    "bytes": 570437
+  },
+  {
+    "caller": "cuteSV 2.0.3",
+    "records": 10000,
+    "file": "samples/HG002_10000_SV_test.vcf.gz",
+    "bytes": 1112638
+  },
+  {
+    "caller": "cuteSV 2.0.3",
+    "records": 20000,
+    "file": "samples/HG002_20000_SV_test.vcf.gz",
+    "bytes": 2228003
+  },
+  {
+    "caller": "NanoVar",
+    "records": 38582,
+    "file": "source/ONT_HG002_minimap2_nanovar_HG002.vcf.gz",
+    "bytes": 1145695
+  },
+  {
+    "caller": "DELLY",
+    "records": 48228,
+    "file": "source/ONT_HG002_minimap2_delly_HG002.vcf.gz",
+    "bytes": 28081710
+  },
+  {
+    "caller": "pbsv",
+    "records": 50560,
+    "file": "source/ONT_HG002_minimap2_pbsv_HG002.vcf.gz",
+    "bytes": 4531375
+  },
+  {
+    "caller": "DeBreak",
+    "records": 57116,
+    "file": "source/ONT_HG002_minimap2_debreak_HG002.vcf.gz",
+    "bytes": 989878
+  },
+  {
+    "caller": "Sniffles2",
+    "records": 65283,
+    "file": "source/ONT_HG002_minimap2_sniffles2_HG002.vcf.gz",
+    "bytes": 5182793
+  },
+  {
+    "caller": "SVision",
+    "records": 76487,
+    "file": "source/ONT_HG002_minimap2_svision_HG002.vcf.gz",
+    "bytes": 9944582
+  },
+  {
+    "caller": "cuteSV 2.0.3",
+    "records": 89520,
+    "file": "source/ONT_HG002_minimap2_cuteSV2_HG002.vcf.gz",
+    "bytes": 9158671
+  },
+  {
+    "caller": "NanoSV",
+    "records": 100297,
+    "file": "source/ONT_HG002_minimap2_NanoSV_HG002.vcf.gz",
+    "bytes": 33906772
+  },
+  {
+    "caller": "Picky",
+    "records": 102379,
+    "file": "source/ONT_HG002_minimap2_picky_HG002.vcf.gz",
+    "bytes": 24791000
+  },
+  {
+    "caller": "SVIM",
+    "records": 651879,
+    "file": "source/ONT_HG002_minimap2_svim_HG002.vcf.gz",
+    "bytes": 11817855
+  }
+]

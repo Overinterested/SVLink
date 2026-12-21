@@ -32,7 +32,7 @@ class ReportQualityTest(unittest.TestCase):
         self.assertEqual(sites_only_reference(raw),raw)
 
     def test_report_normalization_removes_gt_from_raw_fields_and_reparses(self):
-        from svevi_report_export.build_full_report import normalize_record
+        from svlink_report_export.build_full_report import normalize_record
         raw='chr1\t10\t20\tid:ALT1\tchr1 10 id N <DEL> . PASS END=20;AF=0.1 GT 0/1'
         record=dict(recordKey='k',recordId='id:ALT1',resourceId='hgsvc',rawAttributes=raw,
             parsedAttributes={'AF':'0.1 GT 0/1'},fields=[{'field':'attributes','value':raw}])

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="${1:-/srv/svevi/resources}"
+ROOT="${1:-/srv/svlink/resources}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DEPLOY="$(cd "$HERE/../.." && pwd)"
 PYTHON="${PYTHON_BIN:-$HOME/miniconda3/bin/python3}"
@@ -18,7 +18,7 @@ RUNTIME="$DEPLOY/runtime"
   --catalog "$CATALOG" --resource-root "$ROOT" --store "$STORE" \
   --output-catalog "$OUT/reused-catalog.json" --runtime "$RUNTIME" --java "$JAVA" --heap 2g --only gene,refseq
 /usr/bin/time -v -o "$OUT/annotation-time.txt" "$JAVA" -Xmx20g -XX:ActiveProcessorCount=4 \
-  "-Decc.cache=$OUT/ecc-cache" -cp "$RUNTIME/annotate-ecc-sveiv.jar:$RUNTIME/*" \
+  "-Decc.cache=$OUT/ecc-cache" -cp "$RUNTIME/annotate-ecc-svlink.jar:$RUNTIME/*" \
   edu.sysu.pmglab.sdfa.command.AnnotateEccProgram \
   --input "$ROOT/script/coordinate-index-20261030/annotation-input-truncated.vcf" \
   --output "$OUT/task" --catalog "$OUT/catalog.json" --resource-root "$ROOT" \

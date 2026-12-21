@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=Path(os.environ.get('RESOURCE_ROOT', '/srv/svevi/resources')))
+    parser.add_argument('--root', type=Path, default=Path(os.environ.get('RESOURCE_ROOT', '/srv/svlink/resources')))
     parser.add_argument('--output', type=Path, help='Inventory HTML output; defaults ROOT/management/report')
     parser.add_argument('--jar', type=Path)
     parser.add_argument('--java', default=os.environ.get('JAVA_BIN', shutil.which('java17') or 'java'))

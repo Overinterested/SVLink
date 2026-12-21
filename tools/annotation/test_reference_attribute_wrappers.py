@@ -12,7 +12,7 @@ FIXTURES = json.loads((ROOT/'tools/result_export/fixtures/reference_attribute_wr
 class JavaReferenceAttributesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=tempfile.TemporaryDirectory(prefix='svevi-attribute-wrapper-')
+        cls.tmp=tempfile.TemporaryDirectory(prefix='svlink-attribute-wrapper-')
         cls.root=Path(cls.tmp.name)
         cls.cp=str(cls.root)+':'+str(ROOT/'backend/libs/*')
         source=cls.root/'AttributeProbe.java'

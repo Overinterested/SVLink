@@ -1,21 +1,21 @@
 services:
   backend:
-    image: svevi-local-backend:${SVEVI_WEB_TAG:-1.0.4}
+    image: svlink-local-backend:${SVLINK_WEB_TAG:-1.0.4}
     build:
       context: ../..
       dockerfile: env/docker/web.Dockerfile
       target: backend
-    user: "${SVEVI_UID:?Set SVEVI_UID to your non-root host UID}:${SVEVI_GID:?Set SVEVI_GID to your host GID}"
+    user: "${SVLINK_UID:?Set SVLINK_UID to your non-root host UID}:${SVLINK_GID:?Set SVLINK_GID to your host GID}"
     environment:
       HOME: /data
       TMPDIR: /data/tmp
       SQLITE_TMPDIR: /data/tmp
       MPLCONFIGDIR: /data/cache/matplotlib
       XDG_CACHE_HOME: /data/cache
-      SVEVI_SITE_ORIGIN: http://127.0.0.1:${SVEVI_WEB_PORT:-8084}
+      SVLINK_SITE_ORIGIN: http://127.0.0.1:${SVLINK_WEB_PORT:-8084}
     volumes:
       - type: bind
-        source: ${SVEVI_HOME:?Set SVEVI_HOME to an existing private absolute host directory}
+        source: ${SVLINK_HOME:?Set SVLINK_HOME to an existing private absolute host directory}
         target: /data
         bind:
           create_host_path: false
@@ -25,7 +25,7 @@ services:
     cpus: 2.0
     init: true
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/svevi/api/v1/system/config', timeout=5).read()"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/svlink/api/v1/system/config', timeout=5).read()"]
       interval: 10s
       timeout: 6s
       retries: 12
@@ -37,19 +37,19 @@ services:
         max-file: "3"
 
   frontend:
-    image: svevi-local-frontend:${SVEVI_WEB_TAG:-1.0.4}
+    image: svlink-local-frontend:${SVLINK_WEB_TAG:-1.0.4}
     build:
       context: ../..
       dockerfile: env/docker/web.Dockerfile
       target: frontend
     ports:
-      - "127.0.0.1:${SVEVI_WEB_PORT:-8084}:80"
+      - "127.0.0.1:${SVLINK_WEB_PORT:-8084}:80"
     depends_on:
       backend:
         condition: service_healthy
     mem_limit: 256m
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/svevi/"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/svlink/"]
       interval: 10s
       timeout: 5s
       retries: 6

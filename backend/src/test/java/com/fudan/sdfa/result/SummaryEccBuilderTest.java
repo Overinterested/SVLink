@@ -16,7 +16,7 @@ public class SummaryEccBuilderTest {
 
     @Test
     public void indexedSummaryPreservesPublishedStatisticsAndSeparatesUnassessedFilters() throws Exception {
-        Path directory = Files.createTempDirectory("svevi-summary-metadata");
+        Path directory = Files.createTempDirectory("svlink-summary-metadata");
         try (var db = java.sql.DriverManager.getConnection("jdbc:sqlite:" + directory.resolve("results.sqlite"));
              var statement = db.createStatement()) {
             statement.execute("CREATE TABLE metadata(key TEXT PRIMARY KEY,json TEXT)");
@@ -34,7 +34,7 @@ public class SummaryEccBuilderTest {
 
     @Test
     public void missingVcfFilterIsNotPassOrFailed() throws Exception {
-        Path directory = Files.createTempDirectory("svevi-filter-summary");
+        Path directory = Files.createTempDirectory("svlink-filter-summary");
         Path vcf = directory.resolve("input.vcf");
         Files.writeString(vcf, "##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n"
                 + "1\t100\ta\tN\t<DEL>\t.\tPASS\tSVTYPE=DEL;END=200\n"
@@ -49,7 +49,7 @@ public class SummaryEccBuilderTest {
 
     @Test
     public void annotationSummaryUsesPublishedVariantIndexWithoutLegacySummaryFile() throws Exception {
-        Path directory = Files.createTempDirectory("svevi-index-summary-test");
+        Path directory = Files.createTempDirectory("svlink-index-summary-test");
         try (var db = java.sql.DriverManager.getConnection("jdbc:sqlite:" + directory.resolve("results.sqlite"));
              var statement = db.createStatement()) {
             statement.execute("CREATE TABLE variants(ordinal INTEGER,chrom TEXT,type TEXT,length INTEGER)");
@@ -64,7 +64,7 @@ public class SummaryEccBuilderTest {
     }
 
     @Test public void historicalIndexWithoutOverviewUsesSavedVariantStatistics() throws Exception {
-        Path directory = Files.createTempDirectory("svevi-old-index");
+        Path directory = Files.createTempDirectory("svlink-old-index");
         try(var db=java.sql.DriverManager.getConnection("jdbc:sqlite:"+directory.resolve("results.sqlite"));
             var q=db.createStatement()) {
             q.execute("CREATE TABLE variants(ordinal INTEGER,chrom TEXT,type TEXT,length INTEGER,json TEXT)");

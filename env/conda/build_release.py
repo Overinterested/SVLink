@@ -14,7 +14,7 @@ def main():
     parser.add_argument('--bootstrap-prefix', type=Path,
                         help='Use cached packages from a verified toolchain environment')
     parser.add_argument('--croot', type=Path,
-                        default=Path(tempfile.gettempdir()) / 'svevi-conda-build-1.0.4',
+                        default=Path(tempfile.gettempdir()) / 'svlink-conda-build-1.0.4',
                         help='Short ASCII build prefix for Conda binary relocation')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]

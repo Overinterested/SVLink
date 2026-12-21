@@ -2,7 +2,7 @@ import { ArrowRightOutlined, FileSearchOutlined, PlayCircleOutlined } from '@ant
 import { Button, Typography } from 'antd';
 import { useNavigate } from 'react-router-dom';
 
-const sveviHomeFigure = new URL('../assets/svevi-home-figure.png', import.meta.url).href;
+const svlinkHomeFigure = new URL('../assets/svlink-home-figure.png', import.meta.url).href;
 const exampleReportUrl = `${import.meta.env.BASE_URL}examples/cn405-2000/index.html`;
 
 const { Title, Paragraph } = Typography;
@@ -12,11 +12,11 @@ export default function Dashboard() {
   return <div className="sdfa-home-v2">
     <section className="sdfa-intro-band">
       <div className="sdfa-intro-copy">
-        <Title>SVEvi</Title>
-        <Paragraph className="sdfa-intro-description">SVEvi provides structure-aware annotation, customizable filtering and interactive visualization for structural variants. Explore gene, transcript and regulatory context across multiple resources, with detailed annotations retrieved on demand. Lightweight indexed queries, tailored downloads, programmatic APIs and local deployment support efficient analysis and private-data workflows.</Paragraph>
+        <Title>SVLink</Title>
+        <Paragraph className="sdfa-intro-description">SVLink provides structure-aware annotation, customizable filtering and interactive visualization for structural variants. Explore gene, transcript and regulatory context across multiple resources, with detailed annotations retrieved on demand. Lightweight indexed queries, tailored downloads, programmatic APIs and local deployment support efficient analysis and private-data workflows.</Paragraph>
       </div>
       <aside className="sdfa-concept-panel">
-        <img className="sdfa-concept-diagram" src={sveviHomeFigure} width={3048} height={1872} alt="Overview of the SVEvi structural variant annotation and visualization workflow." />
+        <img className="sdfa-concept-diagram" src={svlinkHomeFigure} width={3048} height={1872} alt="Overview of the SVLink structural variant annotation and visualization workflow." />
         <div className="sdfa-concept-example"><Button type="primary" icon={<PlayCircleOutlined />} href={exampleReportUrl}>View example results</Button></div>
       </aside>
     </section>

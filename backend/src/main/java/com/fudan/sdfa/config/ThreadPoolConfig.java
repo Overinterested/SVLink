@@ -10,8 +10,8 @@ import org.springframework.beans.factory.annotation.Value;
 @Configuration
 public class ThreadPoolConfig {
 
-    private final SveviLimitsProperties limits;
-    public ThreadPoolConfig(SveviLimitsProperties limits) { this.limits=limits; }
+    private final SvlinkLimitsProperties limits;
+    public ThreadPoolConfig(SvlinkLimitsProperties limits) { this.limits=limits; }
 
     @Bean("taskExecutor")
     public Executor taskExecutor() {

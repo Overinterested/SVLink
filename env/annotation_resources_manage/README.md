@@ -1,6 +1,6 @@
-# SVEvi Annotation Resource Manager
+# SVLink Annotation Resource Manager
 
-This directory contains an independently runnable web manager, a CLI, a Java ECC converter, examples, tests, and Linux/macOS service scripts. It reuses the project's central registry, shared indexes and details, reference locks, and signed catalog under `tools/local/svevi_local`; it does not create a second resource database.
+This directory contains an independently runnable web manager, a CLI, a Java ECC converter, examples, tests, and Linux/macOS service scripts. It reuses the project's central registry, shared indexes and details, reference locks, and signed catalog under `tools/local/svlink_local`; it does not create a second resource database.
 
 See [the local website guide](../local_site.en.md) for a synthetic example and [the CLI guide](../README.en.md) for registry commands.
 
@@ -14,9 +14,9 @@ cd /path/to/SDFA_web
 # Optional: use the Python runtime already prepared for this project.
 export PYTHON="$PWD/data/local-web-test/python/bin/python"
 
-# Use an isolated repository by default. To share an existing SVEvi repository,
+# Use an isolated repository by default. To share an existing SVLink repository,
 # set this variable to its absolute path instead.
-export SVEVI_LOCAL_REPOSITORY="$PWD/env/annotation_resources_manage/_state/repository"
+export SVLINK_LOCAL_REPOSITORY="$PWD/env/annotation_resources_manage/_state/repository"
 
 bash env/annotation_resources_manage/deploy.sh start \
   --port 8766 \
@@ -34,7 +34,7 @@ bash env/annotation_resources_manage/run.sh serve --port 8766 \
   --root /absolute/path/to/resources
 ```
 
-The web interface includes installed resources, the official catalog, custom imports, local file discovery, jobs and SVEvi integration, and a guide. Jobs run serially with a queue limit of 16. The manager listens only on `127.0.0.1` and does not modify existing SVEvi services on ports such as 5174 or 8081.
+The web interface includes installed resources, the official catalog, custom imports, local file discovery, jobs and SVLink integration, and a guide. Jobs run serially with a queue limit of 16. The manager listens only on `127.0.0.1` and does not modify existing SVLink services on ports such as 5174 or 8081.
 
 Use `.tsv` files for web imports. The CLI also accepts gzip-compressed standard tables. Browser uploads use the existing 500 MiB staging limit; this is not a public annotation upload policy. Use the CLI for large files to avoid an extra upload copy.
 
@@ -56,7 +56,7 @@ bash env/annotation_resources_manage/run.sh list
 bash env/annotation_resources_manage/run.sh verify local:demo_point:v1
 bash env/annotation_resources_manage/run.sh activate local:demo_point:v1
 
-# Existing query and detail commands are forwarded to svevi-local.
+# Existing query and detail commands are forwarded to svlink-local.
 bash env/annotation_resources_manage/run.sh native query \
   local:demo_point:v1 chr1 12 12
 ```
@@ -136,7 +136,7 @@ bash env/annotation_resources_manage/deploy.sh stop
 bash env/annotation_resources_manage/deploy.sh start --port 8766 \
   --catalog-url 'https://YOUR-REAL-HOST/resources/catalog.json' \
   --public-key /absolute/trusted-public.pem \
-  --key-id svevi-official-v1 \
+  --key-id svlink-official-v1 \
   --allow-host YOUR-REAL-HOST
 ```
 
@@ -147,17 +147,17 @@ Equivalent CLI operations:
 ```bash
 bash env/annotation_resources_manage/run.sh native sync \
   'https://YOUR-REAL-HOST/resources/catalog.json' \
-  --public-key /absolute/trusted-public.pem --key-id svevi-official-v1 \
+  --public-key /absolute/trusted-public.pem --key-id svlink-official-v1 \
   --allow-host YOUR-REAL-HOST
 
 bash env/annotation_resources_manage/run.sh native install PACKAGE_DIGEST \
-  --public-key /absolute/trusted-public.pem --key-id svevi-official-v1 \
+  --public-key /absolute/trusted-public.pem --key-id svlink-official-v1 \
   --allow-host YOUR-REAL-HOST
 ```
 
 Official publication continues to use `native publish-catalog`; only query packages explicitly allowed for redistribution may be published. ECC conversion archives are excluded from the v1 runtime package to preserve existing installation checks.
 
-## Integrate with local SVEvi
+## Integrate with local SVLink
 
 ```bash
 bash env/annotation_resources_manage/run.sh linkage --assembly GRCh38
@@ -181,17 +181,17 @@ This command uses the existing local engine input contract; this manager does no
 
 ## Linux node deployment
 
-Copy or clone the full SVEvi project while preserving the relative locations of `tools/local`, this directory, and `backend/libs/ecc-alpha-5.1.jar`. The resource manager can run without starting the Java web backend.
+Copy or clone the full SVLink project while preserving the relative locations of `tools/local`, this directory, and `backend/libs/ecc-alpha-5.1.jar`. The resource manager can run without starting the Java web backend.
 
 ```bash
 cd /absolute/SDFA_web
 export PYTHON=python3
 export JAVA_HOME=/absolute/jdk
-export SVEVI_LOCAL_REPOSITORY=/data/svevi/resource-repository
-export SVEVI_MANAGER_RUN_DIR=/data/svevi/resource-manager-service
+export SVLINK_LOCAL_REPOSITORY=/data/svlink/resource-repository
+export SVLINK_MANAGER_RUN_DIR=/data/svlink/resource-manager-service
 
 bash env/annotation_resources_manage/deploy.sh start --port 8766 \
-  --root /data/svevi/resource-sources
+  --root /data/svlink/resource-sources
 bash env/annotation_resources_manage/deploy.sh status
 ```
 
@@ -219,10 +219,10 @@ Measure one import on Linux with:
   /absolute/source.tsv --recipe /absolute/recipe.json \
   > /absolute/import-report.json 2> /absolute/import-time.log
 
-du -sk "$SVEVI_LOCAL_REPOSITORY/packages" \
-  "$SVEVI_LOCAL_REPOSITORY/manager" \
-  "$SVEVI_LOCAL_REPOSITORY/uploads" \
-  "$SVEVI_LOCAL_REPOSITORY/staging"
+du -sk "$SVLINK_LOCAL_REPOSITORY/packages" \
+  "$SVLINK_LOCAL_REPOSITORY/manager" \
+  "$SVLINK_LOCAL_REPOSITORY/uploads" \
+  "$SVLINK_LOCAL_REPOSITORY/staging"
 ```
 
 On macOS, use `/usr/bin/time -l`. Functional tests for this manager do not establish peak memory for large real resources or public concurrency capacity.

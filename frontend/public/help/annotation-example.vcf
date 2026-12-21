@@ -1,6 +1,6 @@
 ##fileformat=VCFv4.2
 ##reference=GRCh38
-##source=SVEvi-fixed-CN405-example
+##source=SVLink-fixed-CN405-example
 ##contig=<ID=1,length=248956422>
 ##contig=<ID=2,length=242193529>
 ##contig=<ID=3,length=198295559>

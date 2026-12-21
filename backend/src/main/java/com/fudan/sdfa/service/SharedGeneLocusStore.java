@@ -17,13 +17,13 @@ import java.util.zip.GZIPInputStream;
 /** Resource-owned immutable models. Each request reads one bounded model through an indexed key. */
 @Service
 public class SharedGeneLocusStore {
-    @Value("${svevi.gene-locus-root:}") private String root = "";
+    @Value("${svlink.gene-locus-root:}") private String root = "";
     private final ObjectMapper mapper;
     public SharedGeneLocusStore(ObjectMapper mapper) { this.mapper = mapper; }
     public void configure(Path path) { root = path.toString(); }
 
     public JsonNode read(JsonNode reference, String gene, String chrom) throws IOException {
-        if (root.isBlank()) throw new IOException("svevi.gene-locus-root is not configured");
+        if (root.isBlank()) throw new IOException("svlink.gene-locus-root is not configured");
         if (!reference.path("schema").asText().equals("svevi-gene-locus/v1")) throw new IOException("Unsupported shared gene model");
         String source = reference.path("sourceSha256").asText(), index = reference.path("indexSha256").asText();
         if (!source.matches("[a-f0-9]{64}") || !index.matches("[a-f0-9]{64}")) throw new IOException("Invalid locus identity");

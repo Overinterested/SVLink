@@ -1,6 +1,6 @@
-# SVEvi 本地部署教程
+# SVLink 本地 CLI 与资源管理器
 
-软件包：`svevi-local 1.0.4` · 更新日期：2026-12-08 · [English tutorial](README.en.md)
+`svlink-local 1.0.4` · [项目主页](https://github.com/Overinterested/SVLink) · [English tutorial](README.en.md)
 
 ## 1. 选择适合的工作流程
 
@@ -10,71 +10,106 @@
 
 | 入口 | 用途 |
 | --- | --- |
-| `svevi-local` | 资源导入、注释、导出的命令行工具 |
-| `svevi-web-local` | 单用户本地资源管理页及基础任务查看 |
-| 完整 SVEvi 网站 | 独立的 React/Spring/Java 部署，参见[项目 README](../README.md) |
+| `svlink-local` | 资源导入、注释、导出的命令行工具 |
+| `svlink-web-local` | 单用户本地资源管理页及基础任务查看 |
+| 完整 SVLink 网站 | 参见 [Conda 教程](local_site.zh-CN.md) 或 [Docker 教程](local_site.docker.zh-CN.md)，后者用 `env/docker/compose.local.yml` 在本机构建前后端 |
 
-**开始前：** macOS/Linux 用户打开终端，Windows 用户使用 WSL2 的 Linux shell。示例采用 Bash/zsh 语法，不能直接粘贴到 PowerShell 或命令提示符。向维护者获取项目源码后，进入包含 `pyproject.toml`、`env/`、`tools/` 的项目根目录。本教程不假定存在公开的源码下载地址。
+在 macOS、Linux 或 Windows 的 WSL2 Linux 环境中使用 Bash。可选 Conda 环境或本地构建的 Docker 镜像。两种方式使用同一份 1.0.4 源码包。首次安装需要网络、可写的工作目录以及 Conda 或运行中的 Docker 引擎。安装后注释读取本地文件。使用真实资源时，还要为原件、索引、任务和导出文件预留空间。
 
-工作站交互分析可选 **Conda**，容器流程可选 **Docker**。分别需要可用的 Conda 或已启动的 Docker daemon、可写工作目录，以及首次安装/构建所需的网络。安装完成后的本地注释使用本地文件。真实资源需要同时为原始文件、仓库索引/详情、任务数据库及导出副本留出空间；不同数据集不能共用一个固定内存/磁盘估算。先完成合成示例。
+## 2. 下载并校验源码包，选择一种安装方式
 
-## 2. 选择一种安装方式
+请在同一终端继续。`svlink` 是以下示例定义的 Bash 函数，变量和函数仅在本次会话有效。已按整站教程解压并校验相同版本时，可从该目录执行 `export SVLINK_SOURCE="$PWD"`，直接从下面的工作目录设置开始。
 
-以下命令从项目根目录执行。请保持同一个终端：后面定义的 `svevi` 函数和变量只在该 shell 会话中有效。`svevi` 是教程辅助函数，并非额外安装的可执行程序。
+在空的私有目录中打开 Bash，使用 `curl`、`tar` 和 `shasum` 或 `sha256sum` 下载并校验。先用同名 `.sha256` 文件核对压缩包，再进入解压目录核对 `manifest.sha256` 中的全部文件。校验失败时停止，保留压缩包、校验文件和日志。
+
+```bash
+set -euo pipefail
+umask 077
+export SVLINK_ARCHIVE=svlink-local-site-1.0.4.tar.gz
+curl --fail --location --retry 3 --output "$SVLINK_ARCHIVE" \
+  https://pog.fudan.edu.cn/svlink/downloads/svlink-local-site-1.0.4.tar.gz
+curl --fail --location --retry 3 --output "$SVLINK_ARCHIVE.sha256" \
+  https://pog.fudan.edu.cn/svlink/downloads/svlink-local-site-1.0.4.tar.gz.sha256
+
+if command -v shasum >/dev/null; then
+  shasum -a 256 -c "$SVLINK_ARCHIVE.sha256"
+else
+  sha256sum -c "$SVLINK_ARCHIVE.sha256"
+fi
+test ! -e svlink-local-site-1.0.4 || { printf 'Choose an empty directory.\n'; exit 1; }
+(
+  umask 022
+  tar -xzf "$SVLINK_ARCHIVE"
+)
+cd svlink-local-site-1.0.4
+if command -v shasum >/dev/null; then
+  shasum -a 256 -c manifest.sha256
+else
+  sha256sum -c manifest.sha256
+fi
+export SVLINK_SOURCE="$PWD"
+ls -lh backend/libs/SDFA5.0.jar backend/libs/ecc-alpha-5.1.jar backend/libs/ecc-alpha-5.1-web.jar
+```
+
+后续命令从 `$SVLINK_SOURCE`（`svlink-local-site-1.0.4/`）执行。安装包包含源码、教程和上述三个 JAR，不含注释数据库或私有任务数据。请保留解压目录。
 
 ```bash
 umask 077
-export SVEVI_WORK="$HOME/svevi-tutorial"
-mkdir -p "$SVEVI_WORK"/{input,schemas,repo,exports}
+export SVLINK_WORK="$HOME/svlink-tutorial"
+mkdir -p "$SVLINK_WORK"/{input,schemas,repo,exports}
 ```
 
-`SVEVI_WORK` 是存放私有数据的工作目录。需要更换位置时，在创建前修改路径；路径含空格时保留引号。输入和注释资源应存放在软件包/镜像之外。
+`SVLINK_WORK` 是存放私有数据的工作目录。需要更换位置时，在创建前修改路径；路径含空格时保留引号。输入和注释资源应存放在软件包/镜像之外。
 
 ### 方式 A：Conda
 
 先确认 `conda --version` 可用，然后执行：
 
 ```bash
+cd "$SVLINK_SOURCE"
 conda env create -f env/conda/environment.yml
-conda run -n svevi-local python -m pip install --no-deps .
+conda run -n svlink-local python -m pip install --no-deps .
+conda run -n svlink-local python -m pip show svlink-local
+conda run -n svlink-local svlink-web-local --help
 
-svevi() {
-  conda run --no-capture-output -n svevi-local svevi-local \
-    --repo "$SVEVI_WORK/repo" "$@"
+svlink() {
+  conda run --no-capture-output -n svlink-local svlink-local \
+    --repo "$SVLINK_WORK/repo" "$@"
 }
-cd "$SVEVI_WORK"
-svevi doctor
+cd "$SVLINK_WORK"
+svlink doctor
 ```
 
-环境约束 Python 3.11、OpenJDK 17，没有锁定补丁版本或平台。`pip install --no-deps .` 安装当前源码，构建隔离仍可能下载 `setuptools>=68`，因此这不是离线安装方案。CLI 没有第三方 Python 运行时依赖。ECC 转换另需 `java`、`javac` 和兼容的外部 ECC JAR；签名/replay 另需支持 OpenSSL 3 Ed25519 操作的 `openssl` 可执行程序。`doctor` 不检查这些可选工具。
+`env/conda/environment.yml` 创建名为 `svlink-local` 的环境，包含 Python 3.11 和 OpenJDK 17。pip 从当前目录的 `pyproject.toml` 安装随包项目，检查 `pip show` 输出的版本为 `1.0.4`。CLI 没有第三方 Python 运行时依赖，构建时仍可能下载 `setuptools>=68`。SVLink Format 转换需要 `java`、`javac` 和第 6 节中的 JAR。签名和 replay 需要支持 Ed25519 的 OpenSSL 3。`doctor` 不检查这些可选工具。
 
 ### 方式 B：Docker
 
 先用 `docker version` 确认 Docker daemon 已启动，再从项目根目录执行：
 
 ```bash
-docker build -f env/docker/Dockerfile -t svevi-local:1.0.4 .
-export SVEVI_IMAGE=svevi-local:1.0.4
-SVEVI_GROUP=$(id -g)
-if [ "$(uname -s)" = Darwin ]; then SVEVI_GROUP=0; fi
+cd "$SVLINK_SOURCE"
+docker build -f env/docker/Dockerfile -t svlink-local:1.0.4 .
+export SVLINK_IMAGE=svlink-local:1.0.4
+SVLINK_GROUP=$(id -g)
+if [ "$(uname -s)" = Darwin ]; then SVLINK_GROUP=0; fi
 
-svevi() {
-  docker run --rm --user "$(id -u):$SVEVI_GROUP" \
-    -v "$SVEVI_WORK:/work" -w /work \
-    "$SVEVI_IMAGE" --repo /work/repo "$@"
+svlink() {
+  docker run --rm --pull never --user "$(id -u):$SVLINK_GROUP" \
+    -v "$SVLINK_WORK:/work" -w /work \
+    "$SVLINK_IMAGE" --repo /work/repo "$@"
 }
-cd "$SVEVI_WORK"
-svevi doctor
+cd "$SVLINK_WORK"
+svlink doctor
 ```
 
-该命令按照构建机器的架构，使用提供的 Debian Bookworm / Python 3.11 / OpenJDK 17 配置构建镜像。ARM64 机器可在本机构建，或使用自行配置的跨架构构建工具；本教程没有核实 Docker Hub 标签或多架构 manifest。构建上下文白名单排除了用户资源和输入文件。
+此命令用随包的 `env/docker/Dockerfile` 为本机构建 CLI 与资源管理器镜像，使用 Debian Bookworm、Python 3.11 和 OpenJDK 17。`svlink-local:1.0.4` 是本地镜像标签。构建上下文只包含程序所需文件。宿主机工作目录挂载到 `/work`，需要额外的 JAR 时按第 6 节复制。
 
 | 宿主机路径 | 容器路径 | 用途 |
 | --- | --- | --- |
-| `$SVEVI_WORK` | `/work` | 持久化工作目录 |
-| `$SVEVI_WORK/repo` | `/work/repo` | registry、资源包、管理页上传及任务 |
-| `$SVEVI_WORK/input` | `/work/input` | 原始输入 |
-| `$SVEVI_WORK/exports` | `/work/exports` | 导出文件 |
+| `$SVLINK_WORK` | `/work` | 持久化工作目录 |
+| `$SVLINK_WORK/repo` | `/work/repo` | registry、资源包、管理页上传及任务 |
+| `$SVLINK_WORK/input` | `/work/input` | 原始输入 |
+| `$SVLINK_WORK/exports` | `/work/exports` | 导出文件 |
 
 辅助函数始终传入 `--repo /work/repo`。`--rm` 删除容器，挂载的工作目录会保留。`--output` 等 CLI 参数使用容器内路径；后面的相对路径均从 `/work` 解析。组 ID 设置兼顾常见的 Docker Desktop/macOS 挂载，Linux 则使用当前 UID/GID。权限失败时应检查宿主目录所有权，而不是改用 root 完成全部分析。
 
@@ -82,11 +117,11 @@ svevi doctor
 
 `doctor` 应输出 JSON，包含 `repository`、`packages`、`sqlite: "ready"`、`excluded: ["FAM", "PED", "dbNSFP"]`。新仓库的 `packages` 为 0；已有仓库可能更多。它检查基本仓库初始化，不核验参考基因组的科学正确性、Java 可用性或部署性能。
 
-不使用辅助函数时，已安装 CLI 的默认仓库为 `~/.local/share/svevi`。可以在子命令前传入 `--repo`，或设置环境变量 `SVEVI_LOCAL_REPOSITORY`。命令及变量均区分大小写，请保持原样。
+不使用辅助函数时，已安装 CLI 的默认仓库为 `~/.local/share/svlink`。可以在子命令前传入 `--repo`，或设置环境变量 `SVLINK_LOCAL_REPOSITORY`。命令及变量均区分大小写，请保持原样。
 
 ## 3. 注释人工合成示例
 
-此时应位于 `$SVEVI_WORK`。示例资源**只覆盖 chr1**，声明 GRCh38，仅用于教学，并非真实增强子数据库。`redistribution: allowed` 只针对这里编造的记录，不代表真实资源获得了再分发许可。以下 `printf` 命令会生成真正以 Tab 分隔的文件。
+此时应位于 `$SVLINK_WORK`。示例资源**只覆盖 chr1**，声明 GRCh38，仅用于教学，并非真实增强子数据库。`redistribution: allowed` 只针对这里编造的记录，不代表真实资源获得了再分发许可。以下 `printf` 命令会生成真正以 Tab 分隔的文件。
 
 ```bash
 printf '%s\n' \
@@ -118,11 +153,11 @@ cat > schemas/enhancers.json <<'JSON'
 }
 JSON
 
-svevi import input/enhancers.bed --schema schemas/enhancers.json
+svlink import input/enhancers.bed --schema schemas/enhancers.json
 REFERENCE=local:tutorial-enhancers:1
-svevi list
-svevi verify "$REFERENCE"
-svevi annotate input/examples.vcf \
+svlink list
+svlink verify "$REFERENCE"
+svlink annotate input/examples.vcf \
   --output repo/tasks/demo --resources "$REFERENCE" \
   --assembly GRCh38 --owner tutorial-demo
 ```
@@ -141,7 +176,7 @@ svevi annotate input/examples.vcf \
 任务应包含：
 
 ```text
-svevi-tutorial/
+svlink-tutorial/
   input/                         # 原始输入文件
   schemas/                       # 资源声明
   repo/
@@ -162,10 +197,10 @@ svevi-tutorial/
 
 ### 先查看生成的摘要
 
-用浏览器“打开文件”功能打开 `$SVEVI_WORK/repo/tasks/demo/export/index.html`。macOS 也可以运行：
+用浏览器“打开文件”功能打开 `$SVLINK_WORK/repo/tasks/demo/export/index.html`。macOS 也可以运行：
 
 ```bash
-open "$SVEVI_WORK/repo/tasks/demo/export/index.html"
+open "$SVLINK_WORK/repo/tasks/demo/export/index.html"
 ```
 
 本地引擎生成的报告始终标记 `offlineScope: summary_only`、`offlineExplorerAvailable: false`，这个小示例也一样。摘要和紧凑输入索引可以离线查看，完整共享参考属性则依赖 registry 解析。单独复制 `index.html` 不能得到完整报告，应保留旁边的资源文件及整个任务目录。
@@ -175,9 +210,9 @@ open "$SVEVI_WORK/repo/tasks/demo/export/index.html"
 对本教程合成资源，在同一终端/工作目录执行：
 
 ```bash
-svevi export-table repo/tasks/demo --output exports/summary.tsv.gz --scope summary
-svevi export-table repo/tasks/demo --output exports/evidence.tsv.gz --scope evidence
-svevi export-portable repo/tasks/demo --output exports/demo-report.zip
+svlink export-table repo/tasks/demo --output exports/summary.tsv.gz --scope summary
+svlink export-table repo/tasks/demo --output exports/evidence.tsv.gz --scope evidence
+svlink export-portable repo/tasks/demo --output exports/demo-report.zip
 ```
 
 表格为 gzip 压缩 TSV，配套 `.manifest.json` 记录范围、行数和校验和。示例摘要表应有两条数据行，证据表也有两条，重叠长度分别为 1001、1200。证据导出包含候选关系及 `retained` 字段，因此真实过滤任务的表中可能包含被拒绝的候选。
@@ -191,16 +226,16 @@ svevi export-portable repo/tasks/demo --output exports/demo-report.zip
 对允许 `detail` 范围的资源，Conda 可运行内置报告模块进行在线报告交互：
 
 ```bash
-conda run --no-capture-output -n svevi-local \
-  python -m svevi_report_export.serve_report \
-  --report "$SVEVI_WORK/repo/tasks/demo/export" \
-  --database "$SVEVI_WORK/repo/tasks/demo/results.sqlite" \
-  --repository "$SVEVI_WORK/repo" --port 8895
+conda run --no-capture-output -n svlink-local \
+  python -m svlink_report_export.serve_report \
+  --report "$SVLINK_WORK/repo/tasks/demo/export" \
+  --database "$SVLINK_WORK/repo/tasks/demo/results.sqlite" \
+  --repository "$SVLINK_WORK/repo" --port 8895
 ```
 
 打开终端实际打印的 `[REPORT] http://127.0.0.1:PORT/` 地址。8895 被占用时可能自动选择其他空闲端口。保持该进程运行，结束后按 Ctrl+C 停止。
 
-该服务当前不会把所有 `sharedRef` 解析成完整 registry 属性：记录处理器读取任务内详情，而本地引擎把完整详情存放在共享资源包。因此不要把它视为本流程的完整参考详情浏览器。需要许可允许的完整离线详情时，使用上面的便携 ZIP。本地核查资源可先执行 `svevi query "$REFERENCE" chr1 1000 2000` 列出紧凑匹配记录，再复制某条记录的精确 `recordKey`，通过 `svevi detail "$REFERENCE" RECORD_KEY` 读取已保存属性；其中 `RECORD_KEY` 必须替换为实际键值。
+该服务当前不会把所有 `sharedRef` 解析成完整 registry 属性：记录处理器读取任务内详情，而本地引擎把完整详情存放在共享资源包。因此不要把它视为本流程的完整参考详情浏览器。需要许可允许的完整离线详情时，使用上面的便携 ZIP。本地核查资源可先执行 `svlink query "$REFERENCE" chr1 1000 2000` 列出紧凑匹配记录，再复制某条记录的精确 `recordKey`，通过 `svlink detail "$REFERENCE" RECORD_KEY` 读取已保存属性；其中 `RECORD_KEY` 必须替换为实际键值。
 
 报告服务只监听运行环境内部的 loopback，没有修改监听地址的参数；普通 Docker `-p` 映射无法访问，因此本教程的 Docker 报告查看采用便携 ZIP。下面的资源管理页是另一个服务，支持普通端口映射。
 
@@ -211,16 +246,16 @@ conda run --no-capture-output -n svevi-local \
 Conda：
 
 ```bash
-conda run --no-capture-output -n svevi-local svevi-web-local \
-  --repo "$SVEVI_WORK/repo" --host 127.0.0.1 --port 8765
+conda run --no-capture-output -n svlink-local svlink-web-local \
+  --repo "$SVLINK_WORK/repo" --host 127.0.0.1 --port 8765
 ```
 
 Docker：
 
 ```bash
-docker run --rm --user "$(id -u):$SVEVI_GROUP" \
-  -p 127.0.0.1:8765:8765 -v "$SVEVI_WORK:/work" \
-  --entrypoint svevi-web-local "$SVEVI_IMAGE" \
+docker run --rm --pull never --user "$(id -u):$SVLINK_GROUP" \
+  -p 127.0.0.1:8765:8765 -v "$SVLINK_WORK:/work" \
+  --entrypoint svlink-web-local "$SVLINK_IMAGE" \
   --repo /work/repo --host 0.0.0.0 --port 8765
 ```
 
@@ -248,7 +283,7 @@ docker run --rm --user "$(id -u):$SVEVI_GROUP" \
 | TSV | `format: tsv`，首行列名唯一，`columns` 可使用列名或从 0 开始的索引；声明坐标体系，可用 `fields` 指定 `string`、`integer`、`decimal`、`boolean` |
 | GTF | `model: gene_feature`、`format: gtf`、`coordinateSystem: 1-based-inclusive`，基因/转录本/子特征层级、ID、链方向及区间包含关系一致 |
 | 已知 SV VCF | `model: sv_event`、`format: vcf`、`coordinateSystem: 1-based-inclusive`，八列 sites-only，SV 类型必须受支持 |
-| ECC | 兼容的外部 ECC JAR、JDK 和明确的模型/schema，使用 `import-ecc`，而非普通 `import` |
+| SVLink Format | 随包的 `ecc-alpha-5.1.jar`、JDK 和匹配的模型/schema，使用 `import-ecc` |
 
 GTF 可从示例 schema 修改 `id`、`coordinate`、`label`、`model`、`format`、`coordinateSystem`、`contigs`、`aliases`、`license`，并删除 BED 专属 `columns`。文件须保留父级 gene/transcript 记录，不能仅含 exon。已知 SV VCF 的 chr1-only schema 模板如下：
 
@@ -267,24 +302,26 @@ GTF 可从示例 schema 修改 `id`、`coordinate`、`label`、`model`、`format
 }
 ```
 
-保存为 `schemas/known-sv.json`，把兼容的 sites-only 来源文件放在 `input/known-sv.vcf.gz`，然后运行 `svevi import input/known-sv.vcf.gz --schema schemas/known-sv.json`。准备好 GTF schema 后，可运行 `svevi import input/genes.gtf.gz --schema schemas/genes.json`。这些文件需由用户提供，不是内置示例。
+保存为 `schemas/known-sv.json`，把兼容的 sites-only 来源文件放在 `input/known-sv.vcf.gz`，然后运行 `svlink import input/known-sv.vcf.gz --schema schemas/known-sv.json`。准备好 GTF schema 后，可运行 `svlink import input/genes.gtf.gz --schema schemas/genes.json`。这些文件需由用户提供，不是内置示例。
 
-ECC 来源文件、兼容 JAR 及 schema 也应放在工作目录下，例如：
+导入兼容的 SVLink Format 文件时，先把自己的文件和 schema 分别放到工作目录下的 `input/resource.ecc` 和 `schemas/resource.json`。将随包的基础 JAR 复制到工作目录，确保 Conda 和 Docker 均能读取。`import-ecc` 和 `--ecc-jar` 是 CLI 的实际参数名。
 
 ```bash
-svevi import-ecc input/resource.ecc --schema schemas/resource.json --ecc-jar input/ecc.jar
+cd "$SVLINK_WORK"
+cp "$SVLINK_SOURCE/backend/libs/ecc-alpha-5.1.jar" input/ecc-alpha-5.1.jar
+svlink import-ecc input/resource.ecc --schema schemas/resource.json --ecc-jar input/ecc-alpha-5.1.jar
 ```
 
 真实分析应使用完整、权威的 contig 字典。所有选中资源必须使用完全相同的 contig 字典摘要及匹配的 assembly。`aliases` 将 `1` 映射到 `chr1` 只是命名转换，不是 liftover；输入染色体通过第一个资源的别名规则规范化。`unknownContigPolicy: exclude` 可以在导入**资源**时跳过未知 contig，不能作为跳过注释输入未知染色体的受支持方案。优先使用严格校验，显式协调输入与参考字典。
 
-版本坐标采用 `namespace:name:version`。内容改变后复用原坐标会被拒绝，应升级版本再导入。导入不会自动激活；`svevi verify "$REFERENCE"` 校验文件完整性，`svevi activate "$REFERENCE"` 选择管理页使用的资源版本。既有任务继续固定到原始摘要。
+版本坐标采用 `namespace:name:version`。内容改变后复用原坐标会被拒绝，应升级版本再导入。导入不会自动激活；`svlink verify "$REFERENCE"` 校验文件完整性，`svlink activate "$REFERENCE"` 选择管理页使用的资源版本。既有任务继续固定到原始摘要。
 
 ## 7. 匹配语义和可复现性
 
 准备并导入第 6 节文件后，真实已知 SV 分析的命令示例为：
 
 ```bash
-svevi annotate input/study.vcf.gz \
+svlink annotate input/study.vcf.gz \
   --output repo/tasks/study-v1 --resources local:study-known-sv:1 \
   --assembly GRCh38 --owner study-v1 --plan auto \
   --filters-json '{"require_type_match":true,"min_reciprocal_overlap":0.5}'
@@ -307,10 +344,10 @@ svevi annotate input/study.vcf.gz \
 需要支持 Ed25519 的 OpenSSL 3 可执行程序，并且资源允许 `replay`、`locus` 范围。下面是在同一仓库内恢复的可选示例：
 
 ```bash
-svevi keygen --private exports/replay-private.pem --public exports/replay-public.pem
-svevi export-replay repo/tasks/demo --output exports/demo-replay.zip \
+svlink keygen --private exports/replay-private.pem --public exports/replay-public.pem
+svlink export-replay repo/tasks/demo --output exports/demo-replay.zip \
   --private-key exports/replay-private.pem --key-id tutorial-key
-svevi import-replay exports/demo-replay.zip --output repo/tasks/restored-demo \
+svlink import-replay exports/demo-replay.zip --output repo/tasks/restored-demo \
   --public-key exports/replay-public.pem --key-id tutorial-key --owner restored-demo
 ```
 
@@ -320,25 +357,21 @@ svevi import-replay exports/demo-replay.zip --output repo/tasks/restored-demo \
 
 | 现象 | 下一步 |
 | --- | --- |
-| `svevi: command not found` | 在当前终端重新定义第 2 节辅助函数；它不是安装命令。若缺失的是已安装可执行程序，从源码根目录重新安装。 |
+| `svlink: command not found` | 在当前终端重新定义第 2 节辅助函数；它不是安装命令。若缺失的是已安装可执行程序，从源码根目录重新安装。 |
 | 找不到 Conda / Docker daemon 不可用 | 先安装或配置前置工具，再检查 `conda --version` / `docker version`。 |
-| 仓库为空或位置不对 | 检查 `svevi doctor`、`svevi list`，导入/注释/导出使用同一显式仓库及 Docker 挂载。 |
+| 仓库为空或位置不对 | 检查 `svlink doctor`、`svlink list`，导入/注释/导出使用同一显式仓库及 Docker 挂载。 |
 | 八列/sites-only 错误 | 验证派生 VCF 只含八个固定字段，且没有 FORMAT/样本/家系声明，再用新任务路径重试。 |
 | Multi-ALT/BND/不支持的类型 | 使用经过验证、适合该事件模型的流程，不要直接删去 ALT 或 breakend 表达来强行通过。 |
-| 未知 contig / 超出范围 / 字典不一致 | 核对 assembly、权威长度和别名，重新构建兼容版本，经 `svevi list` 确认后重试。 |
+| 未知 contig / 超出范围 / 字典不一致 | 核对 assembly、权威长度和别名，重新构建兼容版本，经 `svlink list` 确认后重试。 |
 | `Existing result cannot be overwritten` | 保留旧任务，改用新 `--output repo/tasks/demo-2` 和新 `--owner tutorial-demo-2`。 |
-| `Immutable coordinate already points to different content` | 升级 schema 中的版本坐标后重新导入，对所选版本执行 `svevi verify`。 |
+| `Immutable coordinate already points to different content` | 升级 schema 中的版本坐标后重新导入，对所选版本执行 `svlink verify`。 |
 | Resource license forbids export/detail | 检查已安装包策略，继续许可允许的本地查看，或取得适当许可后构建正确版本。 |
 | 管理页 403/token 错误 | 使用 `127.0.0.1` 重新打开本次启动的新完整 URL；本教程示例的映射端口与容器端口均保持 8765。 |
 | 零命中 | 确认 `SUCCEEDED_ZERO_HITS`、assembly、坐标体系及过滤条件；执行成功且零命中不是临床结论。 |
-| Docker 权限错误 | 检查 `$SVEVI_WORK/repo` 可写性、UID/GID 映射和 Docker Desktop 文件共享，再运行 `svevi doctor`。 |
-| 缺少 `java`/`javac` 或 ECC 转换失败 | 检查实际运行环境及兼容 JAR；`doctor` 不核验 ECC 工具链兼容性。 |
+| Docker 权限错误 | 检查 `$SVLINK_WORK/repo` 可写性、UID/GID 映射和 Docker Desktop 文件共享，再运行 `svlink doctor`。 |
+| 缺少 `java`/`javac` 或 SVLink Format 转换失败 | 检查实际运行环境及兼容 JAR；`doctor` 不核验工具链兼容性。 |
 | 便携导出超过上限 | 使用压缩表格或经过验证的更小任务；当前 CLI 的 `export-portable` 没有筛选参数。 |
 
 Ctrl+C 或 CLI 失败后，先检查错误并保留诊断文件。残留 `analysis.lock` 不代表结果完成；修正原因后使用新任务路径重试。失败导出也可能留下不完整文件，应使用新导出名，并在使用表格前核对配套 manifest。
 
-清理前应备份完整任务及其固定的 registry 包。仅删除任务目录不会释放 pin。只有明确退役该任务时，才能用记录中的 `taskId` 执行 `svevi release OWNER`，仍用于 replay/详情的任务不可释放。资源只有在不活跃且没有任何任务 pin 时才能删除：对明确引用使用 `deactivate`，再使用 `remove`，不要手动删除包目录。`input/` 中的原始文件与 registry 包分开保存。
-
-## 文档审阅范围
-
-本页是上一版部署指南的一次修订，依据随项目提供的配置和源码核对。本轮未执行安装、Docker 拉取/构建、网络或运行实测；示例预期结果均为推导值。AI 模拟角色审阅与独立教授角色验收记录仅保存在原项目档案中，不是真人可用性研究或科学认证。
+清理前应备份完整任务及其固定的 registry 包。仅删除任务目录不会释放 pin。只有明确退役该任务时，才能用记录中的 `taskId` 执行 `svlink release OWNER`，仍用于 replay/详情的任务不可释放。资源只有在不活跃且没有任何任务 pin 时才能删除：对明确引用使用 `deactivate`，再使用 `remove`，不要手动删除包目录。`input/` 中的原始文件与 registry 包分开保存。

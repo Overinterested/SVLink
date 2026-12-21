@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
-const site = (process.env.SITE_URL || 'http://127.0.0.1:8084/svevi').replace(/\/$/, '');
+const site = (process.env.SITE_URL || 'http://127.0.0.1:8084/svlink').replace(/\/$/, '');
 const output = path.resolve(process.env.HELP_QA_OUT || 'data/qa/local-deployment-20261105/help');
 const source = path.resolve(__dirname, '../..');
 fs.mkdirSync(output, { recursive: true });
@@ -23,7 +23,7 @@ fs.mkdirSync(output, { recursive: true });
       assert.ok((await redirect.text()).includes('<html'));
     } else {
       assert.equal(redirect.status(), 301);
-      assert.equal(redirect.headers().location, '/svevi/');
+      assert.equal(redirect.headers().location, '/svlink/');
     }
     await page.goto(site + '/help#help-deployment');
     await page.locator('.help-deployment-document h4').waitFor();
@@ -32,7 +32,7 @@ fs.mkdirSync(output, { recursive: true });
     for (let index = 0; index < 4; index++) {
       const link = links.nth(index);
       const filename = await link.getAttribute('download');
-      const match = /^SVEvi-local-deployment-(conda|docker)\.(en|zh-CN)\.md$/.exec(filename);
+      const match = /^SVLink-local-deployment-(conda|docker)\.(en|zh-CN)\.md$/.exec(filename);
       assert.ok(match, filename);
       const expected = path.join(source, 'env', `local_site${match[1] === 'docker' ? '.docker' : ''}.${match[2]}.md`);
       const pending = page.waitForEvent('download');
@@ -69,7 +69,7 @@ fs.mkdirSync(output, { recursive: true });
     await page.goto(site + '/help#help-deployment');
     await page.locator('.help-deployment-document h4').waitFor();
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await page.locator('.svevi-help').count(), 1);
+    assert.equal(await page.locator('.svlink-help').count(), 1);
     await page.screenshot({ path: path.join(output, 'help-desktop.png'), fullPage: true });
     evidence.checks.push('Both methods and languages render at desktop/mobile widths, without assembly restriction or page overflow');
     assert.deepEqual(evidence.errors, []);

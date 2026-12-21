@@ -9,12 +9,12 @@ import unittest
 import urllib.request
 import urllib.error
 from pathlib import Path
-from svevi_local.common import atomic_json
-from svevi_local.registry import Registry
-from svevi_local.signing import keygen,sign,verify
-from svevi_local.catalog import publish,sync,install
-from svevi_local.download import download
-from svevi_local.server import Manager,LocalServer
+from svlink_local.common import atomic_json
+from svlink_local.registry import Registry
+from svlink_local.signing import keygen,sign,verify
+from svlink_local.catalog import publish,sync,install
+from svlink_local.download import download
+from svlink_local.server import Manager,LocalServer
 from test_registry import schema
 
 class CatalogTests(unittest.TestCase):
@@ -58,13 +58,13 @@ class CatalogTests(unittest.TestCase):
         self.assertRaises(urllib.error.HTTPError,request,{'Authorization':'Bearer '+manager.token,'Origin':'https://evil.example'})
         self.assertRaises(urllib.error.HTTPError,request,{'Authorization':'Bearer '+manager.token,'Host':'evil.example'})
         with request({'Authorization':'Bearer '+manager.token}) as response:self.assertEqual([],json.load(response))
-        with urllib.request.urlopen(server.origin+'/') as response:self.assertIn('SVEVI Resource Manager',response.read().decode())
+        with urllib.request.urlopen(server.origin+'/') as response:self.assertIn('SVLINK Resource Manager',response.read().decode())
     finally:server.shutdown();server.server_close();manager.close()
  def test_job_submission_failure_releases_slot(self):
     from unittest.mock import patch
     manager=Manager(self.reg)
     try:
-        with patch('svevi_local.server.atomic_json',side_effect=OSError('disk full')):
+        with patch('svlink_local.server.atomic_json',side_effect=OSError('disk full')):
             for _ in range(20):self.assertRaises(OSError,manager.submit,'verify',{'reference':'missing'})
         acquired=0
         while manager.slots.acquire(blocking=False):acquired+=1

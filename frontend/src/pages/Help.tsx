@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { Alert, Collapse, Image, Input, Table, Typography } from 'antd';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeftOutlined, ArrowRightOutlined, SearchOutlined } from '@ant-design/icons';
-import { DEFAULT_SVEVI_CONFIG, getSystemConfig, type SveviPublicConfig } from '../services/systemConfigService';
+import { DEFAULT_SVLINK_CONFIG, getSystemConfig, type SvlinkPublicConfig } from '../services/systemConfigService';
 import LocalDeployment from './LocalDeployment';
+import BenchmarkDownloads from '../components/BenchmarkDownloads';
 import HelpResources from '../components/HelpResources';
 import WilliamsBeurenExample from '../components/WilliamsBeurenExample';
 import { formatLimitBytes, formatLimitCount, formatLimitLength } from '../utils/limitFormatting';
@@ -12,8 +13,8 @@ import './Help.css';
 const { Title, Paragraph } = Typography;
 const media = `${import.meta.env.BASE_URL}help/`;
 const groups = [
-  { title: 'About SVEvi', topics: [['overview', 'Introduction'], ['architecture', 'Architecture'], ['resources', 'Resources & assemblies'], ['licenses', 'Licenses'], ['privacy', 'Data & access'], ['limits', 'Limits & retention']] },
-  { title: 'Tutorial', topics: [['examples', 'Worked examples'], ['start', 'Start an analysis'], ['input', 'Prepare input'], ['evidence', 'Read the evidence'], ['overlap', 'Understand overlap'], ['exports', 'Export results'], ['deployment', 'Local deployment'], ['troubleshooting', 'Troubleshooting'], ['glossary', 'Glossary']] },
+  { title: 'About SVLink', topics: [['overview', 'Introduction'], ['architecture', 'Architecture'], ['resources', 'Resources & assemblies'], ['licenses', 'Licenses'], ['privacy', 'Data & access'], ['limits', 'Limits & retention']] },
+  { title: 'Tutorial', topics: [['examples', 'Worked examples'], ['benchmarks', 'HG002 benchmarks'], ['start', 'Start an analysis'], ['input', 'Prepare input'], ['evidence', 'Read the evidence'], ['overlap', 'Understand overlap'], ['exports', 'Export results'], ['deployment', 'Local deployment'], ['troubleshooting', 'Troubleshooting'], ['glossary', 'Glossary']] },
 ];
 const topics = groups.flatMap(group => group.topics);
 const glossary = [
@@ -24,12 +25,12 @@ const glossary = [
   ['FILTER / QUAL', 'Caller filter labels / quality value. PASS differs from an unassessed dot. Quality scores are not comparable across all callers.'],
   ['Reference record', 'An entry in a selected annotation resource. Several entries can match one input SV.'],
   ['Retained match', 'An association meeting the task’s matching rules; not a clinical classification.'],
-  ['SVEvi Format / SQLite', 'Compressed, indexed reference-resource storage / the task index used for queries and exports. Neither is needed to read a TSV.'],
+  ['SVLink Format / SQLite', 'Compressed, indexed reference-resource storage / the task index used for queries and exports. Neither is needed to read a TSV.'],
   ['SHA-256', 'A file identity checksum; it does not establish biological accuracy.'],
 ];
 
 export default function Help() {
-  const [limits, setLimits] = useState<SveviPublicConfig>(DEFAULT_SVEVI_CONFIG);
+  const [limits, setLimits] = useState<SvlinkPublicConfig>(DEFAULT_SVLINK_CONFIG);
   const [query, setQuery] = useState('');
   const { hash } = useLocation();
   const activeId = topics.some(([id]) => hash === `#help-${id}`) ? hash.slice(6) : 'overview';
@@ -39,17 +40,17 @@ export default function Help() {
   useEffect(() => { void getSystemConfig().then(setLimits); }, []);
   const sections = [
     { id: 'overview', content: <>
-      <Paragraph>SVEvi brings structural variant annotation and visual inspection into one workflow. Compare your SV coordinates with reference SVs, genes, regulatory intervals and genomic context, then inspect the evidence behind each match.</Paragraph>
-      <figure className="help-diagram"><Image src={`${media}svevi-graphical-abstract.png`} alt="SVEvi workflow connecting versioned reference resources, indexed SV annotation, evidence browsing and export" style={{ aspectRatio: '2488 / 1234' }} loading="lazy" preview /><figcaption>Resource examples are illustrative and installation-dependent. Current web input is GRCh37/GRCh38; GWAS analysis is not available in this workflow.</figcaption></figure>
+      <Paragraph>SVLink brings structural variant annotation and visual inspection into one workflow. Compare your SV coordinates with reference SVs, genes, regulatory intervals and genomic context, then inspect the evidence behind each match.</Paragraph>
+      <figure className="help-diagram"><Image src={`${media}svlink-graphical-abstract.png`} alt="SVLink workflow connecting versioned reference resources, indexed SV annotation, evidence browsing and export" style={{ aspectRatio: '2488 / 1234' }} loading="lazy" preview /><figcaption>Resource examples are illustrative and installation-dependent. Current web input is GRCh37/GRCh38; GWAS analysis is not available in this workflow.</figcaption></figure>
       <Title level={4}>From a match to its evidence</Title>
       <ul><li><b>Inspect individual reference records.</b> Open a real record ID to see source attributes and compare its interval with your SV in Genome locus, including overlap length.</li><li><b>Keep results at the right level.</b> Distinguish input SVs, reference records and annotation hits, with assembly, resource version and matching rules available for interpretation.</li><li><b>Export the evidence you need.</b> Select resource attributes as separate TSV.gz columns, or download every matched record for one SV and resource. Filtered HTML packages support portable review within export budgets.</li><li><b>Choose where analysis runs.</b> Use an installed website or run a private local instance with your own data and validated resource versions. Local installation keeps input and result files on your computer.</li></ul>
       <Title level={4}>Scope of the analysis</Title>
-      <Paragraph>SVEvi reports reference evidence. Coordinate overlap alone does not establish allele identity, functional damage or pathogenicity. Genotype, carrier, family, de novo and GWAS analyses are outside this annotation workflow.</Paragraph>
+      <Paragraph>SVLink reports reference evidence. Coordinate overlap alone does not establish allele identity, functional damage or pathogenicity. Genotype, carrier, family, de novo and GWAS analyses are outside this annotation workflow.</Paragraph>
       <Paragraph>Start with the <Link to="#help-start">analysis tutorial</Link>, or follow <Link to="#help-deployment">local deployment</Link> to run the full website on your own workstation.</Paragraph>
     </> },
     { id: 'architecture', content: <>
       <Paragraph>The browser submits tasks and retrieves evidence through the web API. Annotation queries versioned reference resources, while task indexes and report files support browsing, visualization and export.</Paragraph>
-      <figure className="help-diagram help-diagram-architecture"><Image src={`${media}svevi-architecture.png`} alt="SVEvi server architecture linking the React interface, REST API, annotation and report preparation, and resource and result storage" style={{ aspectRatio: '1526 / 1314' }} loading="lazy" preview /><figcaption>Server architecture from task submission to indexed results and report files. Database and proxy choices depend on the installation.</figcaption></figure>
+      <figure className="help-diagram help-diagram-architecture"><Image src={`${media}svlink-architecture.png`} alt="SVLink server architecture linking the React interface, REST API, annotation and report preparation, and resource and result storage" style={{ aspectRatio: '1526 / 1314' }} loading="lazy" preview /><figcaption>Server architecture from task submission to indexed results and report files. Database and proxy choices depend on the installation.</figcaption></figure>
       <Paragraph>For workstation setup and local storage requirements, follow <Link to="#help-deployment">local deployment</Link>.</Paragraph>
     </> },
     { id: 'resources', content: <>
@@ -60,29 +61,31 @@ export default function Help() {
       <Title level={4}>Notes on data use</Title>
       <ul>
         <li>gnomAD releases its primary data under CC0 1.0. Some fields come from other sources and carry separate terms. <a href="https://raw.githubusercontent.com/broadinstitute/gnomad-browser/main/browser/about/policies/terms.md">gnomAD terms</a></li>
-        <li>The curated GWAS Catalog associations in SVEvi are available under the EMBL-EBI terms of use. <a href="https://www.ebi.ac.uk/gwas/docs/faq/">GWAS Catalog terms</a></li>
+        <li>The curated GWAS Catalog associations in SVLink are available under the EMBL-EBI terms of use. <a href="https://www.ebi.ac.uk/gwas/docs/faq/">GWAS Catalog terms</a></li>
         <li>The gene evidence filter uses Open Targets Platform 26.09 (CC0 1.0). The platform lists terms for the contributing sources on its licence page. <a href="https://platform-docs.opentargets.org/licence">Open Targets licence</a></li>
       </ul>
       <Paragraph>For gene and transcript lookups, also select a gene model resource. Conservation scores cover only bases present in the source track.</Paragraph>
-      <Paragraph>Local reference data use compressed, indexed resources in SVEvi Format. Shared gene models and on-demand detail loading support repeated inspection without embedding every reference attribute in the initial page. Performance still depends on input size, selected resources and local hardware.</Paragraph>
+      <Paragraph>Local reference data use compressed, indexed resources in SVLink Format. Shared gene models and on-demand detail loading support repeated inspection without embedding every reference attribute in the initial page. Performance still depends on input size, selected resources and local hardware.</Paragraph>
     </> },
     { id: 'licenses', content: <>
       <Title level={4}>Website access</Title>
-      <Paragraph>SVEvi may be used free of charge for non-commercial research and education without registration. Third-party data and bundled tools remain subject to their own terms.</Paragraph>
+      <Paragraph>SVLink may be used free of charge for non-commercial research and education without registration. Third-party data and bundled tools remain subject to their own terms.</Paragraph>
       <Title level={4}>Source code, documentation and tools</Title>
-      <Paragraph>SVEvi source code and documentation are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, except where a file states otherwise.</Paragraph>
+      <Paragraph><a href="https://github.com/Overinterested/SVLink">SVLink source code and documentation</a> are licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, except where a file states otherwise.</Paragraph>
       <Paragraph>The website uses <a href="https://github.com/facebook/react/blob/main/LICENSE">React</a> and <a href="https://github.com/ant-design/ant-design/blob/master/LICENSE">Ant Design</a> (MIT), <a href="https://github.com/spring-projects/spring-boot/blob/main/LICENSE.txt">Spring Boot</a> (Apache 2.0), <a href="https://docs.python.org/3/license.html">Python</a> (PSF license), and <a href="https://www.sqlite.org/copyright.html">SQLite</a> (public domain). License terms for the bundled SDFA 5.0 and reference-reader binaries are pending confirmation.</Paragraph>
       <Title level={4}>Annotation data</Title>
       <Paragraph>See <Link to="#help-resources">Resources &amp; assemblies</Link> for each resource’s version, data-use terms and permitted downloads.</Paragraph>
     </> },
+    { id: 'benchmarks', content: <BenchmarkDownloads /> },
     { id: 'examples', content: <>
+      <Paragraph>To reproduce the performance experiments, download the <Link to="#help-benchmarks">HG002 benchmark inputs</Link>.</Paragraph>
       <WilliamsBeurenExample />
       <Title level={4} style={{ marginTop: 24 }}>Population SV example</Title>
       <Paragraph><a href={`${import.meta.env.BASE_URL}examples/cn405-2000/index.html`}>Open the saved interactive report</a> for 2,000 GRCh38 SVs annotated against a snapshot of 19 resources.</Paragraph>
     </> },
     { id: 'start', content: <>
       <Paragraph>Inspect structural variant coordinates against installed reference resources, review individual matches and download evidence. An overlap does not establish allele identity, functional damage or pathogenicity.</Paragraph>
-      <ol><li><a href={`${import.meta.env.BASE_URL}examples/cn405-2000/index.html`}>View the saved example results</a>: 2,000 SVs randomly sampled once from CN405 (GRCh38; no genotypes or sample columns), annotated against a fixed snapshot of 19 resources. The saved report is independent of ordinary task expiration. Eight ambiguous cross-resource gene symbols have no portable locus model; their annotation records remain available. To run the same input again with currently available resources, <Link to="/submit/annotate">open Annotation</Link> and choose <b>Run GRCh38 example</b>. <a href={`${media}annotation-example.vcf`} download>Download the same example VCF</a>. For your own analysis, upload one VCF or BED.</li>
+      <ol><li><a href={`${import.meta.env.BASE_URL}examples/cn405-2000/index.html`}>View the saved example results</a>: 2,000 SVs randomly sampled once from CN405 (GRCh38; no genotypes or sample columns), annotated against a fixed snapshot of 19 resources. The saved report is independent of ordinary task expiration. Some genes lack a transcript model in the saved report. Their annotation records remain available. To run the same input again with currently available resources, <Link to="/submit/annotate">open Annotation</Link> and choose <b>Run GRCh38 example</b>. <a href={`${media}annotation-example.vcf`} download>Download the same example VCF</a>. For your own analysis, upload one VCF or BED.</li>
         <li>For your own file, select the assembly used to create it and choose matching resources. Changing this selection does not convert coordinates. If you chose the built-in example, skip these settings and wait for its preset task.</li>
         <li>Adjust known-SV matching rules if needed and submit. Save the Task ID or bookmark the monitor. Queued means waiting for capacity; Running means processing.</li>
         <li>Open the completed results and check <b>Input Summary</b> before interpreting charts. Filtering can reduce the analysis count.</li>
@@ -136,7 +139,7 @@ export default function Help() {
   ];
   const previous = topics[activeIndex - 1];
   const next = topics[activeIndex + 1];
-  return <div className="sdfa-page svevi-help"><header className="help-heading"><div><div className="sdfa-eyebrow">HELP & TUTORIALS</div><Title level={2}>SVEvi user guide</Title><Paragraph>From an SV file to traceable reference evidence.</Paragraph></div><Link to="/submit/annotate">Start annotation <ArrowRightOutlined /></Link></header>
+  return <div className="sdfa-page svlink-help"><header className="help-heading"><div><div className="sdfa-eyebrow">HELP & TUTORIALS</div><Title level={2}>SVLink user guide</Title><Paragraph>From an SV file to traceable reference evidence.</Paragraph></div><Link to="/submit/annotate">Start annotation <ArrowRightOutlined /></Link></header>
     <div className="help-layout"><nav className="help-nav" aria-label="Help sections">{groups.map(group => <details key={group.title} open className="help-nav-group"><summary>{group.title}</summary><ul>{group.topics.map(([id, title]) => <li key={id}><Link to={`#help-${id}`} aria-current={activeId === id ? 'page' : undefined}>{title}</Link></li>)}</ul></details>)}</nav>
       <article className="help-content"><div className="help-breadcrumb">{activeGroup.title}<span aria-hidden="true">/</span>{topics[activeIndex][1]}</div><section id={`help-${activeId}`} key={activeId} aria-labelledby={`help-title-${activeId}`}><Title level={3} id={`help-title-${activeId}`}>{topics[activeIndex][1]}</Title>{sections.find(section => section.id === activeId)?.content}</section><nav className="help-pagination" aria-label="Previous and next topic"><div>{previous && <Link to={`#help-${previous[0]}`}><ArrowLeftOutlined /><span><small>Previous</small>{previous[1]}</span></Link>}</div><div>{next && <Link to={`#help-${next[0]}`}><span><small>Next</small>{next[1]}</span><ArrowRightOutlined /></Link>}</div></nav></article>
     </div></div>;

@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @Getter
 @Setter
-@ConfigurationProperties(prefix = "svevi.feedback")
+@ConfigurationProperties(prefix = "svlink.feedback")
 public class FeedbackProperties {
     private boolean enabled = false;
     private String directory = "./data/feedback";

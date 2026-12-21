@@ -88,7 +88,7 @@ def reference_session(repository=None):
     import sys
     local=Path(__file__).resolve().parents[1]/'local'
     if str(local) not in sys.path:sys.path.insert(0,str(local))
-    from svevi_local.registry import Registry
+    from svlink_local.registry import Registry
     return Registry(repository).detail_session()
 
 

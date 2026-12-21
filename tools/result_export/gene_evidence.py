@@ -112,10 +112,10 @@ def write_index(output, index, snapshot=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = json.dumps({kind: sorted(keys) for kind, keys in sorted(index.items())},
                          separators=(',', ':')).replace('</', '<\\/')
-    script = 'window.__SVEVI_GENE_EVIDENCE__=' + payload + ';\n'
+    script = 'window.__SVLINK_GENE_EVIDENCE__=' + payload + ';\n'
     if OPEN_TARGETS in index and snapshot:
         metadata = json.dumps(snapshot, separators=(',', ':')).replace('</', '<\\/')
-        script += 'window.__SVEVI_OPEN_TARGETS_SNAPSHOT__=' + metadata + ';\n'
+        script += 'window.__SVLINK_OPEN_TARGETS_SNAPSHOT__=' + metadata + ';\n'
     path.write_text(script, encoding='utf-8')
 
 
@@ -126,7 +126,7 @@ def index_saved_report(output):
     details = {}
     indexed_sources = set()
     entity_path = output / 'assets' / 'entities-data.js'
-    prefix = 'window.__SVEVI_ENTITIES__='
+    prefix = 'window.__SVLINK_ENTITIES__='
     entity_text = entity_path.read_text(encoding='utf-8').strip()
     if not entity_text.startswith(prefix):
         raise ValueError('Invalid saved gene entity asset')
@@ -144,7 +144,7 @@ def index_saved_report(output):
         for path in (output / 'assets/annotation-details' / resource['id']).glob('*.js'):
             with path.open(encoding='utf-8') as stream:
                 for line in stream:
-                    if not line.startswith('window.__SVEVI_ANNOTATION_DETAILS__['):
+                    if not line.startswith('window.__SVLINK_ANNOTATION_DETAILS__['):
                         continue
                     encoded = line.split(']=', 1)[1].strip().removesuffix(';')
                     record = json.loads(encoded)

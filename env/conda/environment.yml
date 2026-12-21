@@ -1,4 +1,4 @@
-name: svevi-local
+name: svlink-local
 channels:
   - https://conda.anaconda.org/conda-forge
   - nodefaults

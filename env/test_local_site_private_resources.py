@@ -16,7 +16,7 @@ SCRIPT = ROOT / 'env/local_site_private_resources.py'
 
 class PrivateAttributesTest(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix='svevi-private-fields-')
+        self.temporary = tempfile.TemporaryDirectory(prefix='svlink-private-fields-')
         self.addCleanup(self.temporary.cleanup)
         self.source = Path(self.temporary.name) / 'source.tsv'
         self.schema = dict(id='attributes', model='interval', format='tsv', assembly='GRCh38',
@@ -53,7 +53,7 @@ class PrivateAttributesTest(unittest.TestCase):
 
 class PrivateResourcesTest(unittest.TestCase):
     def test_commands_write_caches_inside_generation(self):
-        with tempfile.TemporaryDirectory(prefix='svevi-private-cache-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='svlink-private-cache-') as tmp:
             builder = private.Builder.__new__(private.Builder)
             builder.output = Path(tmp)
             (builder.output / 'logs').mkdir()
@@ -67,7 +67,7 @@ class PrivateResourcesTest(unittest.TestCase):
 
     def test_demo_builds_verified_resources_and_rejects_overwrite(self):
         self.assertTrue(SCRIPT.is_file(), 'Private resource builder must exist')
-        with tempfile.TemporaryDirectory(prefix='svevi-private-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='svlink-private-') as tmp:
             output = Path(tmp) / 'private demo'
             command = [sys.executable, str(SCRIPT), 'demo', '--output', str(output)]
             result = subprocess.run(command, capture_output=True, text=True)
@@ -236,7 +236,7 @@ class PrivateResourcesTest(unittest.TestCase):
 
     def test_unsupported_model_rejected_without_an_output(self):
         self.assertTrue(SCRIPT.is_file(), 'Private resource builder must exist')
-        with tempfile.TemporaryDirectory(prefix='svevi-private-reject-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='svlink-private-reject-') as tmp:
             folder = Path(tmp)
             schema = folder / 'schema.json'
             schema.write_text(json.dumps({'id': 'lookup', 'model': 'lookup'}))

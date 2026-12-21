@@ -4,7 +4,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from svevi_report_export.build_full_report import schema, scan_normalized_input, import_resource, finish_indexes, offline_assets
+from svlink_report_export.build_full_report import schema, scan_normalized_input, import_resource, finish_indexes, offline_assets
 
 
 def saved_sites(root, count=1):
@@ -27,8 +27,8 @@ class FullReportTest(unittest.TestCase):
     def check_shared_gene_report(self, resource_id, label, source_key):
         import argparse,sys
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
-        from svevi_report_export.gene_locus_store import install
+        from svlink_report_export.build_full_report import build
+        from svlink_report_export.gene_locus_store import install
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);vcf=root/'input.vcf';vcf.write_text('input checksum fixture')
             saved_sites(root)
@@ -46,9 +46,9 @@ class FullReportTest(unittest.TestCase):
                 stream.write('variant_key\trecord_key\tsub_event\toverlap_bp\tinput_fraction\treference_fraction\treciprocal_overlap\tmetric_status\ttype_match\tretained\tfilter_reasons\n')
                 stream.write('v000000001\tr1\t1\t2\t1\t0.02\t0.02\tcalculated\t1\t1\t\n')
             args=argparse.Namespace(task_id='shared-gene',vcf=vcf,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'catalog.json',gencode_gtf=source if resource_id == 'gene' else None,refseq_gtf=None,reference_context_only=False,profile='server')
-            with patch.dict('os.environ',{'SVEVI_GENE_LOCUS_ROOT':str(root/'store')}), \
-                 patch('svevi_report_export.gene_locus_store.materialize',side_effect=AssertionError('Must be click/export only')), \
-                 patch('svevi_report_export.plot_report.build_figures',return_value={}):
+            with patch.dict('os.environ',{'SVLINK_GENE_LOCUS_ROOT':str(root/'store')}), \
+                 patch('svlink_report_export.gene_locus_store.materialize',side_effect=AssertionError('Must be click/export only')), \
+                 patch('svlink_report_export.plot_report.build_figures',return_value={}):
                 build(args)
             manifest=json.loads((root/'export/data/manifest.json').read_text())
             self.assertEqual({source_key: ref},manifest['sharedGeneLoci'])
@@ -62,7 +62,7 @@ class FullReportTest(unittest.TestCase):
     def test_ordinary_ecc_report_consumes_java_snapshot_without_parsing_source_vcf(self):
         import argparse
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);vcf=root/'input.vcf'
             # Deliberately unreadable as VCF: the report may hash it, never parse it.
@@ -78,7 +78,7 @@ class FullReportTest(unittest.TestCase):
             with gzip.open(raw/'records.jsonl.gz','wt'):pass
             with gzip.open(raw/'hits.tsv.gz','wt') as stream:stream.write('variant_key\trecord_key\n')
             args=argparse.Namespace(task_id='ordinary',vcf=vcf,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'catalog.json',gencode_gtf=None,refseq_gtf=None,reference_context_only=False,profile='server')
-            with patch('svevi_report_export.plot_report.build_figures',return_value={}):build(args)
+            with patch('svlink_report_export.plot_report.build_figures',return_value={}):build(args)
             with sqlite3.connect(root/'results.sqlite') as db:
                 self.assertEqual((100,100,'INS',900,0),db.execute('SELECT start,end,type,length,af FROM variants').fetchone())
                 self.assertEqual(variant,json.loads(db.execute('SELECT json FROM variants').fetchone()[0]))
@@ -92,14 +92,14 @@ class FullReportTest(unittest.TestCase):
     def test_server_profile_defers_only_duplicate_assets(self):
         import argparse
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);vcf=root/'input.vcf'
             vcf.write_text('##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n1\t100\tSV1\tN\t<DEL>\t.\tPASS\tEND=200;SVTYPE=DEL\n')
             (root/'dbnsfp.json').write_text(json.dumps(dict(status='READY',generation='a'*64)))
             saved_sites(root)
             args=argparse.Namespace(task_id='server',vcf=vcf,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'absent',gencode_gtf=None,refseq_gtf=None,reference_context_only=True,profile='server')
-            with patch('svevi_report_export.plot_report.build_figures',return_value={}):build(args)
+            with patch('svlink_report_export.plot_report.build_figures',return_value={}):build(args)
             manifest=json.loads((root/'export/data/manifest.json').read_text())
             self.assertEqual('server_only',manifest['offlineScope'])
             self.assertFalse(manifest['offlineVariantIndexAvailable'])
@@ -112,7 +112,7 @@ class FullReportTest(unittest.TestCase):
     def test_shared_server_publishes_integer_relations_with_legacy_sql_views(self):
         import argparse,hashlib
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);vcf=root/'input.vcf';vcf.write_text('input checksum fixture')
             variant=dict(variantKey='v1',assembly='GRCh38',ordinal=1,row=1,id='SV1',chrom='1',start=10,end=20,type='DEL',length=11,subEvents=[dict(subEvent='01',chrom='1',start=10,end=20,type='DEL')])
@@ -128,7 +128,7 @@ class FullReportTest(unittest.TestCase):
                 stream.write('variant_key\trecord_key\tsub_event\toverlap_bp\tinput_fraction\treference_fraction\treciprocal_overlap\tmetric_status\ttype_match\tretained\tfilter_reasons\n')
                 stream.write('v1\tr1\t01\t11\t1\t1\t1\tcalculated\t1\t1\t\n'*2)
             args=argparse.Namespace(task_id='shared',vcf=vcf,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'unused',gencode_gtf=None,refseq_gtf=None,reference_context_only=False,profile='server')
-            with patch('svevi_report_export.plot_report.build_figures',return_value={}):build(args)
+            with patch('svlink_report_export.plot_report.build_figures',return_value={}):build(args)
             with sqlite3.connect(root/'results.sqlite') as db:
                 self.assertEqual(2,db.execute('SELECT count(*) FROM hits').fetchone()[0]);self.assertEqual('01',db.execute('SELECT sub_event FROM hits LIMIT 1').fetchone()[0])
                 self.assertEqual('view',db.execute("SELECT type FROM sqlite_master WHERE name='hits'").fetchone()[0])
@@ -139,7 +139,7 @@ class FullReportTest(unittest.TestCase):
     def test_shared_server_keeps_building_database_and_raw_on_publish_validation_failure(self):
         import argparse,hashlib
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);vcf=root/'input.vcf';vcf.write_text('input checksum fixture')
             variant=dict(variantKey='v1',assembly='GRCh38',ordinal=1,row=1,id='SV1',chrom='1',start=10,end=20,type='DEL',length=11,subEvents=[dict(subEvent='01',chrom='1',start=10,end=20,type='DEL')])
@@ -155,7 +155,7 @@ class FullReportTest(unittest.TestCase):
                 stream.write('variant_key\trecord_key\tsub_event\toverlap_bp\tinput_fraction\treference_fraction\treciprocal_overlap\tmetric_status\ttype_match\tretained\tfilter_reasons\n')
                 stream.write('v1\tr1\t01\t11\t1\t1\t1\tcalculated\t1\t1\t\n')
             args=argparse.Namespace(task_id='shared-failing',vcf=vcf,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'unused',gencode_gtf=None,refseq_gtf=None,reference_context_only=False,profile='server')
-            with patch('svevi_report_export.plot_report.build_figures',return_value={}), patch('svevi_report_export.build_full_report.validate_published_index',side_effect=ValueError('integrity check failed')):
+            with patch('svlink_report_export.plot_report.build_figures',return_value={}), patch('svlink_report_export.build_full_report.validate_published_index',side_effect=ValueError('integrity check failed')):
                 with self.assertRaisesRegex(ValueError,'integrity'):
                     build(args)
             self.assertFalse((root/'results.sqlite').exists())
@@ -165,7 +165,7 @@ class FullReportTest(unittest.TestCase):
     def test_reference_context_only_builds_indexed_50k_without_annotation_resources(self):
         import argparse
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
             vcf=root/'input.vcf'
@@ -178,7 +178,7 @@ class FullReportTest(unittest.TestCase):
                 maxSvLengthBp=1000000,lastIncludedSvId='sv50000',order='first_n_then_length_filter')))
             saved_sites(root,50000)
             args=argparse.Namespace(task_id='context',vcf=vcf,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'absent.json',gencode_gtf=None,refseq_gtf=None,reference_context_only=True)
-            with patch('svevi_report_export.plot_report.build_figures',return_value={}): build(args)
+            with patch('svlink_report_export.plot_report.build_figures',return_value={}): build(args)
             with sqlite3.connect(root/'results.sqlite') as db:
                 self.assertEqual(50000,db.execute('SELECT count(*) FROM variants').fetchone()[0])
                 self.assertEqual('sv171',db.execute("SELECT id FROM variants WHERE variant_key='v000000171'").fetchone()[0])
@@ -193,7 +193,7 @@ class FullReportTest(unittest.TestCase):
     def test_reference_context_uses_normalized_bed_custom_type_and_insertion_point(self):
         import argparse
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);bed=root/'custom.bed'
             bed.write_text('chr1\t99\t180\tsame\tcustom\tINS\nchr1\t199\t300\tsame\tcustom\tDEL\n')
@@ -202,7 +202,7 @@ class FullReportTest(unittest.TestCase):
                 for value in normalized: stream.write(json.dumps(value)+'\n')
             (root/'dbnsfp.json').write_text(json.dumps({'status':'READY','generation':'a'*64}))
             args=argparse.Namespace(task_id='bed',vcf=bed,annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'absent',gencode_gtf=None,refseq_gtf=None,reference_context_only=True)
-            with patch('svevi_report_export.plot_report.build_figures',return_value={}): build(args)
+            with patch('svlink_report_export.plot_report.build_figures',return_value={}): build(args)
             with sqlite3.connect(root/'results.sqlite') as db:
                 self.assertEqual([('v000000001',100,180,'INS'),('v000000002',200,300,'DEL')],db.execute('SELECT variant_key,start,end,type FROM variants ORDER BY ordinal').fetchall())
                 self.assertEqual(normalized[0]['subEvents'],json.loads(db.execute("SELECT json FROM variants WHERE ordinal=1").fetchone()[0])['subEvents'])
@@ -214,7 +214,7 @@ class FullReportTest(unittest.TestCase):
 
     def test_empty_ordinary_resources_and_unready_reference_context_still_fail(self):
         import argparse
-        from svevi_report_export.build_full_report import build
+        from svlink_report_export.build_full_report import build
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'catalog.json').write_text('[]');(root/'resource-runs.json').write_text('[]')
             args=argparse.Namespace(task_id='task',vcf=root/'input.vcf',annotation_dir=root,output=root/'export',assembly='GRCh38',resource_root=root,catalog=root/'catalog.json',gencode_gtf=None,refseq_gtf=None,reference_context_only=False)
@@ -223,7 +223,7 @@ class FullReportTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'READY'): build(args)
 
     def test_normalized_saved_af_is_reported_in_java_and_replay_summary(self):
-        from svevi_report_export.build_full_report import scan_normalized_input,normalized_overview
+        from svlink_report_export.build_full_report import scan_normalized_input,normalized_overview
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'normalized.jsonl.gz'
             with gzip.open(path,'wt') as stream:
@@ -239,7 +239,7 @@ class FullReportTest(unittest.TestCase):
             self.assertEqual(2,overview['unassessedFilterCount'])
             self.assertEqual(overview,normalized_overview(db,'task','GRCh38'))
     def test_zero_count_svg_summary_is_renderable(self):
-        from svevi_report_export.plot_report import _fallback_bar
+        from svlink_report_export.plot_report import _fallback_bar
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'zero.svg'
             _fallback_bar({'Unavailable':0},'No sample genotype data',path)

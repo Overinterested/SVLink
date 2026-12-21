@@ -118,7 +118,7 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual([],self.reg.list(True))
 
     def test_local_annotation_uses_shared_package_and_equal_query_plans(self):
-        from svevi_local.engine import annotate
+        from svlink_local.engine import annotate
         ref=build(self.reg,self.source,self.recipe)['digest']
         vcf=self.root/'sv.vcf'
         vcf.write_text('##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\nchr1\t12\tsv1\tN\t<DEL>\t.\tPASS\tEND=20;SVTYPE=DEL\n')

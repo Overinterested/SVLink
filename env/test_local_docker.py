@@ -17,7 +17,7 @@ class LocalDockerTest(unittest.TestCase):
             tools.assert_not_called()
 
     def test_demo_uses_image_runtime_and_fixed_store_and_preserves_previous_catalog(self):
-        with tempfile.TemporaryDirectory(prefix='svevi docker ') as folder:
+        with tempfile.TemporaryDirectory(prefix='svlink docker ') as folder:
             home = Path(folder)
             local_docker.configure(home)
             previous = (home / 'resources.yml').read_bytes()
@@ -45,7 +45,7 @@ class LocalDockerTest(unittest.TestCase):
             for name, tool in image_tools.items():
                 self.assertEqual(tool, run.call_args.kwargs['env'][name.upper() + '_BIN'])
             resources = json.loads((home / 'resources.yml').read_text())
-            self.assertEqual(deployment['geneLocusRoot'], resources['svevi']['gene-locus-root'])
+            self.assertEqual(deployment['geneLocusRoot'], resources['svlink']['gene-locus-root'])
             self.assertEqual(deployment['resourceRoot'], resources['sdfa']['annotation-resource-root'])
             self.assertEqual(deployment['catalog'], resources['sdfa']['annotation-catalog'])
             self.assertEqual('', resources['sdfa']['local-repository'])
@@ -76,22 +76,22 @@ class LocalDockerTest(unittest.TestCase):
                 local_docker.tools()
 
     def test_init_preserves_user_limits_and_configures_stable_store(self):
-        with tempfile.TemporaryDirectory(prefix='svevi docker ') as folder:
+        with tempfile.TemporaryDirectory(prefix='svlink docker ') as folder:
             home = Path(folder)
             local_docker.configure(home)
             target = home / 'local.yml'
             value = json.loads(target.read_text())
-            self.assertEqual(str(home / 'feedback'), value['svevi']['feedback']['directory'])
-            self.assertEqual(.80, value['svevi']['limits']['disk-high-watermark'])
-            self.assertEqual(2, value['svevi']['limits']['max-parallel-slots'])
-            self.assertEqual(1, value['svevi']['limits']['max-active-jobs'])
-            value['svevi']['limits']['java-max-heap'] = '768m'
+            self.assertEqual(str(home / 'feedback'), value['svlink']['feedback']['directory'])
+            self.assertEqual(.80, value['svlink']['limits']['disk-high-watermark'])
+            self.assertEqual(2, value['svlink']['limits']['max-parallel-slots'])
+            self.assertEqual(1, value['svlink']['limits']['max-active-jobs'])
+            value['svlink']['limits']['java-max-heap'] = '768m'
             target.write_text(json.dumps(value))
             before = target.read_bytes()
             local_docker.configure(home)
             self.assertEqual(before, target.read_bytes())
             resources = json.loads((home / 'resources.yml').read_text())
-            self.assertEqual(str(home / 'gene-locus-store'), resources['svevi']['gene-locus-root'])
+            self.assertEqual(str(home / 'gene-locus-store'), resources['svlink']['gene-locus-root'])
             self.assertEqual([], json.loads((home / 'resources/catalog.json').read_text()))
 
     def test_configure_uses_image_scripts_and_preserves_pinned_models(self):
@@ -104,7 +104,7 @@ class LocalDockerTest(unittest.TestCase):
             self.assertEqual('/usr/local/bin/python', local['report-python'])
             self.assertEqual('/app/tools/result_export/build_report.py', local['report-script'])
             self.assertEqual('/app/tools/result_export/export_results.py', local['export-script'])
-            self.assertEqual('/app/runtime/annotation/annotate-ecc-sveiv.jar', local['annotate-ecc-jar-path'])
+            self.assertEqual('/app/runtime/annotation/annotate-ecc-svlink.jar', local['annotate-ecc-jar-path'])
             model = home / 'gene-locus-store' / ('a' * 64) / ('b' * 64) / 'manifest.json'
             model.parent.mkdir(parents=True)
             model.write_text('{"test":"retained"}')

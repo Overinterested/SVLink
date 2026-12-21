@@ -112,7 +112,7 @@ def validated_sources(root, selected, args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, default=Path('/srv/svevi/resources'))
+    p.add_argument('--root', type=Path, default=Path('/srv/svlink/resources'))
     p.add_argument('--run', action='store_true')
     p.add_argument('--only', help='Comma-separated resource IDs, omitted repairs all seven')
     p.add_argument('--java', default=os.environ.get('JAVA_BIN', shutil.which('java17') or 'java'))

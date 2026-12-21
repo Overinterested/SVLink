@@ -17,7 +17,7 @@ PACKAGE = 'edu.sysu.pmglab.sdfa.command.'
 class LegacyGeneLocusTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory(prefix='svevi-json-locus-')
+        cls.tmp = tempfile.TemporaryDirectory(prefix='svlink-json-locus-')
         cls.work = Path(cls.tmp.name)
         cls.cp = str(cls.work) + os.pathsep + str(ROOT / 'backend/libs/*')
         sources = [ROOT / 'tools/annotation/runtime-src' / name for name in

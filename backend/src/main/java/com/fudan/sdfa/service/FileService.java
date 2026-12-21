@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -53,18 +53,18 @@ public class FileService {
     private String resultDir;
 
     private final FileRepository fileRepository;
-    private final SveviLimitsProperties limits;
+    private final SvlinkLimitsProperties limits;
     // Kept for focused unit tests and backwards-compatible reflection hooks.
     private double criticalWatermark = 0.90;
     private long maxInputRecords = 50_000L;
 
     @org.springframework.beans.factory.annotation.Autowired
-    public FileService(FileRepository fileRepository, SveviLimitsProperties limits) {
+    public FileService(FileRepository fileRepository, SvlinkLimitsProperties limits) {
         this.fileRepository = fileRepository;
         this.limits = limits; this.criticalWatermark=limits.getDiskCriticalWatermark(); this.maxInputRecords=limits.getMaxInputRecords();
     }
 
-    public FileService(FileRepository repository) { this(repository, new SveviLimitsProperties()); }
+    public FileService(FileRepository repository) { this(repository, new SvlinkLimitsProperties()); }
 
     public FileEntity uploadFile(MultipartFile file) throws IOException {
         long started = System.nanoTime();

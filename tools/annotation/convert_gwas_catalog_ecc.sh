@@ -4,7 +4,7 @@ set -Eeuo pipefail
 if [[ $# -gt 0 ]]; then
   cat <<'HELP'
 Usage: bash convert_gwas_catalog_ecc.sh
-  RESOURCE_ROOT=/srv/svevi/resources
+  RESOURCE_ROOT=/srv/svlink/resources
   GWAS_RELEASE=2026-10-22
   ECC_JAR=$RESOURCE_ROOT/runtime/ecc-alpha-5.1.jar
   JAVA_BIN=java JAVAC_BIN=javac PYTHON_BIN=python3
@@ -24,7 +24,7 @@ release = os.environ.get('GWAS_RELEASE', '2026-10-22')
 if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', release):
     raise SystemExit('GWAS_RELEASE must be YYYY-MM-DD')
 datetime.date.fromisoformat(release)
-root = Path(os.environ.get('RESOURCE_ROOT', '/srv/svevi/resources')).expanduser().resolve()
+root = Path(os.environ.get('RESOURCE_ROOT', '/srv/svlink/resources')).expanduser().resolve()
 raw = root/'releases'/release/'GRCh38/raw/gwas_catalog'
 manifest = json.loads((raw/'manifest.json').read_text())
 archive = raw/'gwas-catalog-associations_ontology-annotated-full.zip'

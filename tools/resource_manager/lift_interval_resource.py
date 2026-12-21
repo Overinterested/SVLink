@@ -108,7 +108,7 @@ def main():
     p.add_argument('--id', required=True)
     p.add_argument('--release', required=True, help='Source release; derived label is added automatically')
     p.add_argument('--output', type=Path, required=True, help='New candidate generation directory')
-    p.add_argument('--root', type=Path, default=Path('/srv/svevi/resources'))
+    p.add_argument('--root', type=Path, default=Path('/srv/svlink/resources'))
     p.add_argument('--jar', type=Path)
     p.add_argument('--java', default=os.environ.get('JAVA_BIN','java17'))
     p.add_argument('--javac', default=os.environ.get('JAVAC_BIN','javac17'))
@@ -132,7 +132,7 @@ def main():
     before = {str(f):hashes(f,{},'all') for f in inputs}
     if not all(h.get('status')=='COMPUTED' for h in before.values()): raise ValueError('Unstable source/dependency')
     args.output.mkdir(parents=True, exist_ok=False)
-    status = dict(schema='svevi-liftover-build/v1',resourceId=args.id,assembly=args.target_assembly,
+    status = dict(schema='svlink-liftover-build/v1',resourceId=args.id,assembly=args.target_assembly,
         release=args.release+'-lifted-to-'+args.target_assembly,sourceRelease=args.release,sourceAssembly=args.source_assembly,
         generatedAt=now(),status='RUNNING',activationAllowed=False,inputs=before,files={},
         policy='strict unique reciprocal complete single alignment block; coordinate projection only',

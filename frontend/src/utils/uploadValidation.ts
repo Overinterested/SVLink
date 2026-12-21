@@ -1,7 +1,7 @@
-import type { SveviPublicConfig } from '../services/systemConfigService';
-import { DEFAULT_SVEVI_CONFIG } from '../services/systemConfigService';
+import type { SvlinkPublicConfig } from '../services/systemConfigService';
+import { DEFAULT_SVLINK_CONFIG } from '../services/systemConfigService';
 
-export async function validateUpload(file: File, config: SveviPublicConfig = DEFAULT_SVEVI_CONFIG): Promise<void> {
+export async function validateUpload(file: File, config: SvlinkPublicConfig = DEFAULT_SVLINK_CONFIG): Promise<void> {
   if (file.size >= config.maxUploadBytes) throw new Error(`Uploaded files must be smaller than ${config.maxUploadBytes.toLocaleString()} bytes.`);
   const name = file.name.toLowerCase();
   const vcf = /\.vcf(?:\.gz|\.bgz)?$/.test(name);

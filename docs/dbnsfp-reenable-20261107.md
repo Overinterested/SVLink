@@ -1,5 +1,7 @@
 # dbNSFP 恢复接入与双组装检查
 
+> 历史开发记录。当前 SVLink 拒绝包含 dbNSFP 的新注释任务。下述安装与验证步骤不适用于当前网站。
+
 ## 当前实测状态
 
 2026-11-07 在服务器共享目录进行文件发现、manifest 读取与有界 ECCReader 检查：
@@ -17,7 +19,7 @@
 GRCh38 成品：
 
 ```text
-/srv/svevi/resources/releases/2026-10-09/GRCh38/snv/dbnsfp/ecc-builds/20261012T003212Z-7851/dbNSFP.ecc
+/srv/svlink/resources/releases/2026-10-09/GRCh38/snv/dbnsfp/ecc-builds/20261012T003212Z-7851/dbNSFP.ecc
 ```
 
 两个原始文件均位于上述 `GRCh38/snv/dbnsfp` 父目录，均有 `#chr`、`pos(1-based)` 和 `hg19_*` 列。父目录或文件名不能证明列的组装含义。构建 GRCh38 明确选 `#chr/pos(1-based)`；GRCh37 明确选 `hg19_chr/hg19_pos(1-based)`，保留其他坐标列作为源属性。GRCh37 不对整个 SNV 表运行区间 LiftOver；缺失目标坐标的记录写入 unmapped.tsv，并计入 normalization.json。
@@ -29,7 +31,7 @@ GRCh38 成品：
 工具包已解压到独立目录，不覆盖此前转换脚本。以下命令必须在计算节点的终端运行；脚本拒绝 web/app/login 节点上的 `--run`。
 
 ```bash
-export ROOT=/srv/svevi/resources
+export ROOT=/srv/svlink/resources
 export RM="$ROOT/script/dbnsfp-reenable-20261107-v1"
 export PYTHON_BIN=/opt/conda/bin/python3
 export PATH=/opt/conda/envs/sdfa-ucsc-tools/bin:$PATH
@@ -100,7 +102,7 @@ derived/dbnsfp-context/<UTC-run-id>/
 
 ```bash
 SDFA_DBNSFP_CONTEXT_ECC=/absolute/path/GRCh38/context.ecc
-SVEVI_DBNSFP_CONTEXT_ECC_GRCH37=/absolute/path/GRCh37/context.ecc
+SVLINK_DBNSFP_CONTEXT_ECC_GRCH37=/absolute/path/GRCh37/context.ecc
 ```
 
 也可以在 Spring 外部 YAML 的 `sdfa` 下设置 `dbnsfp-context-ecc` 和 `dbnsfp-context-ecc-grch37`。绑定 ECC Options 自含索引和代次元数据，部署时每个组装只需一个 `.context.ecc` 文件。继续沿用已部署的 dbNSFP runtime 配置路径，将该路径中的 jar 更新为本轮产物 `dbnsfp-context.jar`。由部署人员按既有发布流程更新 JAR、配置并重启，然后分别提交一个 GRCh37 和 GRCh38 小任务确认资源选择、正向查询、缺失值和导出。

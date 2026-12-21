@@ -3,12 +3,12 @@ set -euo pipefail
 TASK_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd -- "$TASK_DIR/../.." && pwd)"
 RESOURCE_PYTHON="${PYTHON:-python3}"
-RESOURCE_REPO="${SVEVI_LOCAL_REPOSITORY:-$TASK_DIR/_state/repository}"
+RESOURCE_REPO="${SVLINK_LOCAL_REPOSITORY:-$TASK_DIR/_state/repository}"
 export ECC_JAR="${ECC_JAR:-$PROJECT_DIR/backend/libs/ecc-alpha-5.1.jar}"
 "$RESOURCE_PYTHON" -c 'import sys,sqlite3; assert sys.version_info >= (3,11), "Python >=3.11 required"; db=sqlite3.connect(":memory:"); db.execute("CREATE VIRTUAL TABLE test USING rtree_i32(id,a,b)")'
 if [[ "${1:-}" == "native" ]]; then
   shift
-  exec "$RESOURCE_PYTHON" "$PROJECT_DIR/tools/local/svevi_local/cli.py" --repo "$RESOURCE_REPO" "$@"
+  exec "$RESOURCE_PYTHON" "$PROJECT_DIR/tools/local/svlink_local/cli.py" --repo "$RESOURCE_REPO" "$@"
 fi
 if [[ "${1:-}" == "import" ]]; then
   [[ -f "$ECC_JAR" ]] || { echo "ECC_JAR not found: $ECC_JAR" >&2; exit 2; }

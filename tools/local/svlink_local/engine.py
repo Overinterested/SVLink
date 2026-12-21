@@ -93,8 +93,8 @@ def _annotate(registry,input_path,output,refs,assembly='GRCh38',profile='local_c
     source_schema=json.loads((manifests[0][1]/'schema.json').read_text())
     temp=output/'results.sqlite.building';db=sqlite3.connect(temp)
     import sys
-    from svevi_report_export.build_full_report import schema,finish_indexes,offline_summary_assets
-    from svevi_report_export.refresh_report_assets import refresh
+    from svlink_report_export.build_full_report import schema,finish_indexes,offline_summary_assets
+    from svlink_report_export.refresh_report_assets import refresh
     schema(db);started=time.monotonic();counts=collections.Counter();n=0;truncated=False
     try:
         db.executescript('CREATE VIRTUAL TABLE input_intervals USING rtree_i32(row,contigMin,contigMax,start,end); CREATE TABLE input_contigs(id INTEGER PRIMARY KEY,chrom TEXT UNIQUE);')
@@ -188,8 +188,8 @@ def _annotate(registry,input_path,output,refs,assembly='GRCh38',profile='local_c
         # Compact offline index only; never materialize shared raw details by default.
         offline_summary_assets(db,export)
         if loci:
-            from svevi_report_export.build_report import write_locus_assets
-            from svevi_report_export.locus import build_indexes
+            from svlink_report_export.build_report import write_locus_assets
+            from svlink_report_export.locus import build_indexes
             write_locus_assets({'genes':genes,'manifest':manifest},export,build_indexes(loci,{str(g.get(k,'')) for g in genes for k in ('id','symbol')}))
         atomic_json(output/'resource-runs.json',runs);atomic_json(output/'engine-manifest.json',manifest)
         db.commit();db.close();os.replace(temp,output/'results.sqlite');refresh(export)

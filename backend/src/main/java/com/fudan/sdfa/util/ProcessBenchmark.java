@@ -18,11 +18,11 @@ import java.util.regex.Pattern;
 public final class ProcessBenchmark {
     public static final ProcessBenchmark DISABLED = new ProcessBenchmark("");
     private static final Logger log = LoggerFactory.getLogger(ProcessBenchmark.class);
-    private static final String FORMAT = "svevi_metrics %e %M";
-    private static final Pattern MEASUREMENT = Pattern.compile("svevi_metrics (\\d+(?:[.,]\\d+)?) (\\d+)");
+    private static final String FORMAT = "svlink_metrics %e %M";
+    private static final Pattern MEASUREMENT = Pattern.compile("svlink_metrics (\\d+(?:[.,]\\d+)?) (\\d+)");
     private final String executable;
 
-    public ProcessBenchmark(@Value("${svevi.benchmark.gnu-time-path:}") String executable) {
+    public ProcessBenchmark(@Value("${svlink.benchmark.gnu-time-path:}") String executable) {
         this.executable = available(executable) ? executable : "";
     }
 
@@ -31,7 +31,7 @@ public final class ProcessBenchmark {
         List<String> command = List.copyOf(builder.command());
         Path report = null;
         try {
-            report = Files.createTempFile("svevi-process-", ".time");
+            report = Files.createTempFile("svlink-process-", ".time");
             builder.command(timedCommand(executable, report, command));
             return new Running(builder.start(), phase, report);
         } catch (IOException e) {
@@ -52,7 +52,7 @@ public final class ProcessBenchmark {
             Path path = Path.of(executable);
             if (!path.isAbsolute() || !Files.isRegularFile(path) || !Files.isExecutable(path))
                 throw new IOException("Executable must be an absolute path to GNU time");
-            report = Files.createTempFile("svevi-process-probe-", ".time");
+            report = Files.createTempFile("svlink-process-probe-", ".time");
             probe = startProbe(executable, report, "exit 37");
             if (!probe.waitFor(5, TimeUnit.SECONDS) || probe.exitValue() != 37 || measurement(report) == null)
                 throw new IOException("GNU time probe did not preserve exit code and measurement");

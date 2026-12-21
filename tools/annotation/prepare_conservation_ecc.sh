@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 export LC_ALL=C
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 RELEASE="${RESOURCE_RELEASE:-2026-10-09}"
 BASE="$ROOT/releases/$RELEASE/GRCh38"
 PYTHON_BIN="${PYTHON_BIN:-python3}"

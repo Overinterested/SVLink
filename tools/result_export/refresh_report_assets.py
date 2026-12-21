@@ -9,9 +9,9 @@ def refresh(output):
     names = {'overview': 'overview.json', 'resources': 'resources.json', 'manifest': 'manifest.json', 'figures': 'figures.json'}
     payload = {key: json.loads((output / 'data' / name).read_text(encoding='utf-8')) for key, name in names.items()}
     embedded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    html=(source / 'report_template.html').read_text(encoding='utf-8').replace('__SVEVI_EMBEDDED_DATA__', embedded)
+    html=(source / 'report_template.html').read_text(encoding='utf-8').replace('__SVLINK_EMBEDDED_DATA__', embedded)
     if payload['manifest'].get('savedExample'):
-        html = html.replace('<h1>SVEvi</h1>', '<h1>SVEvi Example</h1>').replace('<title>SVEvi · SV annotation report</title>', '<title>SVEvi Example</title>')
+        html = html.replace('<h1>SVLink</h1>', '<h1>SVLink Example</h1>').replace('<title>SVLink · SV annotation report</title>', '<title>SVLink Example</title>')
         html = html.replace('<p>Structural variant annotation</p>',
                             '<p>2,000 example SVs · GRCh38</p>'
                             '<p><a href="annotation-example.vcf" download>Download example VCF</a></p>')

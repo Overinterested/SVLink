@@ -32,7 +32,7 @@ class ProcessBenchmarkTest {
                     if [ "$status" -ne 0 ]; then
                         printf 'Command exited with non-zero status %s\n' "$status" > "$report"
                     fi
-                    printf 'svevi_metrics 0.12 4321\n' >> "$report"
+                    printf 'svlink_metrics 0.12 4321\n' >> "$report"
                 fi
                 exit "$status"
                 """);

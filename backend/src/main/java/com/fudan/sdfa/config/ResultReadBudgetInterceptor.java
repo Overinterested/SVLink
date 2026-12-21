@@ -20,7 +20,7 @@ public class ResultReadBudgetInterceptor implements AsyncHandlerInterceptor {
     private final long waitMillis;
 
     @org.springframework.beans.factory.annotation.Autowired
-    public ResultReadBudgetInterceptor(SveviLimitsProperties limits) {
+    public ResultReadBudgetInterceptor(SvlinkLimitsProperties limits) {
         int concurrency=limits.getMaxConcurrentResultReads(); long waitMillis=limits.getResultReadWaitMs();
         if(concurrency<1 || waitMillis<0 || waitMillis>1000)throw new IllegalArgumentException("Invalid result read budget");
         slots=new Semaphore(concurrency,true);this.waitMillis=waitMillis;

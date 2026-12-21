@@ -15,7 +15,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 
 /** Bounded servlet streaming; one worker owns the output stream for its entire response. */
 @Service
@@ -28,12 +28,12 @@ public class DownloadBudget {
     private double tokens=65536;
     private long refilled=System.nanoTime();
     @org.springframework.beans.factory.annotation.Autowired
-    public DownloadBudget(SveviLimitsProperties limits) {
+    public DownloadBudget(SvlinkLimitsProperties limits) {
         int count=Math.max(1, limits.getDownloadConcurrency());
         slots=new Semaphore(count,true);
         writers=new ThreadPoolExecutor(count,count,0,TimeUnit.MILLISECONDS,new SynchronousQueue<>(),r->{Thread t=new Thread(r,"export-stream");t.setDaemon(true);return t;},new ThreadPoolExecutor.AbortPolicy());
     }
-    public DownloadBudget() { this(new SveviLimitsProperties()); }
+    public DownloadBudget() { this(new SvlinkLimitsProperties()); }
     private synchronized int allowance(int requested) {
         long now=System.nanoTime();tokens=Math.min(65536,tokens+(now-refilled)*(double)RATE/1_000_000_000);refilled=now;
         int count=Math.min(requested,(int)tokens);tokens-=count;return count;

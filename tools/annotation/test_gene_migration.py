@@ -98,7 +98,7 @@ class GeneMigrationTest(unittest.TestCase):
                 self.assertEqual(old_checksum,checksum.read_bytes())
                 with tarfile.open(archive) as bundle:
                     bundle.extractall(tmp, filter='data')
-                runner = tmp / 'svevi-gene-rna-v2/migrate_genome_annotation_resources.sh'
+                runner = tmp / 'svlink-gene-rna-v2/migrate_genome_annotation_resources.sh'
                 output = tmp / 'resources/release v2'
                 source = fixture.GeneFeatureEccTest.flat
                 second_source=tmp/'refseq-flat.ecc'
@@ -218,7 +218,7 @@ class GeneMigrationTest(unittest.TestCase):
                 result = subprocess.run(['bash', str(runner), '--gencode', str(bad), '--output', str(output)], capture_output=True, text=True)
                 self.assertNotEqual(0, result.returncode)
                 self.assertFalse(output.exists(), 'Failed validation must not publish a release')
-                jar = runner.parent / 'runtime/annotate-ecc-sveiv.jar'
+                jar = runner.parent / 'runtime/annotate-ecc-svlink.jar'
                 with jar.open('ab') as stream:
                     stream.write(b'tampered')
                 result = run()

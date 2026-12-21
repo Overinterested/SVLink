@@ -3,7 +3,7 @@ set -Eeuo pipefail
 export LC_ALL=C
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 INPUT="${DBNSFP_INPUT:-$ROOT/releases/2026-10-09/GRCh38/snv/dbnsfp/dbNSFP5.4a_grch38.gz}"
 OUTPUT="${DBNSFP_OUTPUT:-$ROOT/releases/2026-10-09/GRCh38/snv/dbnsfp/ecc-builds/$(date -u +%Y%m%dT%H%M%SZ)-$$}"
 ECC_JAR="${ECC_JAR:-$ROOT/runtime/ecc-alpha-5.1.jar}"

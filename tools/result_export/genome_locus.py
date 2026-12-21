@@ -4,8 +4,8 @@ from pathlib import Path
 import sqlite3
 import time
 from contextlib import closing
-from svevi_report_export.object_store import detail_record, reference_session
-from svevi_report_export.point_annotations import is_point_resource, project
+from svlink_report_export.object_store import detail_record, reference_session
+from svlink_report_export.point_annotations import is_point_resource, project
 
 
 def match_payload(row, events):

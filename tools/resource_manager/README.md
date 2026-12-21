@@ -47,15 +47,15 @@
 本地仓库执行：
 
 ```bash
-cd /path/to/SVEvi
+cd /path/to/SVLink
 bash tools/resource_manager/package_resource_manager.sh
-scp data/resource-management/sdfa-resource-manager.tar.gz user@web01:/srv/svevi/resources/
+scp data/resource-management/sdfa-resource-manager.tar.gz user@web01:/srv/svlink/resources/
 ```
 
 服务器执行：
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 mkdir -p script/resource_manager
 tar -xzf sdfa-resource-manager.tar.gz -C script/resource_manager
 python3 --version
@@ -90,7 +90,7 @@ nohup bash script/resource_manager/update_resource_inventory.sh --watch 300 \
 ## 3. 可选：快速读取 ECC header/schema
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 mkdir -p script/resource_manager/classes
 ECC_JAR="$PWD/runtime/ecc-alpha-5.1.jar"
 javac -cp "$ECC_JAR" -d script/resource_manager/classes \
@@ -108,7 +108,7 @@ bash script/resource_manager/update_resource_inventory.sh \
 用包装器执行您原有的脚本即可，不改脚本的内部流程。记录器会执行命令，因此仅在确实准备启动该任务时使用；不要对正在运行的任务重复启动。
 
 ```bash
-cd /srv/svevi/resources
+cd /srv/svlink/resources
 python3 script/resource_manager/record_operation.py \
   --record-dir "$PWD/management/operations" \
   --resource-id dbnsfp --assembly GRCh38 --kind convert \
@@ -153,7 +153,7 @@ python3 script/resource_manager/record_operation.py \
 本地执行：
 
 ```bash
-cd /path/to/SVEvi
+cd /path/to/SVLink
 bash tools/resource_manager/pull_resource_inventory.sh
 open "$HOME/Desktop/SDFA-resource-management/index.html"
 ```
@@ -168,7 +168,7 @@ open "$HOME/Desktop/SDFA-resource-management/index.html"
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1 \
-  --directory /srv/svevi/resources/management/report
+  --directory /srv/svlink/resources/management/report
 ```
 
 本地另一个终端：
@@ -188,7 +188,7 @@ ssh -N -L 8765:127.0.0.1:8765 user@web01
 ```json
 [
   {
-    "path": "/srv/svevi/resources/releases/new/GRCh37/pgg_sites.tsv.gz",
+    "path": "/srv/svlink/resources/releases/new/GRCh37/pgg_sites.tsv.gz",
     "resourceId": "pgg_sv",
     "assembly": "GRCh37"
   }

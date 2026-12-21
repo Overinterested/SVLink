@@ -1,4 +1,4 @@
-# SVEvi：补齐 GRCh37 与 GRCh38 注释资源
+# SVLink：补齐 GRCh37 与 GRCh38 注释资源
 
 实施日期：2026-11-05。GRCh37 对应 hg19，GRCh38 对应 hg38；NCBI36 对应 hg18。
 GRCh37 → GRCh38 使用 `hg19ToHg38`，反方向使用 `hg38ToHg19`。不要使用 `hg18ToHg19`，也不要仅更改 ECC 的 assembly 标签。
@@ -18,7 +18,7 @@ GRCh37 → GRCh38 使用 `hg19ToHg38`，反方向使用 `hg38ToHg19`。不要使
 本次服务器计划已保存在：
 
 ```text
-/srv/svevi/resources/management/assembly-completion-20261105-plan
+/srv/svlink/resources/management/assembly-completion-20261105-plan
 ```
 
 旧 HGSVC INV 的真实小文件预检未通过坐标制式准入检查：虽然有 sites-only 标记，其 attributes 实际为四列区间前缀加八列 VCF，缺少明确的 `resource.coordinate_system`。该标记只能证明删除了基因型，不能证明坐标是 1-based。**不能通过手工补标签绕过检查**。需要查明原始 VCF 到旧 ECC 的坐标处理过程；如无法确认，应从官方源文件重新构建带明确坐标声明的源 ECC，再转换。此次没有发布该旧文件的目标组装版本。
@@ -44,18 +44,18 @@ web01 的直接下载发生过网络超时，失败历史已保留。随后从�
 
 ```bash
 bash tools/resource_manager/package_resource_manager.sh \
-  "$PWD/data/resource-management/svevi-assembly-completion-20261105-v4.tar.gz"
-scp data/resource-management/svevi-assembly-completion-20261105-v4.tar.gz \
-  web.example.org:/srv/svevi/resources/
+  "$PWD/data/resource-management/svlink-assembly-completion-20261105-v4.tar.gz"
+scp data/resource-management/svlink-assembly-completion-20261105-v4.tar.gz \
+  web.example.org:/srv/svlink/resources/
 ```
 
 在 compute01 的终端解压新工具（共享目录中的压缩包可以经 web.example.org 上传；新工具放独立目录，不替换当前服务）：
 
 ```bash
-export ROOT=/srv/svevi/resources
+export ROOT=/srv/svlink/resources
 export RM="$ROOT/script/assembly-completion-20261105-v4"
 mkdir -p "$RM"
-tar -xzf "$ROOT/svevi-assembly-completion-20261105-v4.tar.gz" -C "$RM"
+tar -xzf "$ROOT/svlink-assembly-completion-20261105-v4.tar.gz" -C "$RM"
 export PYTHON_BIN=/opt/conda/bin/python3
 export JAVA_BIN="$HOME/bin/java17"
 export JAVAC_BIN="$HOME/bin/javac17"
@@ -117,7 +117,7 @@ nohup bash "$RM/complete_assembly_resources.sh" convert "$PLAN" \
 如果只想立即转换已有成功下载的资源，可复用已保存的计划。在 **compute01** 新终端完整执行以下命令；未下载成功的项目会列为 NOT_READY，已有通过验证的构建会复用。它不会自动进行 LiftOver：
 
 ```bash
-export ROOT=/srv/svevi/resources
+export ROOT=/srv/svlink/resources
 export RM="$ROOT/script/assembly-completion-20261105-v4"
 export PLAN="$ROOT/management/assembly-completion-20261105-plan"
 export PYTHON_BIN=/opt/conda/bin/python3

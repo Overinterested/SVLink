@@ -13,7 +13,7 @@ fs.mkdirSync(root, { recursive: true });
     const page = await browser.newPage({ viewport:{width:1440,height:1000} });
     page.setDefaultTimeout(60000);
     page.on('pageerror',error=>evidence.errors.push(error.message));
-    await page.goto('http://127.0.0.1:5175/svevi/summary/6bd0c5df-17c7-4dc2-9fcb-eff4a471d3d9');
+    await page.goto('http://127.0.0.1:5175/svlink/summary/6bd0c5df-17c7-4dc2-9fcb-eff4a471d3d9');
     await page.getByRole('tab',{name:'Variant explorer',exact:true}).click();
     const row = page.locator('tbody tr.ant-table-row').first();
     await row.getByRole('button',{name:'p36.33',exact:true}).click();
@@ -29,8 +29,8 @@ fs.mkdirSync(root, { recursive: true });
     await dialog.locator('button').filter({hasText:'Download TSV.gz'}).waitFor();
     await dialog.screenshot({path:path.join(media,'export-columns.png')});
     evidence.checks.push('Tutorial screenshots captured from real synthetic VCF task, cropped without Task ID');
-    await page.goto('http://127.0.0.1:5175/svevi/help');
-    await page.getByRole('heading',{name:'SVEvi user guide'}).waitFor();
+    await page.goto('http://127.0.0.1:5175/svlink/help');
+    await page.getByRole('heading',{name:'SVLink user guide'}).waitFor();
     const nav=page.getByRole('navigation',{name:'Help sections',exact:true});
     assert.equal(await nav.locator('details').count(),2);
     await nav.getByRole('link', { name: 'Licenses', exact: true }).waitFor();
@@ -40,15 +40,15 @@ fs.mkdirSync(root, { recursive: true });
     assert.equal(await nav.getByRole('link',{name:'Start an analysis',exact:true}).isVisible(),false);
     await nav.getByText('Tutorial',{exact:true}).click();
     await page.screenshot({path:path.join(root,'help-desktop.png'),fullPage:true});
-    for (const filename of ['example.vcf','example.bed','reference-detail.png','export-columns.png','svevi-graphical-abstract.png','svevi-architecture.png']) {
-      const response=await page.request.get('http://127.0.0.1:5175/svevi/help/'+filename);
+    for (const filename of ['example.vcf','example.bed','reference-detail.png','export-columns.png','svlink-graphical-abstract.png','svlink-architecture.png']) {
+      const response=await page.request.get('http://127.0.0.1:5175/svlink/help/'+filename);
       assert.equal(response.status(),200,filename);
       assert.ok((await response.body()).length>10);
     }
     const workflow = page.locator('.help-diagram img');
     await workflow.scrollIntoViewIfNeeded();
     await workflow.evaluate(img=>img.decode());
-    await workflow.click();
+    await page.locator('.help-diagram .ant-image').first().click();
     await page.locator('.ant-image-preview:visible').waitFor();
     await page.keyboard.press('Escape');
     await nav.getByRole('link',{name:'Architecture',exact:true}).click();
@@ -112,7 +112,7 @@ fs.mkdirSync(root, { recursive: true });
     await page.evaluate(()=>scrollTo(0,0));
     await page.screenshot({path:path.join(root,'help-mobile.png')});
     await page.setViewportSize({width:1440,height:1000});
-    await page.goto('http://127.0.0.1:5175/svevi/submit/annotate');
+    await page.goto('http://127.0.0.1:5175/svlink/submit/annotate');
     page.setDefaultTimeout(15000);
     const assembly=page.getByRole('combobox',{name:'Input assembly',exact:true});
     for (const name of ['GRCh37','GRCh38']) {

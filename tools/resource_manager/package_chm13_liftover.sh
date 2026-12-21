@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-OUTPUT="${1:-$REPO/data/resource-management/svevi-chm13-liftover-20261107.tar.gz}"
+OUTPUT="${1:-$REPO/data/resource-management/svlink-chm13-liftover-20261107.tar.gz}"
 "${PYTHON_BIN:-python3}" - "$HERE" "$REPO" "$OUTPUT" <<'PY'
 import hashlib,json,sys,tarfile,tempfile,shutil
 from pathlib import Path
@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as temp:
     evidence=repo/'data/resource-management/chm13-link-checks-20261107/links.json'
     if evidence.exists():shutil.copy2(evidence,stage/'dependency-link-checks.json')
     files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in stage.iterdir()}
-    (stage/'bundle-manifest.json').write_text(json.dumps(dict(schema='svevi-chm13-tools/v1',files=files),indent=2)+'\n')
+    (stage/'bundle-manifest.json').write_text(json.dumps(dict(schema='svlink-chm13-tools/v1',files=files),indent=2)+'\n')
     partial=Path(str(output)+'.partial')
     with tarfile.open(partial,'w:gz') as archive:
         for p in sorted(stage.iterdir()):archive.add(p,arcname=p.name)

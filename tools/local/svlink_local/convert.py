@@ -57,7 +57,7 @@ def attributes(raw):
     if raw.lstrip().startswith('{'):
         value=json.loads(raw)
         if not isinstance(value,dict):raise ValueError('Expected resource attribute object')
-        from svevi_report_export.reference_attributes import source_attributes
+        from svlink_report_export.reference_attributes import source_attributes
         return source_attributes(value)
     return dict(re.findall(r'([\w.-]+)\s+"([^"\r\n]*)"\s*;',raw))
 

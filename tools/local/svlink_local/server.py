@@ -38,7 +38,7 @@ class Manager:
                 env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
                 log=self.registry.root/'staging'/(job+'.log')
                 with log.open('wb') as output:
-                    process=subprocess.Popen([sys.executable,'-m','svevi_local.worker',str(file)],env=env,stdout=output,stderr=subprocess.STDOUT)
+                    process=subprocess.Popen([sys.executable,'-m','svlink_local.worker',str(file)],env=env,stdout=output,stderr=subprocess.STDOUT)
                     with self.lock:self.processes[job]=process
                     try:code=process.wait(timeout=3600)
                     except subprocess.TimeoutExpired:process.kill();process.wait();raise ValueError('Resource job timed out')

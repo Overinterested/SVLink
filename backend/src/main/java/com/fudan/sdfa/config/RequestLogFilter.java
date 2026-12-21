@@ -25,8 +25,8 @@ public class RequestLogFilter extends OncePerRequestFilter {
     private static final Logger log = LoggerFactory.getLogger(RequestLogFilter.class);
     private static final String STATE = RequestLogFilter.class.getName() + ".state";
     private static final Pattern TASK = Pattern.compile("/api/v1/tasks/([A-Za-z0-9-]{1,64})(?:/|$)");
-    @Value("${svevi.logging.slow-request-ms:2000}") private long slowRequestMs = 2000;
-    @Value("${svevi.logging.log-successful-requests:false}") private boolean successfulRequests;
+    @Value("${svlink.logging.slow-request-ms:2000}") private long slowRequestMs = 2000;
+    @Value("${svlink.logging.log-successful-requests:false}") private boolean successfulRequests;
 
     private static final class State {
         final String requestId = UUID.randomUUID().toString();

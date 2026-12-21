@@ -7,7 +7,7 @@ import type { AnnotationResource, UploadedFile } from '../types';
 import KnownSvFilterForm, { DEFAULT_KNOWN_SV_FILTERS, knownSvFilterError } from '../components/TaskSubmission/KnownSvFilterForm';
 import { ENABLE_GWAS } from '../utils/features';
 import { groupAnnotationResources, INPUT_ASSEMBLIES, reconcileResourceSelection, resourceMatchesAssembly, resourceNotice, resourceSourceLabel, resourceVersionLabel } from '../utils/annotationResources';
-import { DEFAULT_SVEVI_CONFIG, getSystemConfig, type SveviPublicConfig } from '../services/systemConfigService';
+import { DEFAULT_SVLINK_CONFIG, getSystemConfig, type SvlinkPublicConfig } from '../services/systemConfigService';
 import { formatLimitBytes, formatLimitLength } from '../utils/limitFormatting';
 import ResourceLicense, { publicUrl } from '../components/ResourceLicense';
 
@@ -27,7 +27,7 @@ export default function TaskSubmission() {
   const catalogInitialized = useRef(false);
   const [knownSvFilters, setKnownSvFilters] = useState(DEFAULT_KNOWN_SV_FILTERS);
   const [busy, setBusy] = useState(false);
-  const [limits, setLimits] = useState<SveviPublicConfig>(DEFAULT_SVEVI_CONFIG);
+  const [limits, setLimits] = useState<SvlinkPublicConfig>(DEFAULT_SVLINK_CONFIG);
   const matchFilterError = knownSvFilterError(knownSvFilters);
   const availableResources = catalog.filter((item) => item.available && resourceMatchesAssembly(item, assembly));
   const resourceGroups = groupAnnotationResources(catalog.filter((item) => resourceMatchesAssembly(item, assembly)));

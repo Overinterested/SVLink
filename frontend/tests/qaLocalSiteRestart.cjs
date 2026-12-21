@@ -7,7 +7,7 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '../..');
 const home = process.env.SITE_HOME;
 if (!home) throw new Error('Set SITE_HOME to the managed QA deployment');
-const site = process.env.SITE_URL || 'http://127.0.0.1:5176/svevi';
+const site = process.env.SITE_URL || 'http://127.0.0.1:5176/svlink';
 const output = path.join(home, 'browser-acceptance');
 const taskId = fs.readFileSync(path.join(output, 'task-id.txt'), 'utf8').trim();
 for (const action of ['stop', 'start', 'check']) {

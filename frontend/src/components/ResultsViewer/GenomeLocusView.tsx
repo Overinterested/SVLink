@@ -48,13 +48,13 @@ export default function GenomeLocusView({ taskId, variantKey, resources, initial
   const svInterval = sv && region ? visibleLocusInterval({ ...sv, end: sv.type === 'INS' || sv.type === 'BND' ? sv.start : sv.end, recordId: sv.id, recordKey: '', resourceId: '' }, region) : null;
   const options = initialResource && !resources.some((item) => item.value === initialResource)
     ? [{ value: initialResource, label: initialResource }, ...resources] : resources;
-  return <div className="sveiv-genome-locus">
-    <div className="sveiv-locus-controls"><label>Annotation resource<Select aria-label="Genome locus resource" value={resource} open={resourceMenuOpen} onDropdownVisibleChange={setResourceMenuOpen} onChange={(value) => { setPage(1); setResource(value); setResourceMenuOpen(false); }} allowClear showSearch optionFilterProp="label" placeholder="All interval resources" options={options} /></label><Button loading={loading} disabled={loading} icon={<ReloadOutlined spin={loading} />} aria-label="Refresh genome locus" title="Refresh genome locus" onClick={() => setRefresh((value) => value + 1)} /></div>
+  return <div className="svlink-genome-locus">
+    <div className="svlink-locus-controls"><label>Annotation resource<Select aria-label="Genome locus resource" value={resource} open={resourceMenuOpen} onDropdownVisibleChange={setResourceMenuOpen} onChange={(value) => { setPage(1); setResource(value); setResourceMenuOpen(false); }} allowClear showSearch optionFilterProp="label" placeholder="All interval resources" options={options} /></label><Button loading={loading} disabled={loading} icon={<ReloadOutlined spin={loading} />} aria-label="Refresh genome locus" title="Refresh genome locus" onClick={() => setRefresh((value) => value + 1)} /></div>
     {loading && <div className="sdfa-locus-loading"><Spin /> Loading genome locus…</div>}
     {error && <Alert type="error" showIcon message={error} />}
     {!loading && result && <>
       <Text type="secondary">Retained matches for this input SV · {result.coordinateSystem} · {total.toLocaleString()} interval records</Text>
-      {region && <div className="sveiv-locus-window">{region.chrom}:{region.start.toLocaleString()}–{region.end.toLocaleString()}</div>}
+      {region && <div className="svlink-locus-window">{region.chrom}:{region.start.toLocaleString()}–{region.end.toLocaleString()}</div>}
       {!!result.truncated && <Alert type="info" showIcon message={`Showing ${count.toLocaleString()} of ${total.toLocaleString()} interval records`} />}
       {!!hidden && <Alert type="info" showIcon message={`${hidden} records on this page fall outside the displayed contig/window.`} />}
       {!count || !region ? <Empty description="No retained interval matches for this selection." /> : <div className="sdfa-locus-scroll"><div style={{ minWidth: 760 }}><svg className="sdfa-locus-svg" viewBox={`0 0 ${width} ${Math.max(150, height)}`} role="img" aria-label="Genome locus annotation tracks">

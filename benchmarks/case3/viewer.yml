@@ -1,0 +1,14 @@
+---
+AnnotSV_ID:
+    POSITION: 1
+ACMG_class:
+    POSITION: 2
+SV_type:
+    POSITION: 3
+Annotation_mode:
+    POSITION: 4
+Gene_name:
+    POSITION: 5
+GCST007517_source_rows:
+    POSITION: 6
+    RENAME: "GCST007517 source rows"

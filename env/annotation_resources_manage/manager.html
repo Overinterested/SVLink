@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>SVEvi | Annotation resources</title>
+  <title>SVLink | Annotation resources</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
         integrity="sha384-9Z9AuAj0Xi0z7WFOSgjjow8EnNY9wPNp925TVLlAyWhvZPsf5Ks23Ex0mxIrWJzJ"
         crossorigin="anonymous">
@@ -118,7 +118,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-name">SVEVI / LOCAL</span><span class="brand-title">Annotation resources</span></div>
+    <div class="brand"><span class="brand-name">SVLINK / LOCAL</span><span class="brand-title">Annotation resources</span></div>
     <span class="topbar-note">Single-admin console</span>
   </header>
   <div class="app-shell">
@@ -141,7 +141,7 @@
         <div class="nav-group">
           <p class="nav-heading">Operations</p>
           <div class="nav-list">
-            <button type="button" data-tab="jobs">Jobs and SVEvi</button>
+            <button type="button" data-tab="jobs">Jobs and SVLink</button>
             <button type="button" data-tab="tutorial">Guide</button>
           </div>
         </div>
@@ -222,10 +222,10 @@
       </section>
 
       <section id="jobs" class="workspace" aria-labelledby="jobs-title" hidden>
-        <h1 id="jobs-title">Jobs and SVEvi integration</h1>
+        <h1 id="jobs-title">Jobs and SVLink integration</h1>
         <p class="intro">Resource jobs run one at a time, with a queue limit of 16. Failed jobs retain their error details. Source files are not deleted automatically.</p>
-        <div class="toolbar"><button type="button" id="refreshJobs">Refresh jobs</button><button class="primary" type="button" id="link">Create GRCh38 SVEvi configuration</button></div>
-        <div class="notice">Integration reuses the central registry and pinned resource versions. This action only creates configuration arguments; it does not change or restart SVEvi. Public web resource management remains disabled.</div>
+        <div class="toolbar"><button type="button" id="refreshJobs">Refresh jobs</button><button class="primary" type="button" id="link">Create GRCh38 SVLink configuration</button></div>
+        <div class="notice">Integration reuses the central registry and pinned resource versions. This action only creates configuration arguments; it does not change or restart SVLink. Public web resource management remains disabled.</div>
         <div class="table-scroll"><table><thead><tr><th>Job</th><th>Type and status</th><th>Result or error</th></tr></thead><tbody id="jobList"></tbody></table></div>
       </section>
 

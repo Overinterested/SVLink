@@ -25,7 +25,7 @@ class GwasScriptsTest(unittest.TestCase):
         convert = HERE / 'convert_gwas_catalog_ecc.sh'
         self.assertTrue(download.exists(), 'download entry point is missing')
         self.assertTrue(convert.exists(), 'conversion entry point is missing')
-        with tempfile.TemporaryDirectory(prefix='svevi-gwas-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='svlink-gwas-') as tmp:
             tmp = Path(tmp)
             web = tmp / 'web' / '2026/10/22'
             web.mkdir(parents=True)
@@ -168,10 +168,10 @@ System.out.println(s);}}}}''')
                 self.assertIn('VALUE\tGWAS_Catalog:2026-10-22:3\tPUBMEDID\t-9223372036854775808\n',p.stdout)
                 for spec in specs.values():
                     self.assertIn('FIELD\t'+spec['group']+'\t'+spec['field']+'\t'+spec['type'], p.stdout)
-                # Real SVEvi annotation runtime must consume grouped native ECC
+                # Real SVLink annotation runtime must consume grouped native ECC
                 # columns and preserve source text without an attributes JSON column.
                 runtime=tmp/'runtime'
-                subprocess.run(['bash',str(HERE/'build_sveiv_annotation_runtime.sh'),str(runtime)],check=True,capture_output=True)
+                subprocess.run(['bash',str(HERE/'build_svlink_annotation_runtime.sh'),str(runtime)],check=True,capture_output=True)
                 vcf=tmp/'input.vcf'
                 vcf.write_text('##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n'
                                '1\t9\ta\tN\t<DEL>\t.\tPASS\tSVTYPE=DEL;END=20;SVLEN=-11\n'
@@ -185,7 +185,7 @@ System.out.println(s);}}}}''')
                 hit_sets=[]
                 for plan in ('scan','contig'):
                     dest=tmp/('annotation-'+plan)
-                    p=subprocess.run(['java','-Xmx256m','-cp',str(runtime/'annotate-ecc-sveiv.jar')+os.pathsep+str(runtime/'*'),
+                    p=subprocess.run(['java','-Xmx256m','-cp',str(runtime/'annotate-ecc-svlink.jar')+os.pathsep+str(runtime/'*'),
                         'edu.sysu.pmglab.sdfa.command.AnnotateEccProgram','--input',str(vcf),'--output',str(dest),
                         '--resource-root',str(output.parent),'--catalog',str(catalog),'--resources','gwas_catalog',
                         '--assembly','GRCh38','--threads','1','--query-plan',plan],capture_output=True,text=True,check=True)
@@ -205,12 +205,12 @@ System.out.println(s);}}}}''')
                 # through the same report builder used by the web worker.
                 import argparse
                 from unittest.mock import patch
-                from svevi_report_export.build_full_report import build
-                from svevi_report_export.export_results import export_associations
+                from svlink_report_export.build_full_report import build
+                from svlink_report_export.export_results import export_associations
                 report=argparse.Namespace(task_id='gwas-contract',vcf=vcf,annotation_dir=dest,output=dest/'export',
                     assembly='GRCh38',resource_root=output.parent,catalog=catalog,gencode_gtf=None,refseq_gtf=None,
                     reference_context_only=False,profile='server')
-                with patch('svevi_report_export.plot_report.build_figures',return_value={}):build(report)
+                with patch('svlink_report_export.plot_report.build_figures',return_value={}):build(report)
                 with sqlite3.connect(dest/'results.sqlite') as db:
                     self.assertEqual(12,db.execute('SELECT count(*) FROM hits').fetchone()[0])
                     self.assertEqual(5,db.execute('SELECT count(*) FROM variants').fetchone()[0])

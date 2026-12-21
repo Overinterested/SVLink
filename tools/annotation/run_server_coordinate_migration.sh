@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 HERE="$(cd -- "$(dirname -- "$0")" && pwd)"
-ROOT="${1:-/srv/svevi/resources}"
+ROOT="${1:-/srv/svlink/resources}"
 EXPECTED_HOST="${EXPECTED_HOST:-compute01}"
 if [[ "$(hostname -s)" != "$EXPECTED_HOST" ]]; then
   printf 'Expected compute node %s; current node is %s\n' "$EXPECTED_HOST" "$(hostname -s)" >&2

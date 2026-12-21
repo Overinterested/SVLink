@@ -79,7 +79,7 @@ class Projection:
                 local = Path(__file__).resolve().parents[1] / 'local'
                 if str(local) not in sys.path:
                     sys.path.insert(0, str(local))
-                from svevi_local.registry import Registry
+                from svlink_local.registry import Registry
                 if not self.repository:
                     raise ValueError('Installed resource registry required for reference attributes')
                 self.registry = Registry(self.repository)

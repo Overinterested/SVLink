@@ -3,7 +3,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
-from svevi_report_export.build_full_report import schema
+from svlink_report_export.build_full_report import schema
 from genome_locus import genome_locus, reference_record, reference_matches
 
 

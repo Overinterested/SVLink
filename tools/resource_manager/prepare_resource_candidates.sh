@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 "$PYTHON_BIN" "$HERE/resource_inventory.py" \
   --root "$ROOT" --output "$ROOT/management/report" \

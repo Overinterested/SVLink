@@ -22,7 +22,7 @@ ITEMS=[('1000g_sv','0001-1000G_SV_freezeV3_GRCh38','1000G_SV_freezeV3_GRCh38.ecc
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root',type=Path,default=Path('/srv/svevi/resources'))
+    p.add_argument('--root',type=Path,default=Path('/srv/svlink/resources'))
     p.add_argument('--sources',type=Path,help='Directory with the four source basenames; otherwise fixed selected repair batch')
     p.add_argument('--output',type=Path)
     p.add_argument('--java',default=os.environ.get('JAVA_BIN',shutil.which('java17') or 'java'))

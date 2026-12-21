@@ -35,12 +35,12 @@ def configure(home):
     values = {
         'local.yml': {
             'spring': {'datasource': {'url': 'jdbc:h2:file:' + str(home / 'state/tasks')}},
-            'svevi': {'limits': limits, 'feedback': {'directory': str(home / 'feedback')}},
+            'svlink': {'limits': limits, 'feedback': {'directory': str(home / 'feedback')}},
             'sdfa': {
                 'upload-dir': str(home / 'uploads'), 'result-dir': str(home / 'results'),
                 'jar-path': str(SOURCE / 'backend/libs/SDFA5.0.jar'),
                 'jar-directory': str(SOURCE / 'backend/libs'),
-                'annotate-ecc-jar-path': str(SOURCE / 'runtime/annotation/annotate-ecc-sveiv.jar'),
+                'annotate-ecc-jar-path': str(SOURCE / 'runtime/annotation/annotate-ecc-svlink.jar'),
                 'report-python': sys.executable,
                 'report-script': str(SOURCE / 'tools/result_export/build_report.py'),
                 'export-script': str(SOURCE / 'tools/result_export/export_results.py'),
@@ -50,7 +50,7 @@ def configure(home):
             'logging': {'file': {'name': str(home / 'logs/application.log')}},
         },
         'resources.yml': {
-            'svevi': {'gene-locus-root': str(home / 'gene-locus-store')},
+            'svlink': {'gene-locus-root': str(home / 'gene-locus-store')},
             'sdfa': {'annotation-resource-root': str(home / 'resources'),
                      'annotation-catalog': str(home / 'resources/catalog.json'),
                      'local-repository': '', 'public-resource-packages': '', 'dbnsfp-context-ecc': '', 'dbnsfp-context-ecc-grch37': ''},
@@ -91,7 +91,7 @@ def demo(home):
     if backup.exists():
         raise ValueError('Backup exists; configuration preserved')
     shutil.copy2(target, backup)
-    value = {'svevi': {'gene-locus-root': deployment['geneLocusRoot']},
+    value = {'svlink': {'gene-locus-root': deployment['geneLocusRoot']},
              'sdfa': {'annotation-resource-root': deployment['resourceRoot'],
                       'annotation-catalog': deployment['catalog'], 'local-repository': '',
                       'public-resource-packages': '', 'dbnsfp-context-ecc': '', 'dbnsfp-context-ecc-grch37': ''}}
@@ -99,7 +99,7 @@ def demo(home):
     save_new(stage, value)
     stage.replace(target)
     print('Demo input inside container:', deployment['inputVcf'])
-    print('On the host: SVEVI_HOME/private-demo/sources/input.vcf')
+    print('On the host: SVLINK_HOME/private-demo/sources/input.vcf')
 
 
 def serve(home):
@@ -111,7 +111,7 @@ def serve(home):
                '--spring.profiles.active=server',
                '--spring.config.additional-location=file:' + str(home / 'resources.yml')
                + ',file:' + str(home / 'local.yml'), '--server.address=0.0.0.0', '--server.port=8080',
-               '--sdfa.cors.allowed-origins=' + os.environ.get('SVEVI_SITE_ORIGIN', 'http://127.0.0.1:8084')]
+               '--sdfa.cors.allowed-origins=' + os.environ.get('SVLINK_SITE_ORIGIN', 'http://127.0.0.1:8084')]
     os.execv(command[0], command)
 
 
@@ -128,7 +128,7 @@ def main():
     elif args.action == 'serve':
         serve(home)
     elif args.action == 'check':
-        with urllib.request.urlopen('http://127.0.0.1:8080/svevi/api/v1/system/config', timeout=5) as response:
+        with urllib.request.urlopen('http://127.0.0.1:8080/svlink/api/v1/system/config', timeout=5) as response:
             assert isinstance(json.load(response), dict)
         print('Backend JSON ready; browser/task/export acceptance is separate')
     else:

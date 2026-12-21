@@ -128,11 +128,11 @@ public class SpecialFixture {public static void main(String[] a)throws Exception
         self.assertNotIn('sourceEccRow', record)  # A query summary is not a physical reference row.
         import argparse, sqlite3
         from unittest.mock import patch
-        from svevi_report_export.build_full_report import build
-        from svevi_report_export.export_results import export_table
+        from svlink_report_export.build_full_report import build
+        from svlink_report_export.export_results import export_table
         args=argparse.Namespace(task_id='special',vcf=work/'input.bed',annotation_dir=out,output=out/'export',
             assembly='GRCh38',resource_root=work,catalog=work/'catalog.json',gencode_gtf=None,refseq_gtf=None,profile='portable')
-        with patch('svevi_report_export.plot_report.build_figures',return_value={}): build(args)
+        with patch('svlink_report_export.plot_report.build_figures',return_value={}): build(args)
         manifest=json.loads((out/'export/data/manifest.json').read_text())
         self.assertEqual(1,manifest['conservationSummary']['phastcons']['scoredVariants'])
         self.assertIn('identifier_join',(out/'export/assets/variants/000000.js').read_text())

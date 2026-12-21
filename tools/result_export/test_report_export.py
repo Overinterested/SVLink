@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from svevi_report_export import build_report
+from svlink_report_export import build_report
 
 
 class ExportIdentityTest(unittest.TestCase):
@@ -22,7 +22,7 @@ const document = {
     return nodes.get(selector);
   }
 };
-const window = {__SVEVI_DATA__: {}};
+const window = {__SVLINK_DATA__: {}};
 const requests = [];
 let returnedId = 'ENSG00000142609';
 async function fetch(_url, options) {

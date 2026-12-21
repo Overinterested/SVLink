@@ -1,10 +1,10 @@
-// Run against a local SVEvi web preview with cytoBand enabled for GRCh38.
+// Run against a local SVLink web preview with cytoBand enabled for GRCh38.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { gzipSync } = require('node:zlib');
 
-const site = process.env.SITE_URL || 'http://127.0.0.1:5174/svevi';
+const site = process.env.SITE_URL || 'http://127.0.0.1:5174/svlink';
 const output = process.env.SITE_OUTPUT;
 const alt = 'A' + 'CTGA'.repeat(82);
 const records = [

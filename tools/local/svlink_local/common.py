@@ -7,7 +7,7 @@ import re
 import tempfile
 from pathlib import Path
 
-VERSION = 'svevi-local/1.0.0'
+VERSION = 'svlink-local/1.0.0'
 MAX_LINE = 1024 * 1024
 MAX_JSON = 4 * 1024 * 1024
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\Z')

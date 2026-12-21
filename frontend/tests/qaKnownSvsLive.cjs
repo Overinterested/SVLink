@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const url = process.env.SVEVI_QA_URL || 'http://127.0.0.1:5174/svevi/summary/caf12344-a93c-4425-9fbc-8a310f614bf6';
+const url = process.env.SVLINK_QA_URL || 'http://127.0.0.1:5174/svlink/summary/caf12344-a93c-4425-9fbc-8a310f614bf6';
 const out = path.resolve(__dirname, '../../data/qa/known-svs-20261030');
 fs.mkdirSync(out, { recursive: true });
 

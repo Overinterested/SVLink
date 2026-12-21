@@ -1,7 +1,7 @@
-# Copy to /etc/svevi/svevi-server.yml and edit values for this server.
+# Copy to /etc/svlink/svlink-server.yml and edit values for this server.
 # Apply changes with a restart; the running process does not hot-reload this file.
-svevi:
-  product-name: SVEvi
+svlink:
+  product-name: SVLink
   logging:
     slow-request-ms: 2000
     # Enable briefly for a specific investigation; normal polling otherwise logs at DEBUG.
@@ -10,7 +10,7 @@ svevi:
   benchmark:
     gnu-time-path: ""
   # Immutable resource models installed once; retain versions used by existing tasks.
-  gene-locus-root: /srv/svevi/resources/gene-locus-store
+  gene-locus-root: /srv/svlink/resources/gene-locus-store
   limits:
     max-upload-bytes: 500000000
     max-decompressed-bytes: 2147483648
@@ -55,7 +55,7 @@ svevi:
 # retain up to 14 daily periods and 1 GB of archives (not a filesystem quota).
 logging:
   file:
-    name: /var/lib/svevi/logs/svevi-web.log
+    name: /var/lib/svlink/logs/svlink-web.log
   level:
     com.fudan.sdfa: INFO
   logback:
@@ -66,7 +66,7 @@ logging:
       clean-history-on-start: true
 
 # Example:
-# Set SVEVI_DB_URL/SVEVI_DB_USER/SVEVI_DB_PASSWORD privately first.
+# Set SVLINK_DB_URL/SVLINK_DB_USER/SVLINK_DB_PASSWORD privately first.
 # SPRING_PROFILES_ACTIVE=prod \
-# SPRING_CONFIG_ADDITIONAL_LOCATION=file:/etc/svevi/svevi-server.yml \
-# java -jar svevi-web-server.jar
+# SPRING_CONFIG_ADDITIONAL_LOCATION=file:/etc/svlink/svlink-server.yml \
+# java -jar svlink-web-server.jar

@@ -30,7 +30,7 @@ def main():
         variants=db.execute('SELECT count(*) FROM variants').fetchone()[0]
         hits=db.execute('SELECT count(*) FROM hits WHERE retained=1').fetchone()[0]
         module.offline_summary_assets(db,a.output)
-    result=dict(schema='sveiv-summary-asset-benchmark/v1',seconds=round(time.monotonic()-started,3),
+    result=dict(schema='svlink-summary-asset-benchmark/v1',seconds=round(time.monotonic()-started,3),
         peakRssBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*(1 if sys.platform=='darwin' else 1024),
         variantCount=variants,retainedHits=hits,source=str(a.baseline_source or Path(module.__file__)),
         outputBytes=sum(f.stat().st_size for f in a.output.rglob('*') if f.is_file()),

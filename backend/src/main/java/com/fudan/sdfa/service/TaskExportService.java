@@ -27,7 +27,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 
 @Service
 public class TaskExportService {
@@ -42,7 +42,7 @@ public class TaskExportService {
     private final AtomicBoolean active=new AtomicBoolean();
     private volatile boolean ready;
     private final HeavyIoBudget heavyIo;
-    private final SveviLimitsProperties limits;
+    private final SvlinkLimitsProperties limits;
     @org.springframework.beans.factory.annotation.Autowired private DbnsfpContextService dbnsfp;
     private final java.util.ArrayDeque<Path> queue=new java.util.ArrayDeque<>();
     private final Map<Path,Long> reservations=new java.util.HashMap<>();
@@ -53,11 +53,11 @@ public class TaskExportService {
     @Value("${sdfa.export-script:../tools/result_export/export_results.py}") private String script;
     @Value("${sdfa.task-timeout-sec:3600}") private long timeout=3600;
     @Value("${sdfa.local-repository:}") private String localRepository="";
-    @Value("${svevi.gene-locus-root:}") private String geneLocusRoot="";
+    @Value("${svlink.gene-locus-root:}") private String geneLocusRoot="";
     @org.springframework.beans.factory.annotation.Autowired
-    public TaskExportService(ObjectMapper mapper,FileService files,TaskAccessService access,TaskStorageService storage,HeavyIoBudget heavyIo,SveviLimitsProperties limits){this.mapper=mapper;this.files=files;this.access=access;this.storage=storage;this.heavyIo=heavyIo;this.limits=limits;}
+    public TaskExportService(ObjectMapper mapper,FileService files,TaskAccessService access,TaskStorageService storage,HeavyIoBudget heavyIo,SvlinkLimitsProperties limits){this.mapper=mapper;this.files=files;this.access=access;this.storage=storage;this.heavyIo=heavyIo;this.limits=limits;}
 
-    public TaskExportService(ObjectMapper mapper,FileService files,TaskAccessService access,TaskStorageService storage) { this(mapper,files,access,storage,new HeavyIoBudget(),new SveviLimitsProperties()); }
+    public TaskExportService(ObjectMapper mapper,FileService files,TaskAccessService access,TaskStorageService storage) { this(mapper,files,access,storage,new HeavyIoBudget(),new SvlinkLimitsProperties()); }
 
     public JsonNode validate(Map<String,Object> request) {
         JsonNode value=mapper.valueToTree(request);
@@ -187,7 +187,7 @@ public class TaskExportService {
     private ObjectNode response(JsonNode state) {
         ObjectNode response=((ObjectNode)state).deepCopy();response.remove(List.of("request","fileName","reservedBytes","artifactCleanupPending"));
         for(String name:List.of("mode","fields","variantKeys","subEvent","snapshot","requestKey"))if(state.path("request").has(name))response.set(name,state.path("request").get(name));
-        if(state.path("status").asText().equals("COMPLETED"))response.put("downloadUrl","/svevi/api/v1/tasks/"+state.path("taskId").asText()+"/exports/"+state.path("exportId").asText()+"/download");
+        if(state.path("status").asText().equals("COMPLETED"))response.put("downloadUrl","/svlink/api/v1/tasks/"+state.path("taskId").asText()+"/exports/"+state.path("exportId").asText()+"/download");
         return response;
     }
     private void write(Path directory,JsonNode state) throws IOException {
@@ -319,7 +319,7 @@ public class TaskExportService {
                     command.set(1,"-m");command.add(2,scriptPath.getParent().getFileName()+".export_results");
                     builder=new ProcessBuilder(command).directory(scriptPath.getParent().getParent().toFile());
                 }
-                if(!geneLocusRoot.isBlank())builder.environment().put("SVEVI_GENE_LOCUS_ROOT",geneLocusRoot);
+                if(!geneLocusRoot.isBlank())builder.environment().put("SVLINK_GENE_LOCUS_ROOT",geneLocusRoot);
                 process=builder.redirectErrorStream(true).redirectOutput(directory.resolve("export.log").toFile()).start();
                 long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(timeout);
                 while(!process.waitFor(250,TimeUnit.MILLISECONDS)){

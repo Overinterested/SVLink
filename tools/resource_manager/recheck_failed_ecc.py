@@ -45,7 +45,7 @@ def failed_files(snapshot, only=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root',type=Path,default=Path('/srv/svevi/resources'))
+    p.add_argument('--root',type=Path,default=Path('/srv/svlink/resources'))
     p.add_argument('--jar',type=Path)
     p.add_argument('--java',default=os.environ.get('JAVA_BIN',shutil.which('java17') or 'java'))
     p.add_argument('--javac',default=os.environ.get('JAVAC_BIN','javac'))

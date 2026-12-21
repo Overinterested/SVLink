@@ -58,13 +58,13 @@ test('browser downloads use task ID routes without a cookie session', async () =
   Object.defineProperty(globalThis, 'document', { configurable: true, value: { createElement: () => ({ href: '', click() { opened.push(this.href); } }) } });
   api.defaults.adapter = async (config) => { requests.push(config); return { data: {}, status: 200, statusText: 'OK', headers: {}, config }; };
   await taskService.downloadResult('task-download');
-  assert.equal(opened[0], 'https://sdfa.example/svevi/api/v1/tasks/task-download/download');
+  assert.equal(opened[0], 'https://sdfa.example/svlink/api/v1/tasks/task-download/download');
   await taskService.downloadAssociationTsv('task-download');
-  assert.equal(opened[1], 'https://sdfa.example/svevi/api/v1/tasks/task-download/exports/stream?kind=associations&format=tsv');
+  assert.equal(opened[1], 'https://sdfa.example/svlink/api/v1/tasks/task-download/exports/stream?kind=associations&format=tsv');
   await taskService.downloadHtmlReport('task-download');
-  assert.equal(opened[2], 'https://sdfa.example/svevi/api/v1/tasks/task-download/export/html/download');
+  assert.equal(opened[2], 'https://sdfa.example/svlink/api/v1/tasks/task-download/export/html/download');
   await assert.rejects(openTaskFile('task-download', 'https://other.example/file'), /invalid download/);
-  await assert.rejects(openTaskFile('task-download', '/svevi/api/v1/tasks/task-download/download?token=secret'), /invalid download/);
+  await assert.rejects(openTaskFile('task-download', '/svlink/api/v1/tasks/task-download/download?token=secret'), /invalid download/);
   assert.equal(requests.length, 0);
 });
 

@@ -25,12 +25,12 @@
     function draw(){if(!alive()||!payload)return;$('genomeCanvas').innerHTML=svg(payload,region);$('genomeCanvas').querySelectorAll('[data-genome-record]').forEach(n=>{n.onclick=()=>detail(n.dataset.genomeRecord);n.onkeydown=e=>{if(e.key==='Enter')detail(n.dataset.genomeRecord);};});}
     async function detail(key){const token=++detailGeneration,item=payload.items.find(r=>r.recordKey===key);if(!item)return;const name=payload.tracks.find(r=>r.resourceId===resource)?.label||resource;$('genomeRecord').textContent=item.recordId+' · '+item.chrom+':'+item.start+'–'+item.end;
       if(hooks.record){hooks.record(key,v.variantKey||v.id,name,item.recordId,item);return;}
-      const config=window.__SVEVI_EXPORT_API__;if(!config){if(hooks.record)hooks.record(key,v.variantKey||v.id,name,item.recordId);return;}
-      try{const response=await fetch(config.base+'/record?'+new URLSearchParams({recordKey:key}),{headers:{'X-SVEVI-Export-Token':config.token},signal:controller.signal});const r=await response.json();if(!response.ok)throw new Error(r.error||'Reference detail unavailable');if(!alive()||token!==detailGeneration||!payload.items.some(x=>x.recordKey===key))return;
+      const config=window.__SVLINK_EXPORT_API__;if(!config){if(hooks.record)hooks.record(key,v.variantKey||v.id,name,item.recordId);return;}
+      try{const response=await fetch(config.base+'/record?'+new URLSearchParams({recordKey:key}),{headers:{'X-SVLINK-Export-Token':config.token},signal:controller.signal});const r=await response.json();if(!response.ok)throw new Error(r.error||'Reference detail unavailable');if(!alive()||token!==detailGeneration||!payload.items.some(x=>x.recordKey===key))return;
         $('genomeRecord').innerHTML='<h3>'+esc(r.recordId)+'</h3><div class="table-wrap"><table><tbody>'+Object.entries(r.parsedAttributes||{}).map(([k,val])=>'<tr><th>'+esc(k)+'</th><td>'+esc(typeof val==='object'?JSON.stringify(val):val)+'</td></tr>').join('')+'</tbody></table></div>';
       }catch(e){if(alive()&&token===detailGeneration&&e.name!=='AbortError')$('genomeRecord').textContent=e.message;}}
     async function load(){const token=++generation;detailGeneration++;controller?.abort();controller=new AbortController();$('genomeRecord').textContent='';$('genomeStatus').textContent='Loading selected reference track…';
-      try{const config=window.__SVEVI_EXPORT_API__;if(config){const q=new URLSearchParams({variantKey:v.variantKey||v.id,page:String(page),pageSize:'100',...(resource?{resource}:{})});const response=await fetch(config.base+'/genome-locus?'+q,{headers:{'X-SVEVI-Export-Token':config.token},signal:controller.signal});const body=await response.json();if(!response.ok)throw new Error(body.error||'Could not load genome locus');payload=body;}
+      try{const config=window.__SVLINK_EXPORT_API__;if(config){const q=new URLSearchParams({variantKey:v.variantKey||v.id,page:String(page),pageSize:'100',...(resource?{resource}:{})});const response=await fetch(config.base+'/genome-locus?'+q,{headers:{'X-SVLINK-Export-Token':config.token},signal:controller.signal});const body=await response.json();if(!response.ok)throw new Error(body.error||'Could not load genome locus');payload=body;}
         else payload=await hooks.offline(resource,page);
         if(!alive()||token!==generation)return;resource=payload.resourceId;region=null;$('genomeResource').innerHTML=payload.tracks.map(r=>'<option value="'+esc(r.resourceId)+'">'+esc(r.label)+' ('+r.total.toLocaleString()+')</option>').join('');$('genomeResource').value=resource;
         $('genomePrev').disabled=page<=1;$('genomeNext').disabled=!payload.hasNext;$('genomePage').textContent='Page '+page;
@@ -38,8 +38,8 @@
       }catch(e){if(alive()&&token===generation&&e.name!=='AbortError')$('genomeStatus').textContent=e.message;}}
     $('genomeResource').onchange=()=>{resource=$('genomeResource').value;page=1;load();};$('genomePrev').onclick=()=>{page--;load();};$('genomeNext').onclick=()=>{page++;load();};$('genomeFit').onclick=()=>{region=null;draw();};
     const zoom=f=>{if(!payload)return;const rows=payload.items.filter(r=>String(r.chrom).replace(/^chr/,'')===String(v.chrom).replace(/^chr/,''));const start=region?.start??Math.min(v.start,...rows.map(r=>r.start)),end=region?.end??Math.max(v.end,...rows.map(r=>r.end)),center=(start+end)/2,half=Math.max(5,(end-start+1)*f/2);region={start:Math.max(1,Math.floor(center-half)),end:Math.ceil(center+half)};draw();};
-    $('genomeIn').onclick=()=>zoom(.5);$('genomeOut').onclick=()=>zoom(2);$('genomeSvg').onclick=()=>{if(payload)hooks.download(svg(payload,region),'SVEvi-genome-locus.svg','image/svg+xml');};await load();
+    $('genomeIn').onclick=()=>zoom(.5);$('genomeOut').onclick=()=>zoom(2);$('genomeSvg').onclick=()=>{if(payload)hooks.download(svg(payload,region),'SVLink-genome-locus.svg','image/svg+xml');};await load();
   }
   if(typeof module!=='undefined')module.exports={svg};
-  if(typeof window!=='undefined')window.SVEviGenomeLocus={open};
+  if(typeof window!=='undefined')window.SVLinkGenomeLocus={open};
 })();

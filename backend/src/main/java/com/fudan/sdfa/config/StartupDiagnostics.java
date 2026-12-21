@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 public class StartupDiagnostics {
     private static final Logger log = LoggerFactory.getLogger(StartupDiagnostics.class);
     private final Environment environment;
-    private final SveviLimitsProperties limits;
-    public StartupDiagnostics(Environment environment, SveviLimitsProperties limits) {
+    private final SvlinkLimitsProperties limits;
+    public StartupDiagnostics(Environment environment, SvlinkLimitsProperties limits) {
         this.environment = environment; this.limits = limits;
     }
     @EventListener(ApplicationReadyEvent.class)
@@ -27,7 +27,7 @@ public class StartupDiagnostics {
         log.info("event=reference_result_json_configuration maxStringChars={} maxObjectBytes={}",
                 limits.getMaxResultJsonStringChars(), limits.getMaxRecordObjectBytes());
         // Explicit allowlist: never dump the Environment, database URLs, credentials or tokens.
-        for (String key : new String[]{"sdfa.upload-dir", "sdfa.result-dir", "sdfa.annotation-resource-root", "sdfa.annotation-catalog", "svevi.gene-locus-root", "sdfa.dbnsfp-context-ecc", "sdfa.dbnsfp-context-ecc-grch37", "sdfa.dbnsfp-runtime", "logging.file.name"}) {
+        for (String key : new String[]{"sdfa.upload-dir", "sdfa.result-dir", "sdfa.annotation-resource-root", "sdfa.annotation-catalog", "svlink.gene-locus-root", "sdfa.dbnsfp-context-ecc", "sdfa.dbnsfp-context-ecc-grch37", "sdfa.dbnsfp-runtime", "logging.file.name"}) {
             String value = environment.getProperty(key, "");
             log.info("event=storage_configuration property={} path={}", key, value.replaceAll("[\\r\\n\\t]", "_"));
         }

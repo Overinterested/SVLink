@@ -28,7 +28,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
-# SVEvi: local IDE, libraries and generated output
+# SVLink: local IDE, libraries and generated output
 .idea/
 *.iml
 *.jar
@@ -78,3 +78,11 @@ build/
 /.local/
 .cache/
 /env/local_web_test.sh
+
+/config/*.yml
+*.bak
+*.back
+*.p12
+*.jks
+/benchmarks/hg002/source/
+/benchmarks/hg002/samples/

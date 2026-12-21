@@ -41,7 +41,7 @@ public class SqliteResultReader {
     @Value("${sdfa.sqlite-cache-kib:4096}") private int cacheKib = 4096;
     private final Map<CountKey, CountEntry> countCache = new ConcurrentHashMap<>();
     public SqliteResultReader(ObjectMapper mapper) {
-        this(mapper, new ReferenceRecordJson(mapper, new com.fudan.sdfa.config.SveviLimitsProperties()));
+        this(mapper, new ReferenceRecordJson(mapper, new com.fudan.sdfa.config.SvlinkLimitsProperties()));
     }
     @org.springframework.beans.factory.annotation.Autowired
     SqliteResultReader(ObjectMapper mapper, ReferenceRecordJson referenceJson) {

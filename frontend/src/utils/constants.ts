@@ -17,7 +17,7 @@ export const TaskStatusLabels: Record<string, string> = {
   FAILED: 'Failed',
 };
 
-export const PUBLIC_BASE_PATH = '/svevi/';
+export const PUBLIC_BASE_PATH = '/svlink/';
 export const ROUTER_BASENAME = PUBLIC_BASE_PATH.replace(/\/$/, '');
 export const API_CONTEXT_PATH = PUBLIC_BASE_PATH.replace(/\/$/, '');
 export const API_BASE_URL = `${API_CONTEXT_PATH}/api/v1`;

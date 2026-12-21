@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const site = process.env.CONTACT_QA_SITE || 'http://127.0.0.1:5186/svevi';
+const site = process.env.CONTACT_QA_SITE || 'http://127.0.0.1:5186/svlink';
 const output = path.resolve(process.env.CONTACT_QA_OUT || '../data/qa/contact-20261106');
 fs.mkdirSync(output, { recursive: true });
 
@@ -18,7 +18,7 @@ fs.mkdirSync(output, { recursive: true });
     await page.goto(site + '/contact');
     await page.getByRole('button', { name: 'Send feedback', exact: true }).waitFor();
     assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'CONTACT & FEEDBACK');
-    assert.equal(await page.locator('.svevi-contact > header, .svevi-contact .ant-breadcrumb').count(), 0);
+    assert.equal(await page.locator('.svlink-contact > header, .svlink-contact .ant-breadcrumb').count(), 0);
     assert.equal(await page.locator('.contact-website img').count(), 1);
     assert.equal(await page.locator('.contact-group-logo').evaluate(image => image.getBoundingClientRect().width), 92);
     assert.equal(await page.locator('.contact-member img').first().evaluate(image => image.getBoundingClientRect().width), 144);
@@ -53,7 +53,7 @@ fs.mkdirSync(output, { recursive: true });
     assert.equal((await request).postDataJSON().submissionKey, failingKey);
     await page.getByText('Feedback received', { exact: true }).waitFor();
     await page.getByText('No reply email was provided, so the team cannot reply directly.', { exact: true }).waitFor();
-    assert.match(await page.locator('.contact-feedback').innerText(), /SVEvi-[a-f0-9-]{36}/);
+    assert.match(await page.locator('.contact-feedback').innerText(), /SVLink-[a-f0-9-]{36}/);
     evidence.checks.push('Required validation, failed POST retains message, retry reuses idempotency key, real backend saves and returns receipt');
 
     await page.getByRole('button', { name: 'Send another message' }).click();

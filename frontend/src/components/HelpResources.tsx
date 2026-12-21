@@ -31,11 +31,11 @@ export default function HelpResources() {
   const visible = resources.filter(item => assembly === 'All' || resourceMatchesAssembly(item, assembly));
   const downloadable = visible.filter(item => downloadUrl(item));
   return <div aria-label="Installed reference resources">
-    <p>The data-use column links to provider terms or, where no licence is stated, the source. It does not indicate whether a SVEvi archive is available. LiftOver entries use projected coordinates; identifier-based resources are shared across assemblies.</p>
+    <p>The data-use column links to provider terms or, where no licence is stated, the source. It does not indicate whether an SVLink archive is available. LiftOver entries use projected coordinates; identifier-based resources are shared across assemblies.</p>
     <p>See the provider terms for third-party data included in resources such as gnomAD. GWAS Catalog entries are curated associations.</p>
     {failed && <Alert type="error" showIcon message="Resource catalog could not be loaded" action={<Button onClick={() => setAttempt(value => value + 1)}>Retry</Button>} />}
     <Space wrap style={{ marginBottom: 12 }}><label htmlFor="help-resource-assembly">Assembly</label><Select id="help-resource-assembly" aria-label="Resource assembly" value={assembly} onChange={setAssembly} options={['All', ...new Set(resources.map(item => item.assembly))].map(value => ({ value, label: value }))} style={{ minWidth: 150 }} /><Checkbox checked={downloadsOnly} disabled={loading || failed} onChange={event => setDownloadsOnly(event.target.checked)}>Downloads only ({downloadable.length})</Checkbox>{!loading && !failed && <span>{downloadsOnly ? downloadable.length : visible.length} catalog entries</span>}</Space>
-    <Table<AnnotationResource> key={`${assembly}:${downloadsOnly}`} size="small" loading={loading} rowKey={item => `${item.assembly}:${item.id}`} scroll={{ x: 860 }} pagination={{ pageSize: 10, showSizeChanger: false }} dataSource={downloadsOnly ? downloadable : visible} locale={{ emptyText: downloadsOnly ? 'No SVEvi downloads for this assembly' : 'No resources listed' }} columns={[
+    <Table<AnnotationResource> key={`${assembly}:${downloadsOnly}`} size="small" loading={loading} rowKey={item => `${item.assembly}:${item.id}`} scroll={{ x: 860 }} pagination={{ pageSize: 10, showSizeChanger: false }} dataSource={downloadsOnly ? downloadable : visible} locale={{ emptyText: downloadsOnly ? 'No SVLink downloads for this assembly' : 'No resources listed' }} columns={[
       { title: 'Resource', render: (_, item) => <>{item.label}{item.sourceIdentityVerified === false && <div><Tag color="orange">Source identity unverified</Tag>{item.provenance && <div>{resourceNotice(item.provenance)}</div>}</div>}</> },
       { title: 'Assembly', dataIndex: 'assembly', width: 100 },
       { title: 'Version', render: (_, item) => resourceVersionLabel(item) },
@@ -44,7 +44,7 @@ export default function HelpResources() {
         return source ? <a href={source} target="_blank" rel="noopener noreferrer">Official source</a> : <span>Provider link unavailable</span>;
       } },
       { title: 'Data use', width: 160, render: (_, item) => <ResourceLicense resource={item} /> },
-      { title: 'SVEvi Downloads', width: 220, render: (_, item) => {
+      { title: 'SVLink Downloads', width: 220, render: (_, item) => {
         const license = item.license;
         const policy = typeof license === 'object' && license ? license.redistribution : undefined;
         const download = downloadUrl(item);
@@ -54,7 +54,7 @@ export default function HelpResources() {
           : policy === 'prohibited' ? 'Official source only'
           : policy === 'local-only' ? 'Local use only' : 'Official source only';
         return download ? <Space direction="vertical" size={4} style={{ maxWidth: '100%' }}>
-          <Button size="small" icon={<DownloadOutlined aria-hidden="true" />} href={download} download>Download SVEvi Format</Button>
+          <Button size="small" icon={<DownloadOutlined aria-hidden="true" />} href={download} download>Download SVLink Format</Button>
           <details className="help-archive-checksum"><summary>Archive SHA-256</summary><code>{item.downloadSha256}</code></details>
         </Space> : <div><span>{reason}</span>{policy === 'unknown' && typeof license === 'object' && license?.notice && <details className="help-archive-checksum"><summary>Archive terms</summary><p>{license.notice}</p></details>}</div>;
       } },

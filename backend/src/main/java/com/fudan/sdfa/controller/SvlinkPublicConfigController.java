@@ -1,6 +1,6 @@
 package com.fudan.sdfa.controller;
 
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,10 +11,10 @@ import java.util.Map;
 /** Product-facing limits only; internal paths, heaps and locks stay private. */
 @RestController
 @RequestMapping("/api/v1/system")
-public class SveviPublicConfigController {
-    private final SveviLimitsProperties limits;
+public class SvlinkPublicConfigController {
+    private final SvlinkLimitsProperties limits;
     private final String productName;
-    public SveviPublicConfigController(SveviLimitsProperties limits, @Value("${svevi.product-name:SVEvi}") String productName) {
+    public SvlinkPublicConfigController(SvlinkLimitsProperties limits, @Value("${svlink.product-name:SVLink}") String productName) {
         this.limits = limits; this.productName = productName;
     }
     @GetMapping("/config")

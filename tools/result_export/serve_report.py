@@ -13,10 +13,10 @@ import threading
 from urllib.parse import urlsplit, parse_qs
 import uuid
 
-from svevi_report_export.annotation_export import export_fields
-from svevi_report_export.export_results import export_table, license_preflight
-from svevi_report_export.genome_locus import genome_locus, reference_record, reference_matches
-from svevi_report_export.object_store import detail_record, reference_session
+from svlink_report_export.annotation_export import export_fields
+from svlink_report_export.export_results import export_table, license_preflight
+from svlink_report_export.genome_locus import genome_locus, reference_record, reference_matches
+from svlink_report_export.object_store import detail_record, reference_session
 
 
 class ReportServer(ThreadingHTTPServer):
@@ -107,7 +107,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.json(dict(error='Invalid local host'), 403); return False
         if self.headers.get('Origin') not in (None, expected):
             self.json(dict(error='Cross-origin export is not allowed'), 403); return False
-        if self.headers.get('X-SVEVI-Export-Token') != self.server.token:
+        if self.headers.get('X-SVLINK-Export-Token') != self.server.token:
             self.json(dict(error='Local export token required'), 403); return False
         return True
 
@@ -184,7 +184,7 @@ class Handler(SimpleHTTPRequestHandler):
         if route in ('/','/index.html'):
             config = dict(base='/export-api',token=self.server.token)
             html = (self.server.report/'index.html').read_text()
-            html = html.replace('</head>','<script>window.__SVEVI_EXPORT_API__='+json.dumps(config)+';</script></head>')
+            html = html.replace('</head>','<script>window.__SVLINK_EXPORT_API__='+json.dumps(config)+';</script></head>')
             raw = html.encode()
             self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8')
             self.send_header('Content-Length',str(len(raw))); self.send_header('Cache-Control','no-store')

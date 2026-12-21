@@ -4,10 +4,10 @@
 
 ## 1. 本机生成上传包
 
-本机打包需要 Java JDK 17、Python ≥3.8、bash。运行时按 Java 8 字节码目标编译，服务器建议同样使用 Java 17；服务器只需 JRE，无需 javac、Maven 或整个 SVEvi 项目。推荐优先用 Java 17；目录发布的 Errno 22 和 Python 关键字参数错误需要分别处理，不能归因于 Java 版本。
+本机打包需要 Java JDK 17、Python ≥3.8、bash。运行时按 Java 8 字节码目标编译，服务器建议同样使用 Java 17；服务器只需 JRE，无需 javac、Maven 或整个 SVLink 项目。推荐优先用 Java 17；目录发布的 Errno 22 和 Python 关键字参数错误需要分别处理，不能归因于 Java 版本。
 
 ```bash
-cd '/path/to/SVEvi'
+cd '/path/to/SVLink'
 export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 export PATH="$JAVA_HOME/bin:$PATH"
 export JAVA_BIN="$JAVA_HOME/bin/java"
@@ -15,36 +15,36 @@ export JAVAC_BIN="$JAVA_HOME/bin/javac"
 export JAR_BIN="$JAVA_HOME/bin/jar"
 mkdir -p data/releases
 bash tools/annotation/package_gene_ecc_migration.sh \
-  "$PWD/data/releases/svevi-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz"
+  "$PWD/data/releases/svlink-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz"
 ```
 
 包内包含已构建的 annotation runtime、固定版本 SDFA/ECC JAR、转换入口、迁移入口、源元数据检查器和 SHA256 清单。大小约 35 MB（压缩前约 37 MB），不包含参考资源、VCF 或测试结果。输出已存在时拒绝覆盖；需要重新构建时换一个包名。打包命令必须成功后才上传；可使用 `bash ... && scp ...` 联动，避免构建失败后仍将同名旧包上传。旧包不会因修改本地源代码而自动更新。
 
 ## 2. 使用 scp 上传
 
-以下沿用你已有的 `web.example.org:/srv/svevi/scripts/` 路径：
+以下沿用你已有的 `web.example.org:/srv/svlink/scripts/` 路径：
 
 ```bash
 scp \
-  '/path/to/SVEvi/data/releases/svevi-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz' \
-  '/path/to/SVEvi/data/releases/svevi-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz.sha256' \
-  web.example.org:/srv/svevi/scripts/
+  '/path/to/SVLink/data/releases/svlink-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz' \
+  '/path/to/SVLink/data/releases/svlink-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz.sha256' \
+  web.example.org:/srv/svlink/scripts/
 ```
 
 只上传几十 MB 的工具包；GRCh38 与 CHM13 从服务器已有 ECC 读取，GRCh37 从服务器已有 GTF.gz 和 assembly report 重建。若在 `compute01` 运行，需要确认它能访问上传目录和资源目录；不要假定两个节点一定共享文件系统。不需要把参考资源下载到本机再上传。
 
 ## 3. 在实际计算节点解包
 
-下面开始是**你在服务器终端执行**的命令。新版独立迁移器需要 bash、Python ≥3.6、Java 17、系统 sort、ps 和 GNU `/usr/bin/time`（有些环境需安装名为 `time` 的系统包）。迁移器的最低 Python 版本不等于完整 SVEvi 应用的部署要求。下面显式使用你已确认存在的 `/bin/python3`（3.6.8）；也可将 `PYTHON_BIN` 指向已有的较新 Python。
+下面开始是**你在服务器终端执行**的命令。新版独立迁移器需要 bash、Python ≥3.6、Java 17、系统 sort、ps 和 GNU `/usr/bin/time`（有些环境需安装名为 `time` 的系统包）。迁移器的最低 Python 版本不等于完整 SVLink 应用的部署要求。下面显式使用你已确认存在的 `/bin/python3`（3.6.8）；也可将 `PYTHON_BIN` 指向已有的较新 Python。
 
 ```bash
-cd /srv/svevi/scripts && \
-sha256sum -c svevi-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz.sha256 && \
+cd /srv/svlink/scripts && \
+sha256sum -c svlink-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz.sha256 && \
 mkdir gene-ecc-migration-20261028-sharedfs-py36 && \
-tar -xzf svevi-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz -C gene-ecc-migration-20261028-sharedfs-py36
+tar -xzf svlink-gene-rna-v2-20261028-multiassembly-sharedfs-py36.tar.gz -C gene-ecc-migration-20261028-sharedfs-py36
 
-export RESOURCE_ROOT=/srv/svevi/resources
-export GENE_MIGRATION_DIR=/srv/svevi/scripts/gene-ecc-migration-20261028-sharedfs-py36/svevi-gene-rna-v2
+export RESOURCE_ROOT=/srv/svlink/resources
+export GENE_MIGRATION_DIR=/srv/svlink/scripts/gene-ecc-migration-20261028-sharedfs-py36/svlink-gene-rna-v2
 export GENE_OUTPUT="$RESOURCE_ROOT/releases/2026-10-27-gene-rna-v2/all/gene-rna-v2"
 export JAVA_BIN="$HOME/bin/java17"
 export PYTHON_BIN=/bin/python3
@@ -98,7 +98,7 @@ nohup bash "$GENE_MIGRATION_DIR/migrate_genome_annotation_resources.sh" \
   --refseq-grch37-assembly-report "$REFSEQ37_REPORT" \
   --refseq-chm13 "$REFSEQ_CHM13_ECC" \
   --output "$GENE_OUTPUT" \
-  > /srv/svevi/scripts/gene-rna-v2-migration.log 2>&1 &
+  > /srv/svlink/scripts/gene-rna-v2-migration.log 2>&1 &
 echo "迁移进程 PID: $!"
 ```
 
@@ -111,7 +111,7 @@ echo "迁移进程 PID: $!"
 ## 6. 查看状态、时间、内存、临时空间
 
 ```bash
-tail -f /srv/svevi/scripts/gene-rna-v2-migration.log
+tail -f /srv/svlink/scripts/gene-rna-v2-migration.log
 ```
 
 日志第一行 `Working directory: ...` 给出 staging 路径。成功前正式 `GENE_OUTPUT` 不存在，这是正常行为；不要手动把 staging 改名。完成后日志显示 `PASSED: ...`。
@@ -167,7 +167,7 @@ catalog.entries.json
 
 格式转换完成不等于服务已经迁移。后续切换需同时满足：
 
-1. 注释计算使用上传包内兼容 gene/RNA v2 的 `runtime/annotate-ecc-sveiv.jar` 及其固定依赖，不能只换 ECC 后继续用旧 annotation JAR。
+1. 注释计算使用上传包内兼容 gene/RNA v2 的 `runtime/annotate-ecc-svlink.jar` 及其固定依赖，不能只换 ECC 后继续用旧 annotation JAR。
 2. 普通 ECC catalog 中按 `id` 和 `assembly` 分别登记：`gene`/`refseq` 对应 GRCh38，`gene_grch37`/`refseq_grch37` 对应 GRCh37，`refseq_chm13` 对应 T2T-CHM13v2.0，并添加 `geneModelSchema=svevi-gene-rna/v2`。保持其余资源和各自 release 信息。当前后端 TaskService 只接受 GRCh38；GRCh37/CHM13 只能保留为候选，直到 assembly 选择、contig 规范化和端到端注释支持完成。确认后端实际解析的资源根目录覆盖新文件：当前后端若发现根目录下有 `ecc-rebuild` / `ecc` 会优先选该子目录，不能假定 releases 中的新文件自动可用。若后端需要接受 flank 参数，还需要当前版本 TaskService/Invoker 的配套支持。
 3. 当前 `LocalResourceRepository` shared-package 导入器不是本次格式，不能把该 ECC 当现有 package 直接安装。
 4. 新增上下游关系仍单独保存在 `gene-context.tsv.gz`；网页当前仍显示原 feature overlap。默认 up/down 各 1000 bp 是查询参数，没有写死到参考基因坐标。

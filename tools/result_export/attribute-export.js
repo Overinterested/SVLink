@@ -37,15 +37,15 @@
   let choices=[],separator=',',registry=[],hooks,rows=[],busy=false;
   const $=id=>document.getElementById(id),esc=escapeHtml;
   async function request(path,options={}){
-    const config=window.__SVEVI_EXPORT_API__;
-    const response=await fetch(config.base+path,{...options,headers:{'X-SVEVI-Export-Token':config.token,'Content-Type':'application/json',...(options.headers||{})}});
+    const config=window.__SVLINK_EXPORT_API__;
+    const response=await fetch(config.base+path,{...options,headers:{'X-SVLINK-Export-Token':config.token,'Content-Type':'application/json',...(options.headers||{})}});
     if(!response.ok){const body=await response.json();throw new Error(body.error||'Export failed');}
     return response;
   }
   function message(value){$('annotationExportError').textContent=value||'';}
   function renderChoices(){
     $('annotationExportColumns').innerHTML=choices.map((c,i)=>'<li><span>'+esc((registry.find(r=>r.resourceId===c.resourceId)?.label||c.resourceId)+'@'+c.attribute)+'</span><button type="button" data-up="'+i+'" title="Move column up" aria-label="Move column up" '+(i===0?'disabled':'')+'>&#8593;</button><button type="button" data-down="'+i+'" title="Move column down" aria-label="Move column down" '+(i===choices.length-1?'disabled':'')+'>&#8595;</button><button type="button" data-remove="'+i+'" title="Remove column" aria-label="Remove column">&times;</button></li>').join('');
-    $('annotationExportPrepare').disabled=busy||!choices.length||!validSeparator(separator)||(!hooks.complete&&!window.__SVEVI_EXPORT_API__);
+    $('annotationExportPrepare').disabled=busy||!choices.length||!validSeparator(separator)||(!hooks.complete&&!window.__SVLINK_EXPORT_API__);
     document.querySelectorAll('#annotationExportColumns [data-remove]').forEach(b=>b.onclick=()=>{choices.splice(Number(b.dataset.remove),1);renderChoices();renderAttributes();});
     for(const [attr,delta]of [['up',-1],['down',1]])document.querySelectorAll('#annotationExportColumns [data-'+attr+']').forEach(b=>b.onclick=()=>{const i=Number(b.dataset[attr]);[choices[i],choices[i+delta]]=[choices[i+delta],choices[i]];renderChoices();});
   }
@@ -83,7 +83,7 @@
           const records=[];
           for(const hit of matches){
             await hooks.loadScript(hit.detailAsset||'assets/annotation-details/'+hit.detailKey+'.js');
-            const full=window.__SVEVI_ANNOTATION_DETAILS__?.[hit.detailKey];
+            const full=window.__SVLINK_ANNOTATION_DETAILS__?.[hit.detailKey];
             if(!full)throw new Error('Complete annotation detail is missing: '+hit.recordId);
             records.push(full);
           }
@@ -97,14 +97,14 @@
   }
   function download(blob){
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;
-    a.download=(hooks.taskId||'svevi')+'-filtered.tsv.gz';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+    a.download=(hooks.taskId||'svlink')+'-filtered.tsv.gz';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
   }
   async function prepare(){
     busy=true;renderChoices();message('');$('annotationExportProgress').textContent='Preparing export…';
     $('annotationExportDialog').querySelectorAll('input,select,button').forEach(el=>el.disabled=true);
     try{
       if(!validSeparator(separator))throw new Error('Use 1–8 printable characters, excluding backslash');
-      if(window.__SVEVI_EXPORT_API__){
+      if(window.__SVLINK_EXPORT_API__){
         const requestBody={columns:hooks.inputColumns().map(c=>c[0]),variantKeys:rows.map(v=>v.variantKey||v.id),annotationColumns:choices,separator};
         let job=await(await request('/exports',{method:'POST',body:JSON.stringify(requestBody)})).json();
         while(job.status==='QUEUED'||job.status==='RUNNING'){
@@ -140,15 +140,15 @@
     $('annotationExportDialog').showModal();message('');$('annotationExportProgress').textContent='Loading export attributes…';
     try{
       rows=await hooks.rows();
-      registry=window.__SVEVI_EXPORT_API__?await(await request('/fields')).json():hooks.resources.map(r=>({resourceId:r.resourceId||r.id,label:r.label||r.name||r.id,
+      registry=window.__SVLINK_EXPORT_API__?await(await request('/fields')).json():hooks.resources.map(r=>({resourceId:r.resourceId||r.id,label:r.label||r.name||r.id,
         attributes:[...new Set([...virtual,...(r.exportAttributes||[])])].sort(),complete:Array.isArray(r.exportAttributes)}));
       $('annotationExportScope').textContent=rows.length.toLocaleString()+' matching SVs · all matched records';
       $('annotationExportResource').innerHTML=registry.map(r=>'<option value="'+esc(r.resourceId)+'">'+esc(r.label)+'</option>').join('');
       choices=choices.filter(c=>registry.some(r=>r.resourceId===c.resourceId));
       $('annotationExportSeparator').value=separator;
       renderAttributes();renderChoices();$('annotationExportProgress').textContent='';
-      if(!hooks.complete&&!window.__SVEVI_EXPORT_API__)message('This compact file contains representative records only. Open the local report service to export complete matches.');
+      if(!hooks.complete&&!window.__SVLINK_EXPORT_API__)message('This compact file contains representative records only. Open the local report service to export complete matches.');
     }catch(error){message(error.message);$('annotationExportPrepare').disabled=true;}
   };
-  window.SVEVIAttributeExport=api;
+  window.SVLINKAttributeExport=api;
 })();

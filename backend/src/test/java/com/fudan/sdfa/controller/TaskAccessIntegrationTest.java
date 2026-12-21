@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.junit.jupiter.api.Assertions.*;
 
 // Access/persistence checks must not depend on this developer machine's disk utilization.
-@SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:task-access-test;DB_CLOSE_DELAY=-1","spring.jpa.hibernate.ddl-auto=create-drop","sdfa.queue-poll-interval-ms=3600000","sdfa.cleanup-interval-ms=3600000","sdfa.disk-high-watermark=1.0","sdfa.disk-critical-watermark=1.0","svevi.limits.disk-high-watermark=1.0","svevi.limits.disk-critical-watermark=1.0"})
+@SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:task-access-test;DB_CLOSE_DELAY=-1","spring.jpa.hibernate.ddl-auto=create-drop","sdfa.queue-poll-interval-ms=3600000","sdfa.cleanup-interval-ms=3600000","sdfa.disk-high-watermark=1.0","sdfa.disk-critical-watermark=1.0","svlink.limits.disk-high-watermark=1.0","svlink.limits.disk-critical-watermark=1.0"})
 @AutoConfigureMockMvc
 class TaskAccessIntegrationTest {
     static final Path directory=createDirectory();

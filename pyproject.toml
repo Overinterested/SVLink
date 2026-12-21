@@ -3,24 +3,24 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "svevi-local"
+name = "svlink-local"
 version = "1.0.4"
-description = "SVEVI local SV resource registry and annotation CLI"
+description = "SVLink local SV resource registry and annotation CLI"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-svevi-local = "svevi_local.cli:main"
-svevi-web-local = "svevi_local.cli:web"
+svlink-local = "svlink_local.cli:main"
+svlink-web-local = "svlink_local.cli:web"
 
 [tool.setuptools]
-packages = ["svevi_local", "svevi_report_export"]
+packages = ["svlink_local", "svlink_report_export"]
 include-package-data = false
 
 [tool.setuptools.package-dir]
-svevi_local = "tools/local/svevi_local"
-svevi_report_export = "tools/result_export"
+svlink_local = "tools/local/svlink_local"
+svlink_report_export = "tools/result_export"
 
 [tool.setuptools.package-data]
-svevi_local = ["EccResourceExport.java", "catalog.html", "manager.html"]
-svevi_report_export = ["*.css", "*.js", "*.html", "open-targets-genes.json"]
+svlink_local = ["EccResourceExport.java", "catalog.html", "manager.html"]
+svlink_report_export = ["*.css", "*.js", "*.html", "open-targets-genes.json"]

@@ -39,8 +39,8 @@
   container.querySelector('[data-pair-fit]').onclick=()=>{region=null;draw();};
   const zoom=f=>{if(m.bp==null)return;const a=region?.start??Math.min(v.start,r.start),b=region?.end??Math.max(m.inputEnd,m.referenceEnd),c=(a+b)/2,h=Math.max(5,(b-a+1)*f/2);region={start:Math.max(1,Math.floor(c-h)),end:Math.ceil(c+h)};draw();};
   container.querySelector('[data-pair-in]').onclick=()=>zoom(.5);container.querySelector('[data-pair-out]').onclick=()=>zoom(2);
-  container.querySelector('[data-pair-save]').onclick=()=>helpers.download(svg(v,d,region),'SVEvi-reference-locus.svg','image/svg+xml');
+  container.querySelector('[data-pair-save]').onclick=()=>helpers.download(svg(v,d,region),'SVLink-reference-locus.svg','image/svg+xml');
  }
  if(typeof module!=='undefined')module.exports={pair,svg};
- if(typeof window!=='undefined')window.SVEviReferenceLocus={mount};
+ if(typeof window!=='undefined')window.SVLinkReferenceLocus={mount};
 })();

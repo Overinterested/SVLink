@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 export COPYFILE_DISABLE=1
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 MAIN_RUN="${PRIORITY_MAIN_RUN:-$ROOT/releases/2026-10-09/ecc-builds/20261012T150038Z-24278}"
 GENE_DIR="${CLINGEN_GENE_DIR:-$ROOT/releases/2026-10-10/GRCh38/ecc-builds/20261012T155314Z-26719/ClinGen_gene}"

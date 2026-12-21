@@ -28,7 +28,7 @@ def digest(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, default=Path('/srv/svevi/resources'))
+    p.add_argument('--root', type=Path, default=Path('/srv/svlink/resources'))
     p.add_argument('--derived', type=Path, required=True)
     p.add_argument('--output', type=Path)
     a = p.parse_args()

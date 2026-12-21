@@ -17,13 +17,13 @@ import time
 import shutil
 from pathlib import Path
 
-from svevi_report_export.build_report import length_bin, write_locus_assets
-from svevi_report_export.locus import build_indexes
-from svevi_report_export.report_quality import frequency, parse_reference, sites_only_reference, embedded_source
-from svevi_report_export.object_store import ObjectWriter, compact_record, detail_record, record_prefix
-from svevi_report_export.annotation_export import attributes as export_attribute_values
-from svevi_report_export.reference_attributes import present, source_attributes
-from svevi_report_export.gene_evidence import (
+from svlink_report_export.build_report import length_bin, write_locus_assets
+from svlink_report_export.locus import build_indexes
+from svlink_report_export.report_quality import frequency, parse_reference, sites_only_reference, embedded_source
+from svlink_report_export.object_store import ObjectWriter, compact_record, detail_record, record_prefix
+from svlink_report_export.annotation_export import attributes as export_attribute_values
+from svlink_report_export.reference_attributes import present, source_attributes
+from svlink_report_export.gene_evidence import (
     KINDS, OPEN_TARGETS, classify_record, evidence_types, load_index, merge_target, target_fields, write_index,
 )
 
@@ -349,7 +349,7 @@ def offline_summary_assets(connection, output, include_details=True):
     # Retain one existing 250-input asset chunk, including only its representative
     # details, rather than every input/resource detail across the complete task.
     with (output/'assets/variant-index.js').open('w', encoding='utf-8') as stream:
-        stream.write('window.__SVEVI_VARIANT_INDEX__=[')
+        stream.write('window.__SVLINK_VARIANT_INDEX__=[')
         first = True
         for chunk_id, group in itertools.groupby(rows, lambda row: (row[1]-1)//250):
             variants = list(group)
@@ -398,15 +398,15 @@ def offline_summary_assets(connection, output, include_details=True):
                 first = False
             if details:
                 path = detail_root / (str(chunk_id).zfill(6) + '.js')
-                path.write_text('window.__SVEVI_RESOURCE_DETAILS__=Object.assign(window.__SVEVI_RESOURCE_DETAILS__||{},' + dump(details) + ');', encoding='utf-8')
+                path.write_text('window.__SVLINK_RESOURCE_DETAILS__=Object.assign(window.__SVLINK_RESOURCE_DETAILS__||{},' + dump(details) + ');', encoding='utf-8')
         stream.write('];')
-    write_js(output / 'assets' / 'entities-data.js', '__SVEVI_ENTITIES__', {'genes': []})
+    write_js(output / 'assets' / 'entities-data.js', '__SVLINK_ENTITIES__', {'genes': []})
 
 
 def offline_assets(connection, output, genes, resources, object_root=None, reader=None, include_filtered=False, overview=None):
     visible = '1=1' if include_filtered else 'h.retained=1'
     object_root = object_root or output.parent
-    from svevi_report_export.point_annotations import write_assets
+    from svlink_report_export.point_annotations import write_assets
     write_assets(connection, output, resources, object_root, reader)
     assets = output / 'assets'
     compact = []
@@ -419,8 +419,8 @@ def offline_assets(connection, output, genes, resources, object_root=None, reade
         resource_masks[key].add(resource)
     for row in connection.execute('SELECT variant_key,ordinal,id,chrom,start,end,type,length,af,carrier_count FROM variants ORDER BY ordinal'):
         compact.append([*row, sorted(resource_masks[row[0]]), gene_by_variant.get(row[0], [])])
-    write_js(assets / 'variant-index.js', '__SVEVI_VARIANT_INDEX__', compact)
-    write_js(assets / 'entities-data.js', '__SVEVI_ENTITIES__', {'genes': [{k: v for k, v in g.items() if k not in ('variants', 'features')} for g in genes]})
+    write_js(assets / 'variant-index.js', '__SVLINK_VARIANT_INDEX__', compact)
+    write_js(assets / 'entities-data.js', '__SVLINK_ENTITIES__', {'genes': [{k: v for k, v in g.items() if k not in ('variants', 'features')} for g in genes]})
     # Shards contain relations, never duplicate reference attributes.
     shard_id, shard = None, {}
     query = '''SELECT v.ordinal,v.json,h.record_key,r.resource,r.record_id,h.bp,h.input_fraction,h.reference_fraction,h.reciprocal_overlap,h.metric_status,h.type_match,r.resource_id,v.variant_key,h.sub_event,h.retained,h.filter_reasons,json_extract(r.json,'$.associationKind'),json_extract(r.json,'$.identifierPolicy')
@@ -429,7 +429,7 @@ def offline_assets(connection, output, genes, resources, object_root=None, reade
         if index is not None:
             file = assets / 'variants' / ('%06d.js' % index)
             file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_text('window.__SVEVI_VARIANT_CHUNKS__=window.__SVEVI_VARIANT_CHUNKS__||{};window.__SVEVI_VARIANT_CHUNKS__[' + str(index) + ']=' + dump(values) + ';', encoding='utf-8')
+            file.write_text('window.__SVLINK_VARIANT_CHUNKS__=window.__SVLINK_VARIANT_CHUNKS__||{};window.__SVLINK_VARIANT_CHUNKS__[' + str(index) + ']=' + dump(values) + ';', encoding='utf-8')
     for row in connection.execute(query):
         index = (row[0] - 1) // 250
         if index != shard_id:
@@ -456,7 +456,7 @@ def offline_assets(connection, output, genes, resources, object_root=None, reade
         search = [[key, sorted(values)] for key, values in search_by_id.items()]
         file = assets / 'resource-search' / (resource['id'] + '.js')
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text('window.__SVEVI_RESOURCE_SEARCH__=window.__SVEVI_RESOURCE_SEARCH__||{};window.__SVEVI_RESOURCE_SEARCH__[' + dump(resource['label']) + ']=' + dump(search) + ';', encoding='utf-8')
+        file.write_text('window.__SVLINK_RESOURCE_SEARCH__=window.__SVLINK_RESOURCE_SEARCH__||{};window.__SVLINK_RESOURCE_SEARCH__[' + dump(resource['label']) + ']=' + dump(search) + ';', encoding='utf-8')
     # Stream hash-prefix bundles: close each file as soon as its prefix is complete.
     previous, stream, written_bundles = None, None, set()
     try:
@@ -469,10 +469,10 @@ def offline_assets(connection, output, genes, resources, object_root=None, reade
                 path.parent.mkdir(parents=True, exist_ok=True)
                 stream = path.open('a' if path in written_bundles else 'w', encoding='utf-8')
                 if path not in written_bundles:
-                    stream.write('window.__SVEVI_ANNOTATION_DETAILS__=window.__SVEVI_ANNOTATION_DETAILS__||{};\n')
+                    stream.write('window.__SVLINK_ANNOTATION_DETAILS__=window.__SVLINK_ANNOTATION_DETAILS__||{};\n')
                     written_bundles.add(path)
                 previous = path
-            stream.write('window.__SVEVI_ANNOTATION_DETAILS__[' + dump(key) + ']=' + dump(record) + ';\n')
+            stream.write('window.__SVLINK_ANNOTATION_DETAILS__[' + dump(key) + ']=' + dump(record) + ';\n')
     finally:
         if stream:
             stream.close()
@@ -688,7 +688,7 @@ def build(args):
                 'assembly': {'value': args.assembly, 'provenance': 'explicit_task_configuration'},
                 'analysisScope': {'status': 'full', 'description': 'Full original input: ' + str(overview['variantCount']) + ' records, ' + str(overview['sampleCount']) + ' samples. All selected resources have explicit execution states.'},
                 'sourceVcf': str(args.vcf), 'sourceAnnotation': str(directory / 'raw'), 'inputChecksums': [{'path': str(args.vcf), 'sha256': digest(args.vcf), 'size': args.vcf.stat().st_size}],
-                'resourceSnapshots': resources, 'resourceRuns': runs, 'countDefinitions': overview['countDefinitions'], 'reportSchemaVersion': 2, 'parser': 'SVEVI annotate-ecc + normalized streaming report',
+                'resourceSnapshots': resources, 'resourceRuns': runs, 'countDefinitions': overview['countDefinitions'], 'reportSchemaVersion': 2, 'parser': 'SVLINK annotate-ecc + normalized streaming report',
                 'knownSvFilters': run_data.get('knownSvFilters', {}) if isinstance(run_data, dict) else {}, 'offlineChunkSize': 250,
                 'storageSchemaVersion': 3, 'detailStorage': 'independent_gzip_members',
                 'indexedDetailBytes': sum(r['indexedDetailBytes'] for r in resources)}
@@ -748,9 +748,9 @@ def build(args):
         }
     except ImportError as error:
         manifest['plotting'] = {'status': 'unavailable', 'error': str(error)}
-    full_offline = (not shared and overview['variantCount'] <= int(os.environ.get('SVEVI_HTML_MAX_VARIANTS', '20000'))
-                    and overview['annotationHitCount'] <= int(os.environ.get('SVEVI_HTML_MAX_HITS', '500000'))
-                    and manifest['indexedDetailBytes'] <= int(os.environ.get('SVEVI_HTML_MAX_DETAIL_BYTES', str(512 * 1024 * 1024))))
+    full_offline = (not shared and overview['variantCount'] <= int(os.environ.get('SVLINK_HTML_MAX_VARIANTS', '20000'))
+                    and overview['annotationHitCount'] <= int(os.environ.get('SVLINK_HTML_MAX_HITS', '500000'))
+                    and manifest['indexedDetailBytes'] <= int(os.environ.get('SVLINK_HTML_MAX_DETAIL_BYTES', str(512 * 1024 * 1024))))
     manifest['offlineExplorerAvailable'] = full_offline
     manifest['offlineScope'] = 'complete' if full_offline else 'summary_only'
     if profile == 'server':
@@ -780,7 +780,7 @@ def build(args):
     if shared_gene_loci:
         from .gene_locus_store import locate
         for ref in shared_gene_loci.values():
-            locate(os.environ.get('SVEVI_GENE_LOCUS_ROOT'), ref)
+            locate(os.environ.get('SVLINK_GENE_LOCUS_ROOT'), ref)
         manifest['sharedGeneLoci'] = shared_gene_loci
         manifest['locusPreparation'] = 'shared_index_on_demand'
     loci_paths = {}
@@ -808,7 +808,7 @@ def build(args):
     locus_indexes = build_indexes(loci_paths, gene_aliases)
     if shared_gene_loci and profile == 'portable':
         from .gene_locus_store import materialize
-        locus_indexes.update(materialize(os.environ.get('SVEVI_GENE_LOCUS_ROOT'), shared_gene_loci, genes, connection))
+        locus_indexes.update(materialize(os.environ.get('SVLINK_GENE_LOCUS_ROOT'), shared_gene_loci, genes, connection))
     write_locus_assets({'genes': genes, 'manifest': manifest}, output, locus_indexes,
                        portable_assets=profile == 'portable')
     manifest['reportRuntimeSeconds'] = round(time.monotonic() - started, 3)

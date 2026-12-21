@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-export RESOURCE_ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+export RESOURCE_ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 export RESOURCE_RELEASE="${RESOURCE_RELEASE:-2026-10-09}"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 METADATA="$RESOURCE_ROOT/releases/$RESOURCE_RELEASE/metadata"

@@ -9,10 +9,10 @@ fi
 output=$1
 grch37=$2
 grch38=$3
-generation37=${SVEVI_DBNSFP_GRCH37_GENERATION:-}
-generation38=${SVEVI_DBNSFP_GRCH38_GENERATION:-}
+generation37=${SVLINK_DBNSFP_GRCH37_GENERATION:-}
+generation38=${SVLINK_DBNSFP_GRCH38_GENERATION:-}
 if [[ ! $generation37 =~ ^[0-9a-f]{64}$ || ! $generation38 =~ ^[0-9a-f]{64}$ ]]; then
-  printf 'Set SVEVI_DBNSFP_GRCH37_GENERATION and SVEVI_DBNSFP_GRCH38_GENERATION to the accepted 64-digit lowercase hex hashes.\n' >&2
+  printf 'Set SVLINK_DBNSFP_GRCH37_GENERATION and SVLINK_DBNSFP_GRCH38_GENERATION to the accepted 64-digit lowercase hex hashes.\n' >&2
   exit 2
 fi
 root=$(cd -- "$(dirname -- "$0")/../.." && pwd -P)

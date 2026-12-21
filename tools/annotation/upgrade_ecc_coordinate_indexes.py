@@ -80,7 +80,7 @@ def main():
         return dict(command=cmd, seconds=time.monotonic() - started, peakRssBytes=int(rss[1]) * (1 if platform.system() == 'Darwin' else 1024) if rss else None, result=report)
 
     def update():
-        save(a.output / 'status.json', dict(schema='svevi-coordinate-migration/v1', host=platform.node(), generatedAt=datetime.now(timezone.utc).isoformat(), run=a.run, stepBp=a.step_bp, heap=a.heap, resources=results))
+        save(a.output / 'status.json', dict(schema='svlink-coordinate-migration/v1', host=platform.node(), generatedAt=datetime.now(timezone.utc).isoformat(), run=a.run, stepBp=a.step_bp, heap=a.heap, resources=results))
         with (a.output / 'status.tsv').open('w', newline='') as stream:
             writer = csv.writer(stream, delimiter='\t')
             writer.writerow(['id', 'status', 'records', 'source', 'backup', 'error'])

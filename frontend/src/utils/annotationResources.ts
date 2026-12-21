@@ -27,7 +27,7 @@ export function resourceVersionLabel(resource: AnnotationResource) {
 }
 
 export function resourceNotice(value: string) {
-  return value.replace(/\bECC\b/g, 'SVEvi Format');
+  return value.replace(/\bECC\b/g, 'SVLink Format');
 }
 
 export function resourceDistribution(resource: AnnotationResource) {

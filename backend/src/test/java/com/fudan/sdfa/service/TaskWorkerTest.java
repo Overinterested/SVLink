@@ -15,7 +15,7 @@ class TaskWorkerTest {
   when(storage.mayStart()).thenReturn(true);
   var queued=java.util.stream.IntStream.range(0,5).mapToObj(i->Task.builder().id("job"+i).parameters("{\"queue_weight\":2}").build()).toList();
   when(repo.findTop10ByStatusOrderByCreatedAtAsc(Task.TaskStatus.QUEUED)).thenReturn(queued);
-  var limits=new com.fudan.sdfa.config.SveviLimitsProperties();limits.setMaxActiveJobs(4);limits.setMaxParallelSlots(8);limits.setHeavyIoConcurrency(4);
+  var limits=new com.fudan.sdfa.config.SvlinkLimitsProperties();limits.setMaxActiveJobs(4);limits.setMaxParallelSlots(8);limits.setHeavyIoConcurrency(4);
   List<Runnable> pending=new ArrayList<>();
   var worker=new TaskWorker(tasks,repo,storage,pending::add,new ObjectMapper(),limits,new HeavyIoBudget(limits));
   ReflectionTestUtils.setField(worker,"ready",true);worker.poll();worker.poll();

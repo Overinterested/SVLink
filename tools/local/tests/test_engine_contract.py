@@ -3,8 +3,8 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from svevi_local.registry import Registry
-from svevi_local.engine import annotate
+from svlink_local.registry import Registry
+from svlink_local.engine import annotate
 from test_registry import schema
 
 class EngineContractTests(unittest.TestCase):

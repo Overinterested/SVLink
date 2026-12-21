@@ -6,7 +6,7 @@ const zlib = require('node:zlib');
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
-const site = process.env.SITE_URL || 'http://127.0.0.1:5176/svevi';
+const site = process.env.SITE_URL || 'http://127.0.0.1:5176/svlink';
 const home = process.env.SITE_HOME;
 if (!home) throw new Error('Set SITE_HOME to the isolated deployment data directory');
 const demo = JSON.parse(fs.readFileSync(path.join(home, 'private-demo/deployment.json')));
@@ -112,7 +112,7 @@ async function submitInput(page, input) {
     evidence.checks.push('Gene locus API retrieves the complete model, including the distant second exon');
     await row.getByRole('button', { name: 'PRIVATE_GENE', exact: true }).click();
     const geneDialog = page.getByRole('dialog');
-    await geneDialog.getByRole('button', { name: /Open transcript locus/ }).click();
+    await geneDialog.getByRole('button', { name: 'Fit gene + input', exact: true }).click();
     await geneDialog.getByText('PRIVATE_T1', { exact: true }).first().waitFor();
     await geneDialog.screenshot({ path: path.join(output, 'private-gene-locus.png') });
     await geneDialog.getByRole('button', { name: 'Close', exact: true }).click();

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-ROOT="${RESOURCE_ROOT:-/srv/svevi/resources}"
+ROOT="${RESOURCE_ROOT:-/srv/svlink/resources}"
 BATCH="audit-sort-20261020T010031Z-32365de7"
 JAVA="${JAVA_BIN:-java17}"
 JAVAC="${JAVAC_BIN:-javac}"

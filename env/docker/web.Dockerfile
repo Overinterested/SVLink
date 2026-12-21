@@ -18,7 +18,7 @@ WORKDIR /app/backend
 RUN mkdir -p /app/runtime \
     && mvn -version > /app/runtime/maven-version.txt 2>&1 \
     && mvn -B -DskipTests package \
-    && bash /app/tools/annotation/build_sveiv_annotation_runtime.sh /app/runtime/annotation \
+    && bash /app/tools/annotation/build_svlink_annotation_runtime.sh /app/runtime/annotation \
     && bash /app/tools/annotation/build_dbnsfp_context_runtime.sh /app/runtime/dbnsfp
 
 FROM java-python AS backend
@@ -28,7 +28,7 @@ COPY --from=backend-build /app/runtime /app/runtime
 COPY pyproject.toml /app/pyproject.toml
 COPY tools/annotation /app/tools/annotation
 COPY tools/resource_manager /app/tools/resource_manager
-COPY tools/local/svevi_local /app/tools/local/svevi_local
+COPY tools/local/svlink_local /app/tools/local/svlink_local
 COPY tools/result_export /app/tools/result_export
 COPY env/local_docker.py env/local_site_private_resources.py env/LocalSiteGeneEccBuilder.java /app/env/
 RUN python -m pip install --no-cache-dir -r /app/tools/result_export/requirements.txt \
@@ -57,7 +57,7 @@ RUN npm run build \
     && find dist -type f -exec chmod 644 {} +
 
 FROM nginx:alpine AS frontend
-COPY --from=frontend-build /app/frontend/dist /usr/share/nginx/html/svevi
+COPY --from=frontend-build /app/frontend/dist /usr/share/nginx/html/svlink
 COPY env/docker/nginx.local.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

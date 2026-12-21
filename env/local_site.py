@@ -39,7 +39,7 @@ def free_port(port):
 
 
 def jdk():
-    root = os.environ.get('SVEVI_JAVA_HOME')
+    root = os.environ.get('SVLINK_JAVA_HOME')
     # Conda's java may be a symlink into lib/jvm rather than PREFIX/bin.
     prefix = os.environ.get('CONDA_PREFIX')
     if not root and prefix:
@@ -57,17 +57,17 @@ def jdk():
              for name in ('java', 'javac', 'jar')}
     for name, command in tools.items():
         if not command or not Path(command).is_file():
-            raise ValueError(f'JDK 17 {name} missing; set SVEVI_JAVA_HOME to the JDK directory')
+            raise ValueError(f'JDK 17 {name} missing; set SVLINK_JAVA_HOME to the JDK directory')
         result = subprocess.run([command, '-version' if name != 'jar' else '--version'],
                                 text=True, capture_output=True, check=True)
         if '17.' not in result.stdout + result.stderr and name != 'jar':
-            raise ValueError(f'{name} must be version 17; set SVEVI_JAVA_HOME')
+            raise ValueError(f'{name} must be version 17; set SVLINK_JAVA_HOME')
     return tools
 
 
 def preflight(config, ports=False):
     if sys.version_info < (3, 11):
-        raise ValueError('Python >=3.11 required; set SVEVI_PYTHON to an explicit Python path')
+        raise ValueError('Python >=3.11 required; set SVLINK_PYTHON to an explicit Python path')
     with sqlite3.connect(':memory:') as db:
         db.execute('CREATE VIRTUAL TABLE test USING rtree_i32(id,a,b)')
     for tool in ('mvn', 'node', 'npm'):
@@ -91,7 +91,7 @@ def preflight(config, ports=False):
           f'{space.used / space.total:.1%} used. Check the data volume separately if on another disk.')
     if space.used / space.total >= .8:
         print('Disk usage exceeds the default 80% queue pause threshold. Check free space and '
-              'svevi.limits.disk-high-watermark / disk-critical-watermark in local.yml before annotation.')
+              'svlink.limits.disk-high-watermark / disk-critical-watermark in local.yml before annotation.')
     return tools
 
 
@@ -135,8 +135,8 @@ def fetch(url):
 
 
 def check(home, config):
-    backend = f'http://127.0.0.1:{config["backend_port"]}/svevi/api/v1'
-    frontend = f'http://127.0.0.1:{config["frontend_port"]}/svevi'
+    backend = f'http://127.0.0.1:{config["backend_port"]}/svlink/api/v1'
+    frontend = f'http://127.0.0.1:{config["frontend_port"]}/svlink'
     direct = json.loads(fetch(backend + '/system/config'))
     proxied = json.loads(fetch(frontend + '/api/v1/system/config'))
     catalog = json.loads(fetch(frontend + '/api/v1/resources/annotation'))
@@ -155,7 +155,7 @@ def check(home, config):
 
 def service_environment(home, tools):
     env = {key: value for key, value in os.environ.items()
-           if not key.startswith(('SDFA_', 'SVEVI_', 'SPRING_', 'SERVER_'))
+           if not key.startswith(('SDFA_', 'SVLINK_', 'SPRING_', 'SERVER_'))
            and key not in {'JAVA_TOOL_OPTIONS', 'JDK_JAVA_OPTIONS', '_JAVA_OPTIONS',
                            'PYTHONHOME', 'PYTHONPATH', 'JAVA_BIN', 'JAVAC_BIN', 'JAR_BIN', 'PYTHON_BIN'}}
     java_home = str(Path(tools['java']).parent.parent)
@@ -175,7 +175,7 @@ def configure(home, config):
     target.write_text(f'''spring:
   datasource:
     url: {q('jdbc:h2:file:' + str(home / 'state/tasks'))}
-svevi:
+svlink:
   feedback:
     directory: {q(home / 'feedback')}
   limits:
@@ -197,7 +197,7 @@ sdfa:
   result-dir: {q(home / 'results')}
   jar-path: {q(SOURCE / 'backend/libs/SDFA5.0.jar')}
   jar-directory: {q(SOURCE / 'backend/libs')}
-  annotate-ecc-jar-path: {q(home / 'runtime/annotation/annotate-ecc-sveiv.jar')}
+  annotate-ecc-jar-path: {q(home / 'runtime/annotation/annotate-ecc-svlink.jar')}
   report-python: {q(home / 'python/bin/python')}
   report-script: {q(SOURCE / 'tools/result_export/build_report.py')}
   export-script: {q(SOURCE / 'tools/result_export/export_results.py')}
@@ -209,7 +209,7 @@ logging:
 ''')
     resource_config = home / 'resources.yml'
     if not resource_config.exists():
-        resource_config.write_text(f'''svevi:
+        resource_config.write_text(f'''svlink:
   gene-locus-root: ""
 sdfa:
   annotation-resource-root: {q(home / 'resources')}
@@ -240,7 +240,7 @@ def build(home, config, server_jar):
     python = home / 'python/bin/python'
     run([python, '-m', 'pip', 'install', '--no-deps', SOURCE], log, env=env)
     run([python, '-m', 'pip', 'install', '-r', SOURCE / 'tools/result_export/requirements.txt'], log, env=env)
-    run(['bash', SOURCE / 'tools/annotation/build_sveiv_annotation_runtime.sh', build_root / 'annotation'], log, env=env)
+    run(['bash', SOURCE / 'tools/annotation/build_svlink_annotation_runtime.sh', build_root / 'annotation'], log, env=env)
     run(['bash', SOURCE / 'tools/annotation/build_dbnsfp_context_runtime.sh', build_root / 'dbnsfp'], log, env=env)
     if server_jar is None:
         backend_source = build_root / 'backend-source'
@@ -288,7 +288,7 @@ def start(home, config):
     vite_config = home / 'vite.config.mts'
     vite_config.write_text('import original from ' + json.dumps(str(frontend / 'vite.config.ts')) + ';\n'
         'export default {...original,root:' + json.dumps(str(frontend)) + ',server:{host:"127.0.0.1",port:'
-        + str(config['frontend_port']) + ',strictPort:true,proxy:{"/svevi/api":{target:"http://127.0.0.1:'
+        + str(config['frontend_port']) + ',strictPort:true,proxy:{"/svlink/api":{target:"http://127.0.0.1:'
         + str(config['backend_port']) + '",changeOrigin:true}}}};\n')
     backend = [tools['java'], '-Xms128m', '-Xmx2g', '-XX:ActiveProcessorCount=2',
         '-Djava.io.tmpdir=' + str(home / 'tmp'), '-jar', str(jar), '--spring.profiles.active=server',
@@ -331,7 +331,7 @@ def start(home, config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['preflight', 'build', 'configure', 'demo', 'start', 'check', 'stop'])
-    parser.add_argument('--home', type=Path, default=Path(os.environ.get('SVEVI_HOME', str(Path.home() / 'SVEvi-data'))))
+    parser.add_argument('--home', type=Path, default=Path(os.environ.get('SVLINK_HOME', str(Path.home() / 'SVLink-data'))))
     parser.add_argument('--backend-port', type=int)
     parser.add_argument('--frontend-port', type=int)
     parser.add_argument('--server-jar', type=Path, help='build: copy an already built matching server JAR; QA/offline use')
@@ -377,7 +377,7 @@ def main():
         resources = home / 'resources.yml'
         if resources.exists():
             shutil.copy2(resources, home / ('resources-before-demo-' + time.strftime('%Y%m%dT%H%M%S') + '.yml'))
-        resources.write_text(f'''svevi:
+        resources.write_text(f'''svlink:
   gene-locus-root: {q(deployment['geneLocusRoot'])}
 sdfa:
   annotation-resource-root: {q(deployment['resourceRoot'])}

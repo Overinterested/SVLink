@@ -3,10 +3,10 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from svevi_report_export.reference_attributes import present
-from svevi_report_export.annotation_export import attributes
-from svevi_report_export.build_full_report import normalize_record
-from svevi_report_export.reference_attributes import SUPER_DUPS
+from svlink_report_export.reference_attributes import present
+from svlink_report_export.annotation_export import attributes
+from svlink_report_export.build_full_report import normalize_record
+from svlink_report_export.reference_attributes import SUPER_DUPS
 
 FIXTURES = json.loads((Path(__file__).parent/'fixtures/reference_attribute_wrappers.json').read_text())
 LEGACY_SEGDUP = json.loads((Path(__file__).parent/'fixtures/legacy_segdup_detail.json').read_text())

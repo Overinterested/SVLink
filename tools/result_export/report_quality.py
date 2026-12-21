@@ -7,7 +7,7 @@ import math
 import json
 import re
 from pathlib import Path
-from svevi_report_export.reference_attributes import source_attributes
+from svlink_report_export.reference_attributes import source_attributes
 
 
 KNOWN_SV_RESOURCES = {'gnomad', '1000g', 'hgsvc', 'dbvar', 'clinvar'}

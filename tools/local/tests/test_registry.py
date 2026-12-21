@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from svevi_local.registry import Registry
+from svlink_local.registry import Registry
 
 
 def schema(model='interval',fmt='bed',resource='custom',version='1'):
@@ -12,7 +12,7 @@ class RegistryTests(unittest.TestCase):
  def test_managed_reader_live_siblings_and_killed_process_recovery(self):
     import subprocess,sys,os
     ref=self.resource();key=next(self.registry.query(ref,'1',501,501))['recordKey']
-    script="from svevi_local.registry import Registry\nimport sys,time\nr=Registry(sys.argv[1]);s=r.detail_session();s.detail(sys.argv[2],sys.argv[3]);print(s.owner,flush=True);time.sleep(60)"
+    script="from svlink_local.registry import Registry\nimport sys,time\nr=Registry(sys.argv[1]);s=r.detail_session();s.detail(sys.argv[2],sys.argv[3]);print(s.owner,flush=True);time.sleep(60)"
     process=subprocess.Popen([sys.executable,'-c',script,str(self.registry.root),ref,key],stdout=subprocess.PIPE,text=True)
     try:
         owner=process.stdout.readline().strip();self.assertTrue(owner.startswith('read-v2-'))
@@ -70,7 +70,7 @@ class RegistryTests(unittest.TestCase):
 
 class EngineTests(RegistryTests):
  def test_index_and_scan_reports_equal_hits_without_local_details(self):
-    from svevi_local.engine import annotate
+    from svlink_local.engine import annotate
     ref=self.resource();p=self.root/'sites.vcf';p.write_text('##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n1\t501\tx\tN\t<DEL>\t.\tPASS\tSVTYPE=DEL;END=501\n1\t900000\tzero\tN\t<DEL>\t.\tPASS\tSVTYPE=DEL;END=900001\n')
     import sqlite3
     for plan in ('indexed','scan'):annotate(self.registry,p,self.root/plan,[ref],plan=plan)
@@ -110,7 +110,7 @@ class GeneContractTests(RegistryTests):
 
 class DetailSessionTests(unittest.TestCase):
  def test_ecc_json_attributes_survive_import_and_export_projection(self):
-    from svevi_report_export.annotation_export import attributes
+    from svlink_report_export.annotation_export import attributes
     with tempfile.TemporaryDirectory() as temporary:
         root=Path(temporary);registry=Registry(root/'repo');source=root/'source.jsonl'
         raw=json.dumps({'AF':'0.125','SVTYPE':'DEL','DESC':'source description','custom':[1,2]})

@@ -107,7 +107,7 @@ class LocalWebResourceTests(unittest.TestCase):
         conflict = run / 'resources/resource-18' / self.source.name
         conflict.parent.mkdir(parents=True)
         conflict.write_bytes(b'unrecognized resource')
-        with patch.dict(os.environ, {'SVEVI_TEST_GENE_MODELS': ''}):
+        with patch.dict(os.environ, {'SVLINK_TEST_GENE_MODELS': ''}):
             with self.assertRaises(ValueError):
                 prepare_resources(self.root, run)
         self.assertEqual('previous catalog', (run / 'catalog.json').read_text())

@@ -10,7 +10,7 @@ import com.fudan.sdfa.exception.SdfaException;
 import com.fudan.sdfa.repository.TaskRepository;
 import com.fudan.sdfa.util.SdfaJarInvoker;
 import com.fudan.sdfa.result.SummaryEccBuilder;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -57,9 +57,9 @@ public class TaskService {
     private final TaskStorageService storage;
     private final LocalAnnotationService localAnnotation;
     @Value("${sdfa.local-repository:}") private String localRepository;
-    @Value("${sdfa.local-cli:../tools/local/svevi_local/cli.py}") private String localCli;
+    @Value("${sdfa.local-cli:../tools/local/svlink_local/cli.py}") private String localCli;
     @Value("${sdfa.report-python:python3}") private String localPython;
-    private final SveviLimitsProperties limits;
+    private final SvlinkLimitsProperties limits;
     private int maxQueuedTasks;
     private long maxInputRecords;
     @org.springframework.beans.factory.annotation.Autowired private DbnsfpContextService dbnsfp;
@@ -70,7 +70,7 @@ public class TaskService {
                        ObjectMapper objectMapper, SummaryEccBuilder summaryEccBuilder,
                        ResultService resultService, AnnotationResourceService annotationResourceService,
                        TaskAccessService taskAccess,TaskStorageService storage,LocalAnnotationService localAnnotation,
-                       SveviLimitsProperties limits) {
+                       SvlinkLimitsProperties limits) {
         this.taskRepository = taskRepository;
         this.fileService = fileService;
         this.sdfaJarInvoker = sdfaJarInvoker;
@@ -83,7 +83,7 @@ public class TaskService {
         this.limits=limits; this.maxQueuedTasks=limits.getMaxQueuedTasks(); this.maxInputRecords=limits.getMaxInputRecords();
     }
 
-    public TaskService(TaskRepository repository, FileService files, SdfaJarInvoker invoker, ApplicationEventPublisher publisher, ObjectMapper mapper, SummaryEccBuilder builder, ResultService results, AnnotationResourceService resources, TaskAccessService access, TaskStorageService storage, LocalAnnotationService local) { this(repository,files,invoker,publisher,mapper,builder,results,resources,access,storage,local,new SveviLimitsProperties()); }
+    public TaskService(TaskRepository repository, FileService files, SdfaJarInvoker invoker, ApplicationEventPublisher publisher, ObjectMapper mapper, SummaryEccBuilder builder, ResultService results, AnnotationResourceService resources, TaskAccessService access, TaskStorageService storage, LocalAnnotationService local) { this(repository,files,invoker,publisher,mapper,builder,results,resources,access,storage,local,new SvlinkLimitsProperties()); }
 
     private TransactionTemplate admissionTransaction;
     @org.springframework.beans.factory.annotation.Autowired

@@ -64,7 +64,7 @@ public class FeedbackService {
                 if (paths.filter(p -> p.getFileName().toString().endsWith(".json")).limit(settings.getMaxStoredSubmissions()).count() >= settings.getMaxStoredSubmissions())
                     throw rejected(HttpStatus.SERVICE_UNAVAILABLE, "Feedback storage is full. Please use email.");
             }
-            Receipt receipt = new Receipt("SVEvi-" + UUID.randomUUID(), now.toString());
+            Receipt receipt = new Receipt("SVLink-" + UUID.randomUUID(), now.toString());
             temporary = privateTemporary(directory);
             byte[] bytes = mapper.writeValueAsBytes(new StoredFeedback(receipt, value));
             try (FileChannel channel = FileChannel.open(temporary, StandardOpenOption.WRITE)) {
@@ -85,7 +85,7 @@ public class FeedbackService {
         }
     }
 
-    @Scheduled(fixedDelayString = "${svevi.feedback.cleanup-interval-ms:3600000}")
+    @Scheduled(fixedDelayString = "${svlink.feedback.cleanup-interval-ms:3600000}")
     public synchronized void cleanup() throws IOException {
         if (!settings.isEnabled() || settings.getRetentionDays() < 1) return;
         Path directory = Path.of(settings.getDirectory()).toAbsolutePath().normalize();

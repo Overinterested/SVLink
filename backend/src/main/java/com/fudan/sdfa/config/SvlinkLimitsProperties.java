@@ -2,9 +2,9 @@ package com.fudan.sdfa.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-/** Runtime limits for SVEvi. Override with an external svevi-server.yml and restart. */
-@ConfigurationProperties(prefix = "svevi.limits")
-public class SveviLimitsProperties {
+/** Runtime limits for SVLink. Override with an external svlink-server.yml and restart. */
+@ConfigurationProperties(prefix = "svlink.limits")
+public class SvlinkLimitsProperties {
     private long maxUploadBytes = 500_000_000L;
     private long maxDecompressedBytes = 2_147_483_648L;
     private long maxInputRecords = 50_000L;

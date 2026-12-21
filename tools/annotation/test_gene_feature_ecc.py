@@ -7,7 +7,7 @@ MAIN='edu.sysu.pmglab.sdfa.command.'
 class GeneFeatureEccTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=tempfile.TemporaryDirectory(prefix='svevi-gene-test-');cls.work=Path(cls.tmp.name)
+        cls.tmp=tempfile.TemporaryDirectory(prefix='svlink-gene-test-');cls.work=Path(cls.tmp.name)
         cls.cp=str(cls.work)+os.pathsep+str(ROOT/'backend/libs/*')
         sources=[ROOT/'tools/annotation/runtime-src'/n for n in ('AnnotateEccProgram.java','SpecializedEccProgram.java','GeneFeatureEcc.java','EccCoordinateIndex.java','TypedAttributeJson.java')]
         # Missing implementation is an explicit feature failure, not a compiler-error oracle.

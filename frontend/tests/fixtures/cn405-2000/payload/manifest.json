@@ -13,8 +13,8 @@
   "inputChecksums": [
     {
       "path": "annotation-input-truncated.vcf",
-      "sha256": "e790ddb467b960eff19a7db73de81ce51051ff93bc79bb5e223f641ee8515569",
-      "size": 233830
+      "sha256": "9c0cc1da2d847a50bf628a438092adbc5aa8301d8cae390cac56a948f6849bed",
+      "size": 233831
     }
   ],
   "resourceSnapshots": [
@@ -8847,7 +8847,7 @@
     "shared": false,
     "assembly": "GRCh38",
     "contextOnly": false,
-    "sourceInputSha256": "e790ddb467b960eff19a7db73de81ce51051ff93bc79bb5e223f641ee8515569",
+    "sourceInputSha256": "9c0cc1da2d847a50bf628a438092adbc5aa8301d8cae390cac56a948f6849bed",
     "prepareSeconds": 86.572
   },
   "publishedIndexCounts": {

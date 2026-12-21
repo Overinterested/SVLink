@@ -21,7 +21,7 @@ public final class ResultHttpBenchmarkServer {
         Files.createDirectories(output.resolve("results"));
         var context=(ServletWebServerApplicationContext)SpringApplication.run(SdfaWebApplication.class,
             "--server.address=127.0.0.1","--server.port=0",
-            "--spring.datasource.url=jdbc:h2:mem:sveiv-http-benchmark;DB_CLOSE_DELAY=-1",
+            "--spring.datasource.url=jdbc:h2:mem:svlink-http-benchmark;DB_CLOSE_DELAY=-1",
             "--spring.jpa.hibernate.ddl-auto=create-drop","--logging.file.name="+output.resolve("server.log"),
             "--sdfa.result-dir="+output.resolve("results"),"--sdfa.upload-dir="+output.resolve("uploads"),
             "--sdfa.queue-poll-interval-ms=3600000","--sdfa.cleanup-interval-ms=3600000");
@@ -31,7 +31,7 @@ public final class ResultHttpBenchmarkServer {
             .createdAt(LocalDateTime.now()).completedAt(LocalDateTime.now()).expiresAt(LocalDateTime.now().plusDays(1)).build();
         String token="";task=repository.saveAndFlush(task);
         Files.createSymbolicLink(output.resolve("results").resolve(task.getId()),source);
-        Map<String,Object> info=Map.of("baseUrl","http://127.0.0.1:"+context.getWebServer().getPort()+"/svevi/api/v1/tasks/"+task.getId(),
+        Map<String,Object> info=Map.of("baseUrl","http://127.0.0.1:"+context.getWebServer().getPort()+"/svlink/api/v1/tasks/"+task.getId(),
             "taskId",task.getId(),"token",token,"processId",ProcessHandle.current().pid(),"source",source.toString(),"javaMaxHeapBytes",Runtime.getRuntime().maxMemory(),
             "scope","real Spring HTTP read routes; isolated H2 task identity; existing read-only SQLite; no annotation execution");
         new ObjectMapper().writerWithDefaultPrettyPrinter().writeValue(output.resolve("benchmark-server.json").toFile(),info);

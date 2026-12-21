@@ -24,7 +24,7 @@ def main():
         p.error('Refusing to overwrite an existing catalog; choose a new output path')
     runtime = a.runtime.resolve()
     command = [a.java, '-Xmx' + a.heap, '-XX:ActiveProcessorCount=2', '-cp',
-               str(runtime / 'annotate-ecc-sveiv.jar') + ':' + str(runtime / '*'),
+               str(runtime / 'annotate-ecc-svlink.jar') + ':' + str(runtime / '*'),
                'edu.sysu.pmglab.sdfa.command.AnnotateEccProgram']
     catalog = json.loads(a.catalog.read_text())
     if not isinstance(catalog, list):

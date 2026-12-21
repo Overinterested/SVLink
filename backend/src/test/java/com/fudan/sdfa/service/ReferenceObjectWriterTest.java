@@ -2,7 +2,7 @@ package com.fudan.sdfa.service;
 
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.*;
-import com.fudan.sdfa.config.SveviLimitsProperties;
+import com.fudan.sdfa.config.SvlinkLimitsProperties;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
@@ -38,7 +38,7 @@ class ReferenceObjectWriterTest {
 
     @Test void reportsUtf8AndEscapedBytesEvenAfterCrossingTheLimit() throws Exception {
         var mapper = new ObjectMapper();
-        var limits = new SveviLimitsProperties();
+        var limits = new SvlinkLimitsProperties();
         limits.setMaxRecordObjectBytes(128);
         var writer = new ReferenceObjectWriter(mapper, root, new ReferenceRecordJson(mapper, limits));
         String payload = "\u6C49\t\"\\\u00E9".repeat(4000);
@@ -73,7 +73,7 @@ class ReferenceObjectWriterTest {
         String code="""
             import json,sys
             from pathlib import Path
-            from svevi_report_export.build_full_report import normalize_record
+            from svlink_report_export.build_full_report import normalize_record
             expected=[normalize_record(r) for r in json.loads(Path(sys.argv[1]).read_text())]
             actual=json.loads(Path(sys.argv[2]).read_text())
             for a,b in zip(expected,actual):assert a==b,(a,b)

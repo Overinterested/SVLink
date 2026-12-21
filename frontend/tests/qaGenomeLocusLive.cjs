@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../..');
-const config = JSON.parse(fs.readFileSync(path.join(root, 'data/performance/sveiv-20261021/http-server-v2/benchmark-server.json'), 'utf8'));
-const output = path.join(root, 'data/results/sveiv-reference-pair-20261021/frontend-live-qa');
+const config = JSON.parse(fs.readFileSync(path.join(root, 'data/performance/svlink-20261021/http-server-v2/benchmark-server.json'), 'utf8'));
+const output = path.join(root, 'data/results/svlink-reference-pair-20261021/frontend-live-qa');
 fs.mkdirSync(output, { recursive: true });
 
 (async () => {
@@ -17,9 +17,9 @@ fs.mkdirSync(output, { recursive: true });
       const errors = [], loci = [], statuses = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.route('**/fonts.googleapis.com/**', route => route.abort());
-      await page.route('**/svevi/api/v1/**', async route => {
+      await page.route('**/svlink/api/v1/**', async route => {
         const incoming = new URL(route.request().url());
-        const prefix = `/svevi/api/v1/tasks/${config.taskId}`;
+        const prefix = `/svlink/api/v1/tasks/${config.taskId}`;
         if (!incoming.pathname.startsWith(prefix)) return route.abort();
         const url = config.baseUrl + incoming.pathname.slice(prefix.length) + incoming.search;
         const response = await route.fetch({ url, headers: { ...route.request().headers(), 'X-Task-Token': config.token }, timeout: 30000 });
@@ -50,7 +50,7 @@ fs.mkdirSync(output, { recursive: true });
       const filtered = page.waitForResponse(response => response.url().includes('/genome-locus?') && new URL(response.url()).searchParams.get('resource') === 'encode');
       await page.locator('.ant-select-dropdown:visible .ant-select-item-option-content').filter({ hasText: /^ENCODE cCRE$/ }).click();
       await filtered;
-      await page.waitForFunction(() => document.querySelector('.sveiv-genome-locus .sdfa-locus-svg')?.textContent.includes('EH38E'));
+      await page.waitForFunction(() => document.querySelector('.svlink-genome-locus .sdfa-locus-svg')?.textContent.includes('EH38E'));
       await dialog.locator('.ant-modal-title').click();
       await page.locator('.ant-select-dropdown:visible').waitFor({ state: 'hidden' });
       assert.ok(loci.at(-1).tracks.every(track => track.resourceId === 'encode'));

@@ -2,7 +2,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-OUTPUT="${1:-$REPO/data/performance/sveiv-20261021/runtime}"
+OUTPUT="${1:-$REPO/data/performance/svlink-20261021/runtime}"
 DEPENDENCIES="${SDFA_RUNTIME_LIBS:-$REPO/backend/libs}"
 "${PYTHON_BIN:-python3}" - "$HERE" "$OUTPUT" "$DEPENDENCIES" <<'PY'
 import hashlib,json,os,shutil,subprocess,sys,tempfile
@@ -17,19 +17,19 @@ with tempfile.TemporaryDirectory(dir=output.parent) as work:
  sources += [here/'ConservationEccBatch.java',here/'ConservationEccBuilder.java']
  cp=os.pathsep.join(str(deps/name) for name in ('SDFA5.0.jar','ecc-alpha-5.1.jar'))
  subprocess.run([os.environ.get('JAVAC_BIN','javac'),'-source','8','-target','8','-cp',cp,'-d',str(classes),*map(str,sources)],check=True)
- artifact=stage/'annotate-ecc-sveiv.jar'
+ artifact=stage/'annotate-ecc-svlink.jar'
  subprocess.run([os.environ.get('JAR_BIN','jar'),'cf',str(artifact),'-C',str(classes),'.'],check=True)
  for name in ('SDFA5.0.jar','ecc-alpha-5.1.jar'):shutil.copy2(deps/name,stage/name)
  command=[os.environ.get('JAVA_BIN','java'),'-Xmx128m','-cp',str(artifact)+os.pathsep+str(stage/'*'),
   'edu.sysu.pmglab.sdfa.command.SDFAProgram','annotate-ecc','--help']
  check=subprocess.run(command,check=True,capture_output=True,text=True)
  if '--query-plan auto|scan|contig' not in check.stdout:raise SystemExit('CLI selected the older annotation implementation')
- (stage/'build-manifest.json').write_text(json.dumps(dict(schema='sveiv-annotation-runtime/v1',
+ (stage/'build-manifest.json').write_text(json.dumps(dict(schema='svlink-annotation-runtime/v1',
   sourceSha256={p.name:sha(p) for p in sources},artifactSha256=sha(artifact),
   dependencies={name:sha(stage/name) for name in ('SDFA5.0.jar','ecc-alpha-5.1.jar')},
   classpathSmoke='SDFAProgram annotate-ecc --help; new query plan confirmed',
   localInputParserPinnedRuntimeChanged=False),indent=2)+'\n')
  shutil.rmtree(classes);stage.rename(output)
-print('[RUNTIME] '+str(output/'annotate-ecc-sveiv.jar'))
-print('SDFA_ANNOTATE_ECC_JAR='+str(output/'annotate-ecc-sveiv.jar'))
+print('[RUNTIME] '+str(output/'annotate-ecc-svlink.jar'))
+print('SDFA_ANNOTATE_ECC_JAR='+str(output/'annotate-ecc-svlink.jar'))
 PY
